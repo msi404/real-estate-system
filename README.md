@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# 🥋 kudo
 
-First, run the development server:
+**`kudo`** is a zero-config CLI tool to kickstart your Next.js apps — but with a twist of discipline. It comes pre-configured with Husky, Commitlint, Prettier, and [VsCode](https://code.visualstudio.com/) recommended settings to help you build scalable and clean applications with a strong development workflow — right from the first commit.
+
+---
+
+## ✨ Features
+
+* ⚡️ Create a fully set-up **Next.js** app in seconds
+* 🧼 Enforced **Prettier** formatting
+* 🥊 **Husky** hooks for pre-commit checks
+* 🔍 **Commitlint** to ensure conventional commit messages
+* 📁 Clean folder structure, ready for development
+
+---
+
+## 🚀 Getting Started
+
+### 📦 Installation
+
+You can use `npx` (recommended):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx create-kudo-app my-next-app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Or install globally:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install -g create-kudo-app
+create-kudo-app my-next-app
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### 🧪 What’s Included?
 
-To learn more about Next.js, take a look at the following resources:
+* `Next.js` (latest)
+* `Prettier` with sensible defaults
+* `Husky` for Git hooks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  * `pre-commit`: Lint and format staged files
+  * `commit-msg`: Validate commit message using `commitlint`
+* `Commitlint` with `@commitlint/config-conventional`
+* `.vscode` folder with recommended extensions:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  * Prettier
+  * ESLint (if added later)
+  * Conventional Commits
+* Git initialized & first commit made
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🧰 Usage
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx create-kudo-app my-app
+cd my-app
+npm run dev
+```
+
+Want to customize? Tweak the `.prettierrc`, `.husky/`, or `.vscode/settings.json` files as needed.
+
+---
+
+## 🔧 Custom / Local Usage
+
+If you want to develop or customize `kudo` locally:
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/msi404/kudo.git
+cd kudo
+```
+
+### 2. Install dependencies and build the CLI
+
+```bash
+npm install
+npm run build
+```
+
+### 3. Link it globally for local use
+
+```bash
+npm link
+```
+
+### 4. Use it just like the published version
+
+```bash
+kudo my-next-app
+```
+
+This will generate a new project in the `my-next-app` folder with all tooling preconfigured.
+
+---
+
+## 🧠 Philosophy
+
+**Kudo 🥋** encourages code cleanliness and consistency as part of the project’s foundation — not an afterthought. It brings discipline to your dev dojo so you can ship with confidence and pride.
+
+---
+
+## 🧑‍💻 Contributing
+
+Contributions are welcome! Feel free to open issues or submit PRs.
+
+---
+
+## 📜 License
+
+MIT © Ismail Salah
+
+---
+
+> Built with honor and code discipline. 💻✨
