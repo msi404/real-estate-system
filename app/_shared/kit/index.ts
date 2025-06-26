@@ -1,2 +1,7 @@
+export * from '@/app/_shared/kit/app-pagination'
+export * from '@/app/_shared/kit/app-table'
+export * from '@/app/_shared/kit/column-header'
+export * from '@/app/_shared/kit/container'
+export * from '@/app/_shared/kit/Icon'
 export * from '@/app/_shared/kit/subscribe-button'
 export * from '@/app/_shared/kit/text-field'

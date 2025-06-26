@@ -1,6 +1,6 @@
 import type { NextPage } from 'next'
 
-import { HomePage } from '@/app/_pages/home.page'
+import { HomePage } from '@/pages/home.page'
 
 const Home: NextPage = () => {
 	return <HomePage />

@@ -1,7 +1,7 @@
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 
-import { api } from '@/app/_shared/lib/features/api-slice'
+import { api } from '@/shared/lib/features/api-slice'
 
 const rootReducer = combineSlices(api)
 

@@ -4,7 +4,7 @@ import type { FC, ReactNode } from 'react'
 import { useEffect, useRef } from 'react'
 import { Provider } from 'react-redux'
 
-import { type AppStore, makeStore } from '@/app/_shared/lib'
+import { type AppStore, makeStore } from '@/shared/lib'
 
 interface Props {
 	readonly children: ReactNode

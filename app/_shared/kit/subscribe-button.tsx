@@ -1,8 +1,8 @@
 'use client'
 import type { FC } from 'react'
 
-import { useFormContext } from '@/app/_shared/models'
-import { Button } from '@/app/_shared/ui'
+import { useFormContext } from '@/shared/models'
+import { Button } from '@/shared/ui'
 
 export const SubscribeButton: FC<{ label: string }> = ({ label }) => {
 	const form = useFormContext()

@@ -1,7 +1,7 @@
 'use client'
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form'
 
-import { SubscribeButton, TextField } from '@/app/_shared/kit'
+import { SubscribeButton, TextField } from '@/shared/kit'
 
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
 	createFormHookContexts()

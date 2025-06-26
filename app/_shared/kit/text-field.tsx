@@ -1,8 +1,8 @@
 'use client'
 import type { FC } from 'react'
 
-import { useFieldContext } from '@/app/_shared/models'
-import { Input, Label } from '@/app/_shared/ui'
+import { useFieldContext } from '@/shared/models'
+import { Input, Label } from '@/shared/ui'
 
 export const TextField: FC<{ label: string }> = ({ label }) => {
 	const field = useFieldContext<string>()

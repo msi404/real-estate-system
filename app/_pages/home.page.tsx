@@ -1,7 +1,7 @@
 'use client'
 import { formOptions } from '@tanstack/react-form'
 
-import { useAppForm } from '@/app/_shared/models'
+import { useAppForm } from '@/shared/models'
 
 const formOpts = formOptions({
 	defaultValues: {

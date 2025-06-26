@@ -3,7 +3,7 @@
 import * as LabelPrimitive from '@radix-ui/react-label'
 import * as React from 'react'
 
-import { cn } from '@/app/_shared/lib/index'
+import { cn } from '@/shared/lib/index'
 
 function Label({
 	className,

@@ -3,7 +3,8 @@ import '@/app/_shared/styles/globals.css'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 
-import { Providers } from '@/app/_shared/providers'
+import { Container } from '@/shared/kit'
+import { Providers } from '@/shared/providers'
 
 const geistSans = Geist({
 	variable: '--font-geist-sans',
@@ -87,7 +88,7 @@ export default function RootLayout({
 				<body
 					className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 				>
-					{children}
+					<Container>{children}</Container>
 				</body>
 			</html>
 		</Providers>
