@@ -9,7 +9,7 @@ export const SubscribeButton: FC<{ label: string }> = ({ label }) => {
 	return (
 		<form.Subscribe selector={(state) => state.isSubmitting}>
 			{(isSubmitting) => (
-				<Button type="submit" disabled={isSubmitting}>
+				<Button className="w-full" type="submit" disabled={isSubmitting}>
 					{label}
 				</Button>
 			)}

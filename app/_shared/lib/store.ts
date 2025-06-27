@@ -2,8 +2,9 @@ import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 
 import { api } from '@/shared/lib/features/api-slice'
+import { authSlice } from '@/shared/lib/features/auth-slice'
 
-const rootReducer = combineSlices(api)
+const rootReducer = combineSlices(api, authSlice)
 
 export type RootState = ReturnType<typeof rootReducer>
 

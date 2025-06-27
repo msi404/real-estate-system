@@ -10,9 +10,7 @@ export const api = createApi({
 	baseQuery: fetchBaseQuery({
 		baseUrl: baseApi,
 		prepareHeaders: (headers, { getState }) => {
-			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-			//@ts-expect-error
-			const token = (getState() as RootState).auth.token
+			const token = (getState() as RootState).auth.authToken
 			if (token) {
 				headers.set('Authorization', `Bearer ${token}`)
 			}
