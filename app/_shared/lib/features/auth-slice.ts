@@ -3,7 +3,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { api } from '@/shared/api/appApi'
 import type { RootState } from '@/shared/lib'
 
-type AuthState = {
+export type AuthState = {
 	authToken: string | null
 	fullname: string | null
 	userName: string | null

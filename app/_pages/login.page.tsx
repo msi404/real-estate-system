@@ -4,10 +4,10 @@ import { redirect } from 'next/navigation'
 import { useEffect } from 'react'
 
 import { LoginForm } from '@/features/login/ui'
+import { BACKGROUND } from '@/shared/assets'
 import { Container } from '@/shared/kit'
 import { useAppSelector } from '@/shared/lib'
 import { selectToken } from '@/shared/lib/features/auth-slice'
-
 export const LoginPage = () => {
 	const token = useAppSelector(selectToken)
 
@@ -26,27 +26,21 @@ export const LoginPage = () => {
 					</div>
 					<div className="flex justify-center gap-2 md:justify-start translate-y-40">
 						<div className="flex items-center justify-center rounded-md text-primary-foreground">
-							{/* <Image
-								src={CompanyLogo.src}
-								width={100}
-								height={100}
-								alt="Logo"
-							/> */}
+							<div>LOGO</div>
 						</div>
 						<span className="text-slate-400">Powered By</span>
 					</div>
 				</Container>
 			</div>
 			<div className="relative hidden bg-muted lg:block">
-				<div
-					className="absolute inset-0 left-1/3 right-1/3 top-1/3 translate-y-1/3 h-1/3 w-1/3 object-cover 
-					dark:brightness-[0.2] dark:grayscale"
-				>
-					<div className="flex flex-col justify-center items-center gap-2 md:justify-start">
-						<div className="flex items-center justify-center rounded-md text-primary-foreground">
-							{/* <Image src={Logo.src} width={120} height={120} alt="Logo" /> */}
-						</div>
-						<span className="text-slate-400">مدينة الجواهري</span>
+				<div className="flex flex-col justify-center items-center gap-2 md:justify-start h-full w-full">
+					<div className="relative w-full h-full flex items-center justify-center rounded-md text-primary-foreground">
+						<Image
+							fill
+							src={BACKGROUND.default.src}
+							alt="Logo"
+							className="object-cover"
+						/>
 					</div>
 				</div>
 			</div>

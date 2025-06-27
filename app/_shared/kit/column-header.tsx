@@ -12,7 +12,7 @@ import {
 	DropdownMenuTrigger
 } from '@/shared/ui'
 
-interface DataTableColumnHeaderProps<TData, TValue>
+interface AppTableColumnHeaderProps<TData, TValue>
 	extends React.HTMLAttributes<HTMLDivElement> {
 	column: Column<TData, TValue>
 	title: string
@@ -22,7 +22,7 @@ export function TableColumnHeader<TData, TValue>({
 	column,
 	title,
 	className
-}: DataTableColumnHeaderProps<TData, TValue>) {
+}: AppTableColumnHeaderProps<TData, TValue>) {
 	if (!column.getCanSort()) {
 		return <div className={cn(className)}>{title}</div>
 	}

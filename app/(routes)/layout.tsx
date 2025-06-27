@@ -1,11 +1,9 @@
-import '@/app/_shared/styles/globals.css'
+import '@/shared/styles/globals.css'
 
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 
-import { Protected } from '@/shared/kit'
-import { Container } from '@/shared/kit'
-import { Providers } from '@/shared/providers'
+import { Providers, ThemeProvider } from '@/shared/providers'
 import { Toaster } from '@/shared/ui'
 
 const geistSans = Geist({
@@ -86,14 +84,19 @@ export default function RootLayout({
 }>) {
 	return (
 		<Providers>
-			<html lang="ar" dir="rtl">
+			<html lang="ar" dir="rtl" suppressHydrationWarning>
 				<body
 					className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 				>
-					<Protected>
-						<Container className="w-full pt-12 pb-10">{children}</Container>
-					</Protected>
-					<Toaster richColors />
+					<ThemeProvider
+						attribute="class"
+						defaultTheme="system"
+						enableSystem
+						disableTransitionOnChange
+					>
+						{children}
+						<Toaster richColors />
+					</ThemeProvider>
 				</body>
 			</html>
 		</Providers>

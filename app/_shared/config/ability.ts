@@ -1,18 +1,27 @@
 import { AbilityBuilder, createMongoAbility, MongoAbility } from '@casl/ability'
 
+import type { AuthState as User } from '@/shared/lib/features/auth-slice'
 export type Actions = 'manage' | 'create' | 'read' | 'update' | 'delete'
-export type Subjects = 'Home' | 'About' | 'all'
+export type Subjects =
+	| 'HomePage'
+	| 'ContractsPage'
+	| 'ReservationsPage'
+	| 'UnitsPage'
+	| 'ContractsSettingsPage'
+	| 'BanksPage'
+	| 'UsersPage'
+	| 'PermissionsPage'
+	| 'all'
 
 export type AppAbility = MongoAbility<[Actions, Subjects]>
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const defineAbilitiesFor = (user: any) => {
+export const defineAbilitiesFor = (user: User) => {
 	const { can, cannot, build } = new AbilityBuilder<AppAbility>(
 		createMongoAbility
 	)
 
 	if (user.role === 104) {
-		cannot('create', 'Home')
+		cannot('create', 'HomePage')
 	}
 	if (user.role === 0) {
 		can('manage', 'all')

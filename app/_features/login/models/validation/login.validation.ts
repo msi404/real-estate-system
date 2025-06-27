@@ -10,8 +10,17 @@ import {
 } from 'valibot'
 
 export const LoginSchema = object({
-	username: pipe(string(), nonEmpty(), email()),
-	password: pipe(string(), nonEmpty(), minLength(6), maxLength(16)),
+	username: pipe(
+		string('يجب ان تكون احرف وكلمات فقط'),
+		nonEmpty('لا يجب ان يكون فارغ'),
+		email('يجب ان يكون بصيغة بريد الكتروني')
+	),
+	password: pipe(
+		string(),
+		nonEmpty('لا يجب ان يكون فارغ'),
+		minLength(6, 'يجب ان تكون كلمة المرور اقل من 6'),
+		maxLength(16, 'لا يجب ان تكون كلمة المرور اطول من 16')
+	),
 	customerPhoneNumber: string()
 })
 

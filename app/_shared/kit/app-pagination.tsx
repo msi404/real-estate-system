@@ -15,15 +15,12 @@ import {
 	SelectValue
 } from '@/shared/ui'
 
-interface DynamicPaginationProps<T> {
+interface AppPaginationProps<T> {
 	table: Table<T>
 	total: number
 }
 
-export const AppPagination = <T,>({
-	table,
-	total
-}: DynamicPaginationProps<T>) => {
+export const AppPagination = <T,>({ table, total }: AppPaginationProps<T>) => {
 	const { pageIndex, pageSize } = table.getState().pagination
 	const pageCount = table.getPageCount()
 
