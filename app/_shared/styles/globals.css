@@ -119,6 +119,9 @@
 }
 
 @layer base {
+  .sidebar-btn {
+    @apply flex items-center w-full h-12 px-2 py-[1.5rem] rounded-md transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground;
+  }
   * {
     @apply border-border outline-ring/50;
   }
