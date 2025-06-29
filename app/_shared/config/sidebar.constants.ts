@@ -9,53 +9,131 @@ type SidebarItem = {
 	subject: Subjects
 }
 
-export const SIDEBAR_ITEMS: SidebarItem[] = [
+type SidebarGroup = {
+	title: string
+	icon?: keyof typeof Icons
+	items: SidebarItem[]
+	collapsible?: boolean
+}
+
+export const SIDEBAR_ITEMS: SidebarGroup[] = [
 	{
 		title: 'الرئيسية',
-		url: '/',
-		icon: 'Home',
-		subject: 'HomePage'
+		items: [
+			{
+				title: 'الرئيسية',
+				url: '/',
+				icon: 'Home',
+				subject: 'HomePage'
+			}
+		]
 	},
 	{
-		title: 'العقود',
-		url: '/contracts',
-		icon: 'File',
-		subject: 'ContractsPage'
+		title: 'إدارة العقود',
+		items: [
+			{
+				title: 'العقود',
+				url: '/contracts',
+				icon: 'File',
+				subject: 'ContractsPage'
+			},
+			{
+				title: 'استمارة حجز',
+				url: '/reservations',
+				icon: 'FilePenLine',
+				subject: 'ReservationsPage'
+			},
+			{
+				title: 'الوحدات',
+				url: '/units',
+				icon: 'Key',
+				subject: 'UnitsPage'
+			},
+			{
+				title: 'اعدادات العقود',
+				url: '/contracts-settings',
+				icon: 'Settings',
+				subject: 'ContractsSettingsPage'
+			}
+		]
 	},
 	{
-		title: 'استمارة حجز',
-		url: '/reservations',
-		icon: 'FilePenLine',
-		subject: 'ReservationsPage'
+		title: 'الإدارة',
+		items: [
+			{
+				title: 'البنوك',
+				url: '/banks',
+				icon: 'Landmark',
+				subject: 'BanksPage'
+			},
+			{
+				title: 'المستخدمين',
+				url: '/users',
+				icon: 'Users',
+				subject: 'UsersPage'
+			},
+			{
+				title: 'الصلاحيات',
+				url: '/permissions',
+				icon: 'Lock',
+				subject: 'PermissionsPage'
+			}
+		]
 	},
 	{
-		title: 'الوحدات',
-		url: '/units',
-		icon: 'Key',
-		subject: 'UnitsPage'
+		title: 'التقارير',
+		collapsible: true,
+		icon: 'ChartColumn',
+		items: [
+			{
+				title: 'تقرير العقود',
+				url: '/banks',
+				icon: 'ChartColumn',
+				subject: 'BanksPage'
+			},
+			{
+				title: 'تقرير الحجز',
+				url: '/users',
+				icon: 'ChartColumn',
+				subject: 'UsersPage'
+			},
+			{
+				title: 'تقرير الوحدات',
+				url: '/permissions',
+				icon: 'ChartColumn',
+				subject: 'PermissionsPage'
+			},
+			{
+				title: 'تقرير الدفعات',
+				url: '/permissions',
+				icon: 'ChartColumn',
+				subject: 'PermissionsPage'
+			}
+		]
 	},
 	{
-		title: 'اعدادات العقود',
-		url: '/contracts-settings',
-		icon: 'Settings',
-		subject: 'ContractsSettingsPage'
-	},
-	{
-		title: 'البنوك',
-		url: '/banks',
-		icon: 'Landmark',
-		subject: 'BanksPage'
-	},
-	{
-		title: 'المستخدمين',
-		url: '/users',
-		icon: 'Users',
-		subject: 'UsersPage'
-	},
-	{
-		title: 'الصلاحيات',
-		url: '/permissions',
-		icon: 'Lock',
-		subject: 'PermissionsPage'
+		title: 'القيود المحاسبية',
+		collapsible: true,
+		icon: 'Calculator',
+		items: [
+			{
+				title: 'سندات قبض',
+				url: '/banks',
+				icon: 'Calculator',
+				subject: 'BanksPage'
+			},
+			{
+				title: 'سندات دفع',
+				url: '/users',
+				icon: 'Calculator',
+				subject: 'UsersPage'
+			},
+			{
+				title: 'قيود محاسبية',
+				url: '/permissions',
+				icon: 'Calculator',
+				subject: 'PermissionsPage'
+			}
+		]
 	}
 ]

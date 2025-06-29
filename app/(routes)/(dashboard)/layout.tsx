@@ -4,10 +4,10 @@ import type { Metadata, Viewport } from 'next'
 
 import { AppSidebar, Container, Protected } from '@/shared/kit'
 import {
+	Separator,
 	SidebarInset,
 	SidebarProvider,
-	SidebarTrigger,
-	Toaster
+	SidebarTrigger
 } from '@/shared/ui'
 
 export const viewport: Viewport = {
@@ -29,11 +29,14 @@ export default async function Layout({
 			<SidebarProvider>
 				<AppSidebar />
 				<SidebarInset>
-					<Container className="w-full p-4">
-						<SidebarTrigger className="-ml-1 print:hidden" />
-						{children}
-					</Container>
-					<Toaster richColors />
+					<header className="bg-background sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4">
+						<SidebarTrigger className="-ml-3 m-3 print:hidden" />
+						<Separator orientation="vertical" className="mr-2 h-4" />
+					</header>
+
+					<main className="bg-background">
+						<Container className="w-full p-4">{children}</Container>
+					</main>
 				</SidebarInset>
 			</SidebarProvider>
 		</Protected>

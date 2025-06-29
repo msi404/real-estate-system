@@ -1,19 +1,19 @@
 import '@/shared/styles/globals.css'
 
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist_Mono, Noto_Kufi_Arabic } from 'next/font/google'
 
 import { Providers, ThemeProvider } from '@/shared/providers'
 import { Toaster } from '@/shared/ui'
 
-const geistSans = Geist({
-	variable: '--font-geist-sans',
-	subsets: ['latin']
-})
-
 const geistMono = Geist_Mono({
 	variable: '--font-geist-mono',
 	subsets: ['latin']
+})
+
+const noto = Noto_Kufi_Arabic({
+	variable: '--font-tajawal',
+	subsets: ['arabic']
 })
 
 const APP_NAME = 'Kudo App'
@@ -86,7 +86,7 @@ export default function RootLayout({
 		<Providers>
 			<html lang="ar" dir="rtl" suppressHydrationWarning>
 				<body
-					className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+					className={`${noto.className} ${geistMono.variable} bg-background antialiased`}
 				>
 					<ThemeProvider
 						attribute="class"
@@ -95,7 +95,7 @@ export default function RootLayout({
 						disableTransitionOnChange
 					>
 						{children}
-						<Toaster richColors />
+						<Toaster position="top-center" richColors />
 					</ThemeProvider>
 				</body>
 			</html>

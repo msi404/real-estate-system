@@ -16,7 +16,7 @@ export const LoginForm: FC = () => {
 
 	return (
 		<form
-			className="space-y-6"
+			className="space-y-6 "
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
@@ -34,9 +34,8 @@ export const LoginForm: FC = () => {
 					)}
 				</Field>
 				<Field name="password">
-					{({ Field: SecureField }) => (
+					{({ SecureField }) => (
 						<SecureField
-							type="password"
 							placeholder="********"
 							disabled={isLoading}
 							label="كلمة المرور"
