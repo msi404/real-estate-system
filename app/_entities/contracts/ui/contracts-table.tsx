@@ -14,6 +14,7 @@ export const ContractsTable: FC = () => {
 		isLoading,
 		isFetching,
 		applyFilters,
+		pagination,
 		resetFilters
 	} = useContractsTable()
 
@@ -25,7 +26,7 @@ export const ContractsTable: FC = () => {
 	)
 
 	return (
-		<div className="space-y-6">
+		<div className="space-y-4">
 			<ContractsFilter
 				resetFilters={resetFilters}
 				applyFilters={applyFilters}
@@ -35,7 +36,7 @@ export const ContractsTable: FC = () => {
 				hasGlobalFilterValues={hasGlobalFilterValues}
 			/>
 			<AppTable isLoading={isLoading || isFetching} table={contractsTable} />
-			<AppPagination table={contractsTable} total={20} />
+			<AppPagination table={contractsTable} total={pagination.pageSize} />
 		</div>
 	)
 }

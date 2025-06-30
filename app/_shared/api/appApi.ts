@@ -2832,6 +2832,8 @@ export type ApiResponse = {
 	responseErrors?: ResponseError[] | null
 	/**   */
 	data?: any[] | null
+	/**   */
+	totalCount?: number | null
 }
 export type CreateFacilityCommand = {
 	complexId?: number

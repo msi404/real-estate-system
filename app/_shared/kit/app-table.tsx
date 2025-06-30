@@ -29,7 +29,7 @@ export const AppTable = <TData,>({
 	isLoading
 }: AppTableProps<TData>) => {
 	return (
-		<Card className="w-full max-w-full md:max-w-6xl mx-auto overflow-hidden shadow-md">
+		<Card className="w-full max-w-full md:max-w-6xl mx-auto overflow-hidden">
 			<CardContent className="p-2 overflow-x-auto">
 				<Table style={{ minWidth: 'max-content' }}>
 					<TableHeader>
@@ -78,7 +78,7 @@ export const AppTable = <TData,>({
 								<For each={table.getRowModel().rows}>
 									{(row: any) => (
 										<TableRow
-											className="even:bg-slate-50 dark:even:bg-slate-900 h-16"
+											className="even:bg-slate-100 dark:even:bg-slate-900 h-16"
 											key={row.id}
 											data-state={row.getIsSelected() && 'selected'}
 										>

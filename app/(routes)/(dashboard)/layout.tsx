@@ -15,8 +15,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-	title: 'برنامج المراقب',
-	description: 'برنامج المراقب الخاص بادارة العملية الانتخابية.'
+	title: 'نظام المبيعات',
+	description: 'نظام المبيعات الخاص بمدينة الجواهري'
 }
 
 export default async function Layout({

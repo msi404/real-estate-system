@@ -18,12 +18,17 @@ export const useContractsTable = () => {
 	const [globalFilter, setGlobalFilter] = useState<GetApiContractsApiArg>({})
 	const [formFilter, setFormFilter] = useState<GetApiContractsApiArg>({})
 	const [sorting, setSorting] = useState<SortingState>([])
+	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 
 	const {
 		data: contracts,
 		isLoading,
 		isFetching
-	} = useGetApiContractsQuery(globalFilter)
+	} = useGetApiContractsQuery({
+		skip: pagination.pageIndex * pagination.pageSize,
+		take: pagination.pageSize,
+		...globalFilter
+	})
 
 	const contractsTable = useReactTable({
 		data: contracts?.data ?? [],
@@ -32,14 +37,19 @@ export const useContractsTable = () => {
 		getSortedRowModel: getSortedRowModel(),
 		renderFallbackValue: 'لا توجد بيانات',
 		onSortingChange: setSorting,
+		onPaginationChange: setPagination,
+		manualPagination: true,
 		manualFiltering: true,
+		pageCount: Math.ceil((contracts?.totalCount ?? 0) / pagination.pageSize),
 		state: {
+			pagination,
 			sorting,
 			globalFilter
 		}
 	})
 
 	const applyFilters = () => {
+		contractsTable.resetPageIndex()
 		setGlobalFilter(() => ({ ...formFilter }))
 	}
 
@@ -52,7 +62,6 @@ export const useContractsTable = () => {
 				) as typeof prev
 		)
 	}
-
 	return {
 		contractsTable,
 		formFilter,
@@ -60,6 +69,7 @@ export const useContractsTable = () => {
 		setFormFilter,
 		resetFilters,
 		applyFilters,
+		pagination,
 		isFetching,
 		isLoading
 	}
