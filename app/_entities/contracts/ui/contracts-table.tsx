@@ -26,7 +26,7 @@ export const ContractsTable: FC = () => {
 	)
 
 	return (
-		<div className="space-y-4">
+		<div className="space-y-4 w-full">
 			<ContractsFilter
 				resetFilters={resetFilters}
 				applyFilters={applyFilters}

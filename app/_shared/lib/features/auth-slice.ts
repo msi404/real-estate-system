@@ -60,6 +60,8 @@ export const authSlice = createSlice({
 		builder.addMatcher(
 			api.endpoints.postApiAuth.matchFulfilled,
 			(_state, { payload }) => {
+				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+				//@ts-expect-error
 				const userData: AuthState = payload.data
 				if (typeof window !== 'undefined') {
 					localStorage.setItem('user', JSON.stringify(userData))

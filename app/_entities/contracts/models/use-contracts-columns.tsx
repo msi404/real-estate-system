@@ -1,6 +1,58 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-'use client'
+import { Match, Switch } from '@kudojs/toolbox'
+import { format } from 'date-fns'
+import parsePhoneNumber from 'libphonenumber-js'
+import numeral from 'numeral'
+
+import { Icon } from '@/shared/kit'
 import { TableColumnHeader } from '@/shared/kit'
+import {
+	Badge,
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger
+} from '@/shared/ui'
+
+const Options = () => {
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger className="hover:cursor-pointer hover:text-slate-950 text-slate-500 rounded-full p-2 mx-auto hover:bg-slate-100">
+				<Icon className="mx-auto" name="CircleEllipsis" />
+			</DropdownMenuTrigger>
+			<DropdownMenuContent>
+				<DropdownMenuLabel>الاجرائات</DropdownMenuLabel>
+				<DropdownMenuSeparator />
+				<DropdownMenuItem>
+					<Icon name="PenBox" />
+					تعديل
+				</DropdownMenuItem>
+				<DropdownMenuItem>
+					<Icon name="CircleDollarSign" />
+					الدفعات
+				</DropdownMenuItem>
+				<DropdownMenuItem>
+					<Icon name="CircleDollarSign" />
+					تسديد العقد
+				</DropdownMenuItem>
+				<DropdownMenuItem>
+					<Icon name="Lock" />
+					تغيير حالة العقد
+				</DropdownMenuItem>
+				<DropdownMenuItem>
+					<Icon name="Printer" />
+					طباعة العقد
+				</DropdownMenuItem>
+				<DropdownMenuItem>
+					<Icon name="Printer" />
+					طباعة استمارة التقديم
+				</DropdownMenuItem>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	)
+}
 
 export const useContractsColumns = () => {
 	const contractsColumns = [
@@ -23,21 +75,43 @@ export const useContractsColumns = () => {
 			accessorKey: 'customer.phoneNumber',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="رقم الهاتف" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				const raw = String(cell.getValue())
+				const phone = parsePhoneNumber(raw, 'IQ')
+				return (
+					<span>{phone?.formatNational().split(' ').reverse().join(' ')}</span>
+				)
+			}
 		},
 		{
 			id: 'startDate',
 			accessorKey: 'startDate',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="التاريخ" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return <span>{format(cell.getValue(), 'yyyy/MM/dd')}</span>
+			}
 		},
 		{
 			id: 'status',
 			accessorKey: 'status',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="الحالة" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return (
+					<Switch>
+						<Match when={cell.getValue() === 1}>
+							<Badge>جديد</Badge>
+						</Match>
+						<Match when={cell.getValue() === 5}>
+							<Badge variant="destructive">مغلق</Badge>
+						</Match>
+					</Switch>
+				)
+			}
 		},
 		{
 			id: 'unit',
@@ -56,16 +130,28 @@ export const useContractsColumns = () => {
 		{
 			id: 'pricePerMeter',
 			accessorKey: 'newPricePerMeter',
-			header: ({ column }: any) => (
-				<TableColumnHeader column={column} title="سعر المتر (د.ع)" />
-			)
+			header: 'سعر المتر (د.ع)',
+			cell: ({ cell }: { cell: any }) => {
+				const value = numeral(cell.getValue())
+				return <span>{value.format('0,0')} د.ع.</span>
+			}
 		},
 		{
 			id: 'netAmount',
 			accessorKey: 'netAmount',
-			header: ({ column }: any) => (
-				<TableColumnHeader column={column} title="المبلغ الصافي (د.ع)" />
-			)
+			header: 'المبلغ الصافي (د.ع)',
+			cell: ({ cell }: { cell: any }) => {
+				const value = numeral(cell.getValue())
+				return <span>{value.format('0,0')} د.ع.</span>
+			}
+		},
+		{
+			id: 'actions',
+			accessorKey: 'actions',
+			header: 'الاجرائات',
+			cell: ({ cell }: { cell: any }) => {
+				return <Options />
+			}
 		}
 	]
 

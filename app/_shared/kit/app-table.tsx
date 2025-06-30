@@ -29,7 +29,7 @@ export const AppTable = <TData,>({
 	isLoading
 }: AppTableProps<TData>) => {
 	return (
-		<Card className="w-full max-w-full md:max-w-6xl mx-auto overflow-hidden">
+		<Card className="w-full max-w-full md:max-w-8xl mx-auto overflow-hidden">
 			<CardContent className="p-2 overflow-x-auto">
 				<Table style={{ minWidth: 'max-content' }}>
 					<TableHeader>
@@ -84,7 +84,7 @@ export const AppTable = <TData,>({
 										>
 											<For each={row.getVisibleCells()}>
 												{(cell: any) => (
-													<TableCell key={cell.id}>
+													<TableCell className="text-center" key={cell.id}>
 														{flexRender(
 															cell.column.columnDef.cell,
 															cell.getContext()

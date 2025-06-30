@@ -1,5 +1,6 @@
 export * from '@/app/_shared/ui/alert'
 export * from '@/app/_shared/ui/avatar'
+export * from '@/app/_shared/ui/badge'
 export * from '@/app/_shared/ui/breadcrumb'
 export * from '@/app/_shared/ui/button'
 export * from '@/app/_shared/ui/card'

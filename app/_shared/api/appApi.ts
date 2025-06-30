@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from '@/shared/lib/features/api-slice'
 
 const injectedRtkApi = api.injectEndpoints({

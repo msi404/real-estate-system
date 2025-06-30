@@ -20,7 +20,7 @@ export const ContractsFilter: FC<{
 	hasGlobalFilterValues
 }) => {
 	return (
-		<Card className="w-full max-w-full md:max-w-6xl mx-auto overflow-hidden">
+		<Card className="w-full max-w-full md:max-w-8xl mx-auto overflow-hidden">
 			<CardContent className="p-2 overflow-x-auto flex justify-between">
 				<Label>
 					<div className="">العقد</div>
