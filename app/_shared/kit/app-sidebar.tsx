@@ -1,5 +1,5 @@
 'use client'
-import { For, Match, Switch } from '@kudojs/toolbox'
+import { For, Match, Show, Switch } from '@kudojs/toolbox'
 import { ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -9,6 +9,7 @@ import { type FC } from 'react'
 import { LOGO } from '@/shared/assets'
 import { SIDEBAR_ITEMS } from '@/shared/config'
 import { defineAbilitiesFor } from '@/shared/config/ability'
+import { AppSettings } from '@/shared/kit'
 import { Icon } from '@/shared/kit'
 import { useAppSelector } from '@/shared/lib'
 import { selectUser } from '@/shared/lib/features/auth-slice'
@@ -16,6 +17,7 @@ import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
+	Separator,
 	Sidebar,
 	SidebarContent,
 	SidebarFooter,
@@ -59,14 +61,14 @@ export const AppSidebar: FC = () => {
 										<SidebarGroupLabel asChild>
 											<CollapsibleTrigger className="sidebar-btn justify-between border">
 												<span className="flex items-center min-w-0">
-													{group.icon && (
+													<Show when={group.icon}>
 														<Icon
-															name={group.icon}
+															name={group.icon!}
 															className="!w-6 !h-6 text-primary"
 															width={24}
 															height={24}
 														/>
-													)}
+													</Show>
 													<span className="text-accent-foreground/60 font-bold group-data-[collapsible=icon]:hidden mr-2">
 														{group.title}
 													</span>
@@ -103,14 +105,14 @@ export const AppSidebar: FC = () => {
 							<Match when={!group.collapsible}>
 								<SidebarGroup key={group.title}>
 									<SidebarGroupLabel>
-										{group.icon && (
+										<Show when={group.icon}>
 											<Icon
-												name={group.icon}
+												name={group.icon!}
 												className="!w-6 !h-6 text-primary"
 												width={24}
 												height={24}
 											/>
-										)}
+										</Show>
 										<span className="text-accent-foreground/60 font-bold group-data-[collapsible=icon]:hidden">
 											{group.title}
 										</span>
@@ -148,7 +150,10 @@ export const AppSidebar: FC = () => {
 					)}
 				</For>
 			</SidebarContent>
-			<SidebarFooter />
+			<Separator />
+			<SidebarFooter>
+				<AppSettings />
+			</SidebarFooter>
 			<SidebarRail />
 		</Sidebar>
 	)

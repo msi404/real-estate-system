@@ -58,7 +58,7 @@ export const authSlice = createSlice({
 	},
 	extraReducers: (builder) => {
 		builder.addMatcher(
-			api.endpoints.postApiAuthLogin.matchFulfilled,
+			api.endpoints.postApiAuth.matchFulfilled,
 			(_state, { payload }) => {
 				const userData: AuthState = payload.data
 				if (typeof window !== 'undefined') {

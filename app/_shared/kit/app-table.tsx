@@ -1,10 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { For, Show } from '@kudojs/toolbox'
-import { flexRender, type Table as TableType } from '@tanstack/react-table'
-import { Fragment } from 'react'
+import { For, Match, Show, Switch } from '@kudojs/toolbox'
+import {
+	flexRender,
+	type HeaderGroup,
+	type Table as TableType
+} from '@tanstack/react-table'
 
 import {
 	Button,
+	Card,
+	CardContent,
+	Skeleton,
 	Table,
 	TableBody,
 	TableCell,
@@ -15,18 +21,20 @@ import {
 
 interface AppTableProps<TData> {
 	table: TableType<TData>
+	isLoading: boolean
 }
 
-export const AppTable = <TData,>({ table }: AppTableProps<TData>) => {
+export const AppTable = <TData,>({
+	table,
+	isLoading
+}: AppTableProps<TData>) => {
 	return (
-		<Fragment>
-			<div className="border shadow relative overflow-x-auto">
-				<Table style={{ width: '100%' }}>
-					<TableHeader className="bg-secondary">
+		<Card className="w-full max-w-full md:max-w-6xl mx-auto overflow-hidden shadow-md">
+			<CardContent className="p-2 overflow-x-auto">
+				<Table style={{ minWidth: 'max-content' }}>
+					<TableHeader>
 						<For each={table.getHeaderGroups()}>
-							{(
-								headerGroup: import('@tanstack/react-table').HeaderGroup<any>
-							) => (
+							{(headerGroup: HeaderGroup<any>) => (
 								<TableRow key={headerGroup.id}>
 									<For each={headerGroup.headers}>
 										{(header: any) => (
@@ -45,40 +53,52 @@ export const AppTable = <TData,>({ table }: AppTableProps<TData>) => {
 						</For>
 					</TableHeader>
 					<TableBody>
-						<Show
-							when={table.getRowModel().rows?.length > 0}
-							fallback={
-								<TableRow>
-									<TableCell colSpan={10} className="h-24 text-center">
-										لا توجد بيانات
-									</TableCell>
-								</TableRow>
-							}
-						>
-							<For each={table.getRowModel().rows}>
-								{(row: any) => (
+						<Switch>
+							<Match when={isLoading}>
+								{Array.from({ length: 15 }).map(() => (
 									<TableRow
-										className="even:bg-slate-50 dark:even:bg-slate-900 h-16"
-										key={row.id}
-										data-state={row.getIsSelected() && 'selected'}
+										key={`loading-row-${crypto.randomUUID()}`}
+										tabIndex={-1}
 									>
-										<For each={row.getVisibleCells()}>
-											{(cell: any) => (
-												<TableCell key={cell.id}>
-													{flexRender(
-														cell.column.columnDef.cell,
-														cell.getContext()
-													)}
+										{Array.from({ length: table.getAllColumns().length }).map(
+											() => (
+												<TableCell
+													key={`skeleton-cell-${crypto.randomUUID()}`}
+													className="px-4 py-2 truncate max-w-0 text-left"
+													tabIndex={-1}
+												>
+													<Skeleton className="h-6 w-full" />
 												</TableCell>
-											)}
-										</For>
+											)
+										)}
 									</TableRow>
-								)}
-							</For>
-						</Show>
+								))}
+							</Match>
+							<Match when={!isLoading}>
+								<For each={table.getRowModel().rows}>
+									{(row: any) => (
+										<TableRow
+											className="even:bg-slate-50 dark:even:bg-slate-900 h-16"
+											key={row.id}
+											data-state={row.getIsSelected() && 'selected'}
+										>
+											<For each={row.getVisibleCells()}>
+												{(cell: any) => (
+													<TableCell key={cell.id}>
+														{flexRender(
+															cell.column.columnDef.cell,
+															cell.getContext()
+														)}
+													</TableCell>
+												)}
+											</For>
+										</TableRow>
+									)}
+								</For>
+							</Match>
+						</Switch>
 					</TableBody>
 				</Table>
-
 				<div className="flex justify-between items-center p-4">
 					<div>
 						<Button variant="ghost">
@@ -103,7 +123,7 @@ export const AppTable = <TData,>({ table }: AppTableProps<TData>) => {
 						</Button>
 					</div>
 				</div>
-			</div>
-		</Fragment>
+			</CardContent>
+		</Card>
 	)
 }

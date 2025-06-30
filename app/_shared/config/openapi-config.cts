@@ -1,6 +1,6 @@
 /** @type {import('@rtk-query/codegen-openapi').ConfigFile} */
 const config = {
-	schemaFile: 'http://localhost',
+	schemaFile: 'http://62.201.203.104:81/openapi/public.json',
 	apiFile: '../lib/features/apiSlice.ts',
 	apiImport: 'api',
 	outputFile: '../api/appApi.ts',

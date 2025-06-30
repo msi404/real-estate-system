@@ -2,7 +2,7 @@
 
 import { Slot } from '@radix-ui/react-slot'
 import { cva, VariantProps } from 'class-variance-authority'
-import { PanelLeftIcon } from 'lucide-react'
+import { PanelRightIcon } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '@/shared/lib'
@@ -271,7 +271,7 @@ function SidebarTrigger({
 			}}
 			{...props}
 		>
-			<PanelLeftIcon className="!w-8 !h-8 shrink-0" />
+			<PanelRightIcon className="!w-8 !h-8 shrink-0" />
 			<span className="sr-only">Toggle Sidebar</span>
 		</Button>
 	)

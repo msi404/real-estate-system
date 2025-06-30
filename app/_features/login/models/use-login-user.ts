@@ -3,11 +3,11 @@ import { formOptions } from '@tanstack/react-form'
 import { toast } from 'sonner'
 
 import { LoginSchema } from '@/features/login/models'
-import { usePostApiAuthLoginMutation } from '@/shared/api'
+import { usePostApiAuthMutation } from '@/shared/api'
 import { useAppForm } from '@/shared/models/use-form'
 
 export const useLoginUser = () => {
-	const [loginUser, { isLoading }] = usePostApiAuthLoginMutation()
+	const [loginUser, { isLoading }] = usePostApiAuthMutation()
 
 	const formOpts = formOptions({
 		defaultValues: {
@@ -17,7 +17,7 @@ export const useLoginUser = () => {
 		},
 		onSubmit: async ({ value, formApi }) => {
 			try {
-				await loginUser(value).unwrap()
+				await loginUser({ loginUserCommand: value }).unwrap()
 				toast.success('تم تسجيل الدخول بنجاح.')
 				formApi.reset()
 			} catch (error: unknown) {

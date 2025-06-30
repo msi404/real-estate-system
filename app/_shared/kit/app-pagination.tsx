@@ -2,6 +2,7 @@ import { For, Show } from '@kudojs/toolbox'
 import type { Table } from '@tanstack/react-table'
 
 import {
+	Card,
 	Pagination,
 	PaginationContent,
 	PaginationItem,
@@ -56,7 +57,7 @@ export const AppPagination = <T,>({ table, total }: AppPaginationProps<T>) => {
 	const pages = generatePageRange()
 
 	return (
-		<div className="flex flex-col md:flex-row justify-between items-center px-4 py-6 gap-4 text-sm">
+		<Card className="flex flex-col w-full max-w-full md:max-w-6xl mx-auto overflow-hidden md:flex-row justify-between items-center px-4 py-6 gap-4 text-sm shadow-md">
 			<div>
 				عرض من <span className="font-medium">{startItem}</span> إلى{' '}
 				<span className="font-medium">{endItem}</span> من أصل{' '}
@@ -124,6 +125,6 @@ export const AppPagination = <T,>({ table, total }: AppPaginationProps<T>) => {
 					</SelectContent>
 				</Select>
 			</div>
-		</div>
+		</Card>
 	)
 }

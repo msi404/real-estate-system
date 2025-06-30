@@ -1,4 +1,5 @@
 export * from '@/app/_shared/kit/app-pagination'
+export * from '@/app/_shared/kit/app-settings'
 export * from '@/app/_shared/kit/app-sidebar'
 export * from '@/app/_shared/kit/app-table'
 export * from '@/app/_shared/kit/column-header'

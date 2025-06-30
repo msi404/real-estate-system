@@ -15,7 +15,7 @@ export const Field: FC<
 		<Label
 			className={cn(
 				!field.state.meta.isValid ? 'text-destructive' : undefined,
-				'flex flex-col items-start gap-3'
+				'grid gap-4'
 			)}
 		>
 			<div>{label}</div>
