@@ -7,32 +7,30 @@ import {
 } from '@tanstack/react-table'
 import { useState } from 'react'
 
-import { useContractsColumns } from '@/entities/contracts/models'
+import { useColumns } from '@/entities/payment-templates/models'
 import {
-	type GetApiContractsApiArg,
-	useGetApiContractsQuery
+	type GetApiPaymenttemplateApiArg,
+	useGetApiPaymenttemplateQuery
 } from '@/shared/api'
 
-export const useContractsTable = () => {
-	const { contractsColumns } = useContractsColumns()
-	const [globalFilter, setGlobalFilter] = useState<GetApiContractsApiArg>({})
-	const [formFilter, setFormFilter] = useState<GetApiContractsApiArg>({})
+export const useTable = () => {
+	const [globalFilter, setGlobalFilter] = useState<GetApiPaymenttemplateApiArg>(
+		{}
+	)
+	const [formFilter, setFormFilter] = useState<GetApiPaymenttemplateApiArg>({})
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
+	const { columns } = useColumns(globalFilter)
 
-	const {
-		data: contracts,
-		isLoading,
-		isFetching
-	} = useGetApiContractsQuery({
+	const { data, isLoading, isFetching } = useGetApiPaymenttemplateQuery({
 		skip: pagination.pageIndex * pagination.pageSize,
 		take: pagination.pageSize,
 		...globalFilter
 	})
 
-	const contractsTable = useReactTable({
-		data: contracts?.data ?? [],
-		columns: contractsColumns,
+	const table = useReactTable({
+		data: data?.data ?? [],
+		columns,
 		getCoreRowModel: getCoreRowModel(),
 		getSortedRowModel: getSortedRowModel(),
 		renderFallbackValue: 'لا توجد بيانات',
@@ -40,7 +38,7 @@ export const useContractsTable = () => {
 		onPaginationChange: setPagination,
 		manualPagination: true,
 		manualFiltering: true,
-		pageCount: Math.ceil((contracts?.totalCount ?? 0) / pagination.pageSize),
+		pageCount: Math.ceil((data?.totalCount ?? 0) / pagination.pageSize),
 		state: {
 			pagination,
 			sorting,
@@ -49,7 +47,7 @@ export const useContractsTable = () => {
 	})
 
 	const applyFilters = () => {
-		contractsTable.resetPageIndex()
+		table.resetPageIndex()
 		setGlobalFilter(() => ({ ...formFilter }))
 	}
 
@@ -63,7 +61,7 @@ export const useContractsTable = () => {
 		)
 	}
 	return {
-		contractsTable,
+		table,
 		formFilter,
 		globalFilter,
 		setFormFilter,

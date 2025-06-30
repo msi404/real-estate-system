@@ -84,7 +84,7 @@ export const AppTable = <TData,>({
 										>
 											<For each={row.getVisibleCells()}>
 												{(cell: any) => (
-													<TableCell className="text-center" key={cell.id}>
+													<TableCell key={cell.id}>
 														{flexRender(
 															cell.column.columnDef.cell,
 															cell.getContext()

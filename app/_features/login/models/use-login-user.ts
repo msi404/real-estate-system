@@ -4,7 +4,7 @@ import { toast } from 'sonner'
 
 import { LoginSchema } from '@/features/login/models'
 import { usePostApiAuthMutation } from '@/shared/api'
-import { useAppForm } from '@/shared/models/use-form'
+import { useAppForm } from '@/shared/models'
 
 export const useLoginUser = () => {
 	const [loginUser, { isLoading }] = usePostApiAuthMutation()

@@ -3,7 +3,9 @@ import { Match, Switch } from '@kudojs/toolbox'
 import { format } from 'date-fns'
 import parsePhoneNumber from 'libphonenumber-js'
 import numeral from 'numeral'
+import Highlighter from 'react-highlight-words'
 
+import type { GetApiContractsApiArg } from '@/shared/api'
 import { Icon } from '@/shared/kit'
 import { TableColumnHeader } from '@/shared/kit'
 import {
@@ -54,8 +56,8 @@ const Options = () => {
 	)
 }
 
-export const useContractsColumns = () => {
-	const contractsColumns = [
+export const useColumns = (globalFilter: GetApiContractsApiArg) => {
+	const columns = [
 		{
 			id: 'contractSerialNumber',
 			accessorKey: 'contractSerialNumber',
@@ -68,7 +70,23 @@ export const useContractsColumns = () => {
 			accessorKey: 'customer.firstName',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="اسم الزبون" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return (
+					<Switch>
+						<Match when={cell.getValue() !== undefined}>
+							<Highlighter
+								searchWords={[globalFilter.customerName!]}
+								autoEscape
+								textToHighlight={cell.getValue()}
+							/>
+						</Match>
+						<Match when={cell.getValue() === undefined}>
+							<span>لا يوجد بيانات</span>
+						</Match>
+					</Switch>
+				)
+			}
 		},
 		{
 			id: 'customerPhone',
@@ -80,7 +98,16 @@ export const useContractsColumns = () => {
 				const raw = String(cell.getValue())
 				const phone = parsePhoneNumber(raw, 'IQ')
 				return (
-					<span>{phone?.formatNational().split(' ').reverse().join(' ')}</span>
+					<Switch>
+						<Match when={cell.getValue() !== undefined}>
+							<span>
+								{phone?.formatNational().split(' ').reverse().join(' ')}
+							</span>
+						</Match>
+						<Match when={cell.getValue() === undefined}>
+							<span>لا يوجد بيانات</span>
+						</Match>
+					</Switch>
 				)
 			}
 		},
@@ -118,7 +145,23 @@ export const useContractsColumns = () => {
 			accessorKey: 'unit.name',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="الوحدة" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return (
+					<Switch>
+						<Match when={cell.getValue() !== undefined}>
+							<Highlighter
+								searchWords={[globalFilter.unitName!]}
+								autoEscape
+								textToHighlight={cell.getValue()}
+							/>
+						</Match>
+						<Match when={cell.getValue() === undefined}>
+							<span>لا يوجد بيانات</span>
+						</Match>
+					</Switch>
+				)
+			}
 		},
 		{
 			id: 'block',
@@ -149,13 +192,13 @@ export const useContractsColumns = () => {
 			id: 'actions',
 			accessorKey: 'actions',
 			header: 'الاجرائات',
-			cell: ({ cell }: { cell: any }) => {
+			cell: () => {
 				return <Options />
 			}
 		}
 	]
 
 	return {
-		contractsColumns
+		columns
 	}
 }

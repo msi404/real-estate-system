@@ -1800,7 +1800,7 @@ export type PostApiAuthLogoutApiArg = {
 	'Accept-Language'?: string
 	logoutCommand: LogoutCommand
 }
-export type GetApiBanksApiResponse = unknown
+export type GetApiBanksApiResponse = /** status 200 OK */ ApiResponse
 export type GetApiBanksApiArg = {
 	/**   */
 	name?: string

@@ -50,6 +50,12 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 				subject: 'UnitsPage'
 			},
 			{
+				title: 'نماذج الدفع',
+				url: '/payment-templates',
+				icon: 'CreditCard',
+				subject: 'PaymentTemplatesPage'
+			},
+			{
 				title: 'اعدادات العقود',
 				url: '/contracts-settings',
 				icon: 'Settings',

@@ -1,13 +1,13 @@
 'use client'
 import type { FC } from 'react'
 
-import { useContractsTable } from '@/entities/contracts/models'
-import { ContractsFilter } from '@/entities/contracts/ui'
+import { useTable } from '@/entities/units/models'
+import { Filter } from '@/entities/units/ui'
 import { AppPagination, AppTable } from '@/shared/kit'
 
-export const ContractsTable: FC = () => {
+export const Table: FC = () => {
 	const {
-		contractsTable,
+		table,
 		setFormFilter,
 		formFilter,
 		globalFilter,
@@ -16,7 +16,7 @@ export const ContractsTable: FC = () => {
 		applyFilters,
 		pagination,
 		resetFilters
-	} = useContractsTable()
+	} = useTable()
 
 	const hasFormFilterValues = Object.values(formFilter).some(
 		(val) => val !== '' && val !== undefined
@@ -27,7 +27,7 @@ export const ContractsTable: FC = () => {
 
 	return (
 		<div className="space-y-4 w-full">
-			<ContractsFilter
+			<Filter
 				resetFilters={resetFilters}
 				applyFilters={applyFilters}
 				setFormFilter={setFormFilter}
@@ -35,8 +35,8 @@ export const ContractsTable: FC = () => {
 				hasFormFilterValues={hasFormFilterValues}
 				hasGlobalFilterValues={hasGlobalFilterValues}
 			/>
-			<AppTable isLoading={isLoading || isFetching} table={contractsTable} />
-			<AppPagination table={contractsTable} total={pagination.pageSize} />
+			<AppTable isLoading={isLoading || isFetching} table={table} />
+			<AppPagination table={table} total={pagination.pageSize} />
 		</div>
 	)
 }

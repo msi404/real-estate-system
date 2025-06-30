@@ -1,2 +1,2 @@
-export * from '@/app/_entities/contracts/ui/contracts-filter'
-export * from '@/app/_entities/contracts/ui/contracts-table'
+export * from '@/app/_entities/contracts/ui/filter'
+export * from '@/app/_entities/contracts/ui/table'

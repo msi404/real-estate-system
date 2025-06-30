@@ -1,0 +1,46 @@
+'use client'
+import {
+	getCoreRowModel,
+	getSortedRowModel,
+	type SortingState,
+	useReactTable
+} from '@tanstack/react-table'
+import { useState } from 'react'
+
+import { useColumns } from '@/entities/contracts-settings/models'
+import { useGetApiContractsettingsQuery } from '@/shared/api'
+
+export const useTable = () => {
+	const { columns } = useColumns()
+	const [sorting, setSorting] = useState<SortingState>([])
+	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
+
+	const { data, isLoading, isFetching } = useGetApiContractsettingsQuery({
+		skip: pagination.pageIndex * pagination.pageSize,
+		take: pagination.pageSize
+	})
+
+	const table = useReactTable({
+		data: data?.data ?? [],
+		columns,
+		getCoreRowModel: getCoreRowModel(),
+		getSortedRowModel: getSortedRowModel(),
+		renderFallbackValue: 'لا توجد بيانات',
+		onSortingChange: setSorting,
+		onPaginationChange: setPagination,
+		manualPagination: true,
+		manualFiltering: true,
+		pageCount: Math.ceil((data?.totalCount ?? 0) / pagination.pageSize),
+		state: {
+			pagination,
+			sorting
+		}
+	})
+
+	return {
+		table,
+		pagination,
+		isFetching,
+		isLoading
+	}
+}
