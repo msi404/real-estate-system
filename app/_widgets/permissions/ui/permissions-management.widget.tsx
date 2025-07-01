@@ -1,0 +1,43 @@
+'use client'
+import type { FC } from 'react'
+
+import { useTable } from '@/entities/permissions/models'
+import { Filter, Table } from '@/entities/permissions/ui'
+import { TableToolbar } from '@/shared/kit'
+
+export const PermissionsManagementWidget: FC = () => {
+	const {
+		table,
+		refetch,
+		formFilter,
+		globalFilter,
+		setFormFilter,
+		resetFilters,
+		applyFilters,
+		pagination,
+		isFetching,
+		isLoading
+	} = useTable()
+
+	return (
+		<div className="space-y-4 w-full">
+			<TableToolbar>
+				<Filter
+					globalFilter={globalFilter}
+					formFilter={formFilter}
+					applyFilters={applyFilters}
+					setFormFilter={setFormFilter}
+					resetFilters={resetFilters}
+					refetchFn={refetch}
+					isFetching={isFetching}
+				/>
+			</TableToolbar>
+			<Table
+				table={table}
+				isFetching={isFetching}
+				isLoading={isLoading}
+				pageSize={pagination.pageSize}
+			/>
+		</div>
+	)
+}

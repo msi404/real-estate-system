@@ -1,18 +1,28 @@
 'use client'
+import type { Table as TableType } from '@tanstack/react-table'
 import type { FC } from 'react'
+import { Fragment } from 'react'
 
-import { useTable } from '@/entities/contracts-settings/models'
-import { Filter } from '@/entities/contracts-settings/ui'
+import { type ContractSettingDto2 } from '@/shared/api'
 import { AppPagination, AppTable } from '@/shared/kit'
 
-export const Table: FC = () => {
-	const { table, isLoading, isFetching, pagination, refetch } = useTable()
+interface TableProps {
+	isLoading: boolean
+	isFetching: boolean
+	table: TableType<ContractSettingDto2>
+	pageSize: number
+}
 
+export const Table: FC<TableProps> = ({
+	isFetching,
+	isLoading,
+	table,
+	pageSize
+}) => {
 	return (
-		<div className="space-y-4 w-full">
-			<Filter refetchFn={refetch} isFetching={isFetching} />
+		<Fragment>
 			<AppTable isLoading={isLoading || isFetching} table={table} />
-			<AppPagination table={table} total={pagination.pageSize} />
-		</div>
+			<AppPagination table={table} total={pageSize} />
+		</Fragment>
 	)
 }

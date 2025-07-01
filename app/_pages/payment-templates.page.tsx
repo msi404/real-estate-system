@@ -1,9 +1,9 @@
-import { Table } from '@/entities/payment-templates/ui'
+import { PaymentTemplatesManagementWidget } from '@/widgets/payment-templates'
 
 export const PaymentTemplatesPage = () => {
 	return (
 		<div className="grid items-center justify-items-center min-h-screen py-12">
-			<Table />
+			<PaymentTemplatesManagementWidget />
 		</div>
 	)
 }

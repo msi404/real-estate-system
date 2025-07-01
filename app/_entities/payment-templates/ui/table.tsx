@@ -1,45 +1,28 @@
 'use client'
+import type { Table as TableType } from '@tanstack/react-table'
 import type { FC } from 'react'
+import { Fragment } from 'react'
 
-import { useTable } from '@/entities/payment-templates/models'
-import { Filter } from '@/entities/payment-templates/ui'
+import { type PaymentTemplateDetailDto } from '@/shared/api'
 import { AppPagination, AppTable } from '@/shared/kit'
 
-export const Table: FC = () => {
-	const {
-		refetch,
-		table,
-		setFormFilter,
-		formFilter,
-		globalFilter,
-		isLoading,
-		isFetching,
-		applyFilters,
-		pagination,
-		resetFilters
-	} = useTable()
+interface TableProps {
+	isLoading: boolean
+	isFetching: boolean
+	table: TableType<PaymentTemplateDetailDto>
+	pageSize: number
+}
 
-	const hasFormFilterValues = Object.values(formFilter).some(
-		(val) => val !== '' && val !== undefined
-	)
-	const hasGlobalFilterValues = Object.values(globalFilter).some(
-		(val) => val !== '' && val !== undefined
-	)
-
+export const Table: FC<TableProps> = ({
+	isFetching,
+	isLoading,
+	pageSize,
+	table
+}) => {
 	return (
-		<div className="space-y-4 w-full">
-			<Filter
-				refetchFn={refetch}
-				isFetching={isFetching}
-				resetFilters={resetFilters}
-				applyFilters={applyFilters}
-				setFormFilter={setFormFilter}
-				formFilter={formFilter}
-				hasFormFilterValues={hasFormFilterValues}
-				hasGlobalFilterValues={hasGlobalFilterValues}
-			/>
+		<Fragment>
 			<AppTable isLoading={isLoading || isFetching} table={table} />
-			<AppPagination table={table} total={pagination.pageSize} />
-		</div>
+			<AppPagination table={table} total={pageSize} />
+		</Fragment>
 	)
 }
