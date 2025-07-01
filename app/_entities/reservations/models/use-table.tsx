@@ -20,7 +20,7 @@ export const useTable = () => {
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 	const { columns } = useColumns(globalFilter)
 
-	const { data, isLoading, isFetching } = useGetApiContractsQuery({
+	const { data, isLoading, isFetching, refetch } = useGetApiContractsQuery({
 		skip: pagination.pageIndex * pagination.pageSize,
 		take: pagination.pageSize,
 		...globalFilter
@@ -59,6 +59,7 @@ export const useTable = () => {
 		)
 	}
 	return {
+		refetch,
 		table,
 		formFilter,
 		globalFilter,

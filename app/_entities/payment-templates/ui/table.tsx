@@ -7,6 +7,7 @@ import { AppPagination, AppTable } from '@/shared/kit'
 
 export const Table: FC = () => {
 	const {
+		refetch,
 		table,
 		setFormFilter,
 		formFilter,
@@ -28,6 +29,8 @@ export const Table: FC = () => {
 	return (
 		<div className="space-y-4 w-full">
 			<Filter
+				refetchFn={refetch}
+				isFetching={isFetching}
 				resetFilters={resetFilters}
 				applyFilters={applyFilters}
 				setFormFilter={setFormFilter}

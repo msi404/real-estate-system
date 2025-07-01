@@ -2,20 +2,25 @@
 import type { Dispatch, FC, SetStateAction } from 'react'
 
 import type { GetApiContractsApiArg } from '@/shared/api'
+import { RefetchButton } from '@/shared/kit'
 import { Button, Card, CardContent, Input, Label } from '@/shared/ui'
 
 export const Filter: FC<{
+	refetchFn: VoidFunction
 	resetFilters: VoidFunction
 	applyFilters: VoidFunction
 	setFormFilter: Dispatch<SetStateAction<GetApiContractsApiArg>>
 	formFilter: GetApiContractsApiArg
+	isFetching: boolean
 	hasFormFilterValues: boolean
 	hasGlobalFilterValues: boolean
 }> = ({
+	refetchFn,
 	resetFilters,
 	applyFilters,
 	setFormFilter,
 	formFilter,
+	isFetching,
 	hasFormFilterValues,
 	hasGlobalFilterValues
 }) => {
@@ -65,7 +70,8 @@ export const Filter: FC<{
 						/>
 					</Label>
 				</div>
-				<div className="space-x-3">
+				<div className="space-x-3 flex justify-center items-center">
+					<RefetchButton isFetching={isFetching} refetch={refetchFn} />
 					<Button disabled={!hasFormFilterValues} onClick={applyFilters}>
 						بحث
 					</Button>

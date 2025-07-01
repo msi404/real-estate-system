@@ -15,10 +15,11 @@ export const useTable = () => {
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 
-	const { data, isLoading, isFetching } = useGetApiContractsettingsQuery({
-		skip: pagination.pageIndex * pagination.pageSize,
-		take: pagination.pageSize
-	})
+	const { data, isLoading, isFetching, refetch } =
+		useGetApiContractsettingsQuery({
+			skip: pagination.pageIndex * pagination.pageSize,
+			take: pagination.pageSize
+		})
 
 	const table = useReactTable({
 		data: data?.data ?? [],
@@ -38,6 +39,7 @@ export const useTable = () => {
 	})
 
 	return {
+		refetch,
 		table,
 		pagination,
 		isFetching,
