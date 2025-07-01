@@ -2307,7 +2307,7 @@ export type PatchApiPermissionByIdApiArg = {
 	'Accept-Language'?: string
 	updatePermissionForm: UpdatePermissionForm
 }
-export type GetApiPermissionApiResponse = unknown
+export type GetApiPermissionApiResponse = /** status 200 OK */ ApiResponse
 export type GetApiPermissionApiArg = {
 	/**   */
 	userDefinedName?: string

@@ -2,6 +2,7 @@
 import { Match, Show, Switch } from '@kudojs/toolbox'
 import Avvvatars from 'avvvatars-react'
 import type { FC } from 'react'
+import { toast } from 'sonner'
 
 import { Icon } from '@/shared/kit'
 import { useAppDispatch, useAppSelector } from '@/shared/lib'
@@ -28,6 +29,7 @@ export const AppSettings: FC = () => {
 
 	const onLogoutClick = () => {
 		dispatch(logout())
+		toast.success('تم تسجيل الخروج بنجاح.')
 	}
 
 	return (

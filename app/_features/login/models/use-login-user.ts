@@ -23,7 +23,15 @@ export const useLoginUser = () => {
 			} catch (error: unknown) {
 				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 				//@ts-expect-error
-				toast.error(error?.data.message)
+				if (error.status === 'FETCH_ERROR') {
+					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+					//@ts-expect-error
+					toast.error(error?.error)
+				} else {
+					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+					//@ts-expect-error
+					toast.error(error?.data.message)
+				}
 			}
 		},
 		validators: {
