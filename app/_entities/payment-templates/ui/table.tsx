@@ -1,17 +1,9 @@
 'use client'
-import type { Table as TableType } from '@tanstack/react-table'
 import type { FC } from 'react'
 import { Fragment } from 'react'
 
-import { type PaymentTemplateDetailDto } from '@/shared/api'
+import type { TableProps } from '@/entities/payment-templates/models'
 import { AppPagination, AppTable } from '@/shared/kit'
-
-interface TableProps {
-	isLoading: boolean
-	isFetching: boolean
-	table: TableType<PaymentTemplateDetailDto>
-	pageSize: number
-}
 
 export const Table: FC<TableProps> = ({
 	isFetching,

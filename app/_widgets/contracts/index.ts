@@ -1,1 +1,1 @@
-export * from '@/widgets/contracts/ui/contracts.widget'
+export * from '@/app/_widgets/contracts/ui/contracts-management.widget'

@@ -2,8 +2,9 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/payment-templates/models'
-import { Filter, Table } from '@/entities/payment-templates/ui'
+import { Table } from '@/entities/payment-templates/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/payment-templates/ui'
 
 export const PaymentTemplatesManagementWidget: FC = () => {
 	const {

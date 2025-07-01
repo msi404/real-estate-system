@@ -2,10 +2,11 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/contracts/models'
-import { Filter, Table } from '@/entities/contracts/ui'
+import { Table } from '@/entities/contracts/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/contracts/ui'
 
-export const ContractWidget: FC = () => {
+export const ContractManagementWidget: FC = () => {
 	const {
 		table,
 		refetch,

@@ -2,8 +2,9 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/permissions/models'
-import { Filter, Table } from '@/entities/permissions/ui'
+import { Table } from '@/entities/permissions/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/permissions/ui'
 
 export const PermissionsManagementWidget: FC = () => {
 	const {

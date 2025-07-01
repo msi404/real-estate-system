@@ -2,8 +2,9 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/reservations/models'
-import { Filter, Table } from '@/entities/reservations/ui'
+import { Table } from '@/entities/reservations/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/reservations/ui'
 
 export const ReservationsManagementWidget: FC = () => {
 	const {

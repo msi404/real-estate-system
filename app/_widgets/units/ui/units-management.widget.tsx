@@ -2,8 +2,9 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/units/models'
-import { Filter, Table } from '@/entities/units/ui'
+import { Table } from '@/entities/units/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/units/ui'
 
 export const UnitsManagementWidget: FC = () => {
 	const {

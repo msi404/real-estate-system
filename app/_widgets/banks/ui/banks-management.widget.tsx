@@ -2,8 +2,9 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/banks/models'
-import { Filter, Table } from '@/entities/banks/ui'
+import { Table } from '@/entities/banks/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/banks/ui'
 
 export const BanksManagementWidget: FC = () => {
 	const { table, refetch, pagination, isFetching, isLoading } = useTable()

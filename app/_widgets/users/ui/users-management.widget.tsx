@@ -2,8 +2,9 @@
 import type { FC } from 'react'
 
 import { useTable } from '@/entities/users/models'
-import { Filter, Table } from '@/entities/users/ui'
+import { Table } from '@/entities/users/ui'
 import { TableToolbar } from '@/shared/kit'
+import { Filter } from '@/widgets/users/ui'
 
 export const UsersManagementWidget: FC = () => {
 	const {

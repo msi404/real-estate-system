@@ -10,7 +10,7 @@ export const Filter: FC<{
 }> = ({ refetchFn, isFetching }) => {
 	return (
 		<Fragment>
-			<div className="space-x-3 flex justify-center items-center">
+			<div className="space-x-3 flex justify-end w-full items-center">
 				<RefetchButton isFetching={isFetching} refetch={refetchFn} />
 			</div>
 		</Fragment>
