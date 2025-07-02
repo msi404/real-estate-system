@@ -15,10 +15,11 @@ export const useTable = () => {
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 
-	const { data, isLoading, isFetching, refetch } = useGetApiBanksQuery({
-		skip: pagination.pageIndex * pagination.pageSize,
-		take: pagination.pageSize
-	})
+	const { data, isLoading, isFetching, refetch, isError, isSuccess } =
+		useGetApiBanksQuery({
+			skip: pagination.pageIndex * pagination.pageSize,
+			take: pagination.pageSize
+		})
 
 	const table = useReactTable({
 		data: data?.data ?? [],
@@ -41,6 +42,8 @@ export const useTable = () => {
 		refetch,
 		table,
 		pagination,
+		isError,
+		isSuccess,
 		isFetching,
 		isLoading
 	}

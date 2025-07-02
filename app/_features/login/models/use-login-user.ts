@@ -18,8 +18,8 @@ export const useLoginUser = () => {
 		onSubmit: async ({ value, formApi }) => {
 			try {
 				await loginUser({ loginUserCommand: value }).unwrap()
-				toast.success('تم تسجيل الدخول بنجاح.')
 				formApi.reset()
+				toast.success('تم تسجيل الدخول بنجاح.')
 			} catch (error: unknown) {
 				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 				//@ts-expect-error

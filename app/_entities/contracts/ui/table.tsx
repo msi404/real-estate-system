@@ -8,12 +8,19 @@ import { AppPagination, AppTable } from '@/shared/kit'
 export const Table: FC<TableProps> = ({
 	isFetching,
 	isLoading,
+	isError,
+	isSuccess,
 	pageSize,
 	table
 }) => {
 	return (
 		<Fragment>
-			<AppTable isLoading={isLoading || isFetching} table={table} />
+			<AppTable
+				isSuccess={isSuccess}
+				isError={isError}
+				isLoading={isLoading || isFetching}
+				table={table}
+			/>
 			<AppPagination table={table} total={pageSize} />
 		</Fragment>
 	)

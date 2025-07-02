@@ -3800,7 +3800,6 @@ export type ApiResponseOfListOfContractSettingDto = {
 export type UpdateContractSettingCommand = {
 	name?: string
 	pricePerMeter?: number
-	marketingPercentage?: number
 	managementAmount?: number
 	downPayment?: number
 	downPaymentType?: DownPaymentType

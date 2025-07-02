@@ -6,6 +6,7 @@ import {
 	type Table as TableType
 } from '@tanstack/react-table'
 
+import { Icon } from '@/shared/kit'
 import {
 	Button,
 	Card,
@@ -22,10 +23,14 @@ import {
 interface AppTableProps<TData> {
 	table: TableType<TData>
 	isLoading: boolean
+	isError?: boolean
+	isSuccess?: boolean
 }
 
 export const AppTable = <TData,>({
 	table,
+	isError,
+	isSuccess,
 	isLoading
 }: AppTableProps<TData>) => {
 	return (
@@ -54,6 +59,12 @@ export const AppTable = <TData,>({
 					</TableHeader>
 					<TableBody>
 						<Switch>
+							<Match when={isError}>
+								<div className="flex justify-center mx-auto">
+									<p>يبدو ان هناك خطاأ في الخادم</p>
+									<Icon size={120} color="red" name="ServerCrash" />
+								</div>
+							</Match>
 							<Match when={isLoading}>
 								{Array.from({ length: 15 }).map(() => (
 									<TableRow
@@ -74,7 +85,7 @@ export const AppTable = <TData,>({
 									</TableRow>
 								))}
 							</Match>
-							<Match when={!isLoading}>
+							<Match when={isSuccess}>
 								<For each={table.getRowModel().rows}>
 									{(row: any) => (
 										<TableRow

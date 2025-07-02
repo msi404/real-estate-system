@@ -7,7 +7,15 @@ import { TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/banks/ui'
 
 export const BanksManagementWidget: FC = () => {
-	const { table, refetch, pagination, isFetching, isLoading } = useTable()
+	const {
+		table,
+		refetch,
+		pagination,
+		isFetching,
+		isLoading,
+		isError,
+		isSuccess
+	} = useTable()
 
 	return (
 		<div className="space-y-4 w-full">
@@ -16,6 +24,8 @@ export const BanksManagementWidget: FC = () => {
 			</TableToolbar>
 			<Table
 				table={table}
+				isError={isError}
+				isSuccess={isSuccess}
 				isFetching={isFetching}
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}

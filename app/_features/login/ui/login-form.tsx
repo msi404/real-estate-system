@@ -49,7 +49,7 @@ export const LoginForm: FC = () => {
 							/>
 						)}
 					</Field>
-					<Submit label="تسجيل الدخول" />
+					<Submit className="w-full" label="تسجيل الدخول" />
 				</div>
 			</Form>
 		</form>

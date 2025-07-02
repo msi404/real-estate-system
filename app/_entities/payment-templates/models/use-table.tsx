@@ -22,7 +22,7 @@ export const useTable = () => {
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 	const { columns } = useColumns(globalFilter)
 
-	const { data, isLoading, isFetching, refetch } =
+	const { data, isLoading, isFetching, refetch, isError, isSuccess } =
 		useGetApiPaymenttemplateQuery({
 			skip: pagination.pageIndex * pagination.pageSize,
 			take: pagination.pageSize,
@@ -70,6 +70,8 @@ export const useTable = () => {
 		resetFilters,
 		applyFilters,
 		pagination,
+		isError,
+		isSuccess,
 		isFetching,
 		isLoading
 	}

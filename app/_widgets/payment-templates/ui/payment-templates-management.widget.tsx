@@ -16,6 +16,8 @@ export const PaymentTemplatesManagementWidget: FC = () => {
 		resetFilters,
 		applyFilters,
 		pagination,
+		isError,
+		isSuccess,
 		isFetching,
 		isLoading
 	} = useTable()
@@ -35,6 +37,8 @@ export const PaymentTemplatesManagementWidget: FC = () => {
 			</TableToolbar>
 			<Table
 				table={table}
+				isError={isError}
+				isSuccess={isSuccess}
 				isFetching={isFetching}
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}

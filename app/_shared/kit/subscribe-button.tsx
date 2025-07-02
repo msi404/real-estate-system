@@ -13,13 +13,7 @@ export const SubscribeButton: FC<
 	return (
 		<form.Subscribe selector={(state) => state.isSubmitting}>
 			{(isSubmitting) => (
-				<Button
-					{...props}
-					size="lg"
-					className="w-full"
-					type="submit"
-					disabled={isSubmitting}
-				>
+				<Button {...props} size="lg" type="submit" disabled={isSubmitting}>
 					{label}
 				</Button>
 			)}

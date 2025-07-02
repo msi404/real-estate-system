@@ -1,9 +1,27 @@
 'use client'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react'
+import { AnimatePresence, motion, type Variants } from 'motion/react'
 import * as React from 'react'
 
 import { cn } from '@/shared/lib'
+
+const dropdownVariants: Variants = {
+	open: {
+		scaleY: 1,
+		transition: {
+			duration: 0.3,
+			ease: 'easeOut'
+		}
+	},
+	closed: {
+		scaleY: 0.95,
+		transition: {
+			duration: 0.15,
+			ease: 'easeIn'
+		}
+	}
+}
 
 function DropdownMenu({
 	...props
@@ -37,15 +55,30 @@ function DropdownMenuContent({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
 	return (
 		<DropdownMenuPrimitive.Portal>
-			<DropdownMenuPrimitive.Content
-				data-slot="dropdown-menu-content"
-				sideOffset={sideOffset}
-				className={cn(
-					'bg-popover mx-4 text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md',
-					className
-				)}
-				{...props}
-			/>
+			<AnimatePresence>
+				<DropdownMenuPrimitive.Content
+					forceMount
+					data-slot="dropdown-menu-content"
+					sideOffset={sideOffset}
+					asChild
+					{...props}
+				>
+					<motion.div
+						initial="closed"
+						animate="open"
+						exit="closed"
+						variants={dropdownVariants}
+						className={cn(
+							'origin-top',
+							'z-50 min-w-[8rem] ml-14 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md',
+							className
+						)}
+						style={{ transformOrigin: 'top' }}
+					>
+						{props.children}
+					</motion.div>
+				</DropdownMenuPrimitive.Content>
+			</AnimatePresence>
 		</DropdownMenuPrimitive.Portal>
 	)
 }

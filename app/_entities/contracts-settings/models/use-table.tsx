@@ -7,15 +7,15 @@ import {
 } from '@tanstack/react-table'
 import { useState } from 'react'
 
+import { useGetApiContractsettingsQuery } from '@/app/_shared/api/enhanced/apiEnhance'
 import { useColumns } from '@/entities/contracts-settings/models'
-import { useGetApiContractsettingsQuery } from '@/shared/api'
 
 export const useTable = () => {
 	const { columns } = useColumns()
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 
-	const { data, isLoading, isFetching, refetch } =
+	const { data, isLoading, isFetching, refetch, isError, isSuccess } =
 		useGetApiContractsettingsQuery({
 			skip: pagination.pageIndex * pagination.pageSize,
 			take: pagination.pageSize
@@ -42,6 +42,8 @@ export const useTable = () => {
 		refetch,
 		table,
 		pagination,
+		isError,
+		isSuccess,
 		isFetching,
 		isLoading
 	}

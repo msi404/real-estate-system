@@ -8,7 +8,7 @@ export const Filter: FC<{
 	isFetching: boolean
 }> = ({ refetchFn, isFetching }) => {
 	return (
-		<div className="space-x-3 flex justify-end w-full items-center">
+		<div className="space-x-3 flex justify-center items-center">
 			<RefetchButton isFetching={isFetching} refetch={refetchFn} />
 		</div>
 	)

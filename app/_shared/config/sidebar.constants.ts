@@ -67,7 +67,7 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 		title: 'الإدارة',
 		items: [
 			{
-				title: 'البنوك',
+				title: 'المصارف',
 				url: '/banks',
 				icon: 'Landmark',
 				subject: 'BanksPage'

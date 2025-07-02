@@ -16,6 +16,8 @@ export const ContractManagementWidget: FC = () => {
 		resetFilters,
 		applyFilters,
 		pagination,
+		isError,
+		isSuccess,
 		isFetching,
 		isLoading
 	} = useTable()
@@ -35,6 +37,8 @@ export const ContractManagementWidget: FC = () => {
 			</TableToolbar>
 			<Table
 				table={table}
+				isSuccess={isSuccess}
+				isError={isError}
 				isFetching={isFetching}
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}

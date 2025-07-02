@@ -9,11 +9,18 @@ export const Table: FC<TableProps> = ({
 	isFetching,
 	isLoading,
 	pageSize,
+	isError,
+	isSuccess,
 	table
 }) => {
 	return (
 		<Fragment>
-			<AppTable isLoading={isLoading || isFetching} table={table} />
+			<AppTable
+				isError={isError}
+				isSuccess={isSuccess}
+				isLoading={isLoading || isFetching}
+				table={table}
+			/>
 			<AppPagination table={table} total={pageSize} />
 		</Fragment>
 	)
