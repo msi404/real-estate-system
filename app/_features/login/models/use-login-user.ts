@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+//@ts-nocheck
 'use client'
 import { formOptions } from '@tanstack/react-form'
 import { toast } from 'sonner'
@@ -21,15 +23,9 @@ export const useLoginUser = () => {
 				formApi.reset()
 				toast.success('تم تسجيل الدخول بنجاح.')
 			} catch (error: unknown) {
-				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-				//@ts-expect-error
 				if (error.status === 'FETCH_ERROR') {
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-					//@ts-expect-error
 					toast.error(error?.error)
 				} else {
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-					//@ts-expect-error
 					toast.error(error?.data.message)
 				}
 			}

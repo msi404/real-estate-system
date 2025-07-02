@@ -3,6 +3,7 @@ import type { Dispatch, FC, SetStateAction } from 'react'
 import { Fragment } from 'react'
 
 import type { GetApiContractsApiArg } from '@/shared/api'
+import { Icon } from '@/shared/kit'
 import { RefetchButton } from '@/shared/kit'
 import { Button, Input, Label } from '@/shared/ui'
 
@@ -35,6 +36,8 @@ export const Filter: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						icon={<Icon name="Search" />}
+						iconPosition="right"
 						onChange={(e) =>
 							setFormFilter((prev) => ({
 								...prev,
@@ -48,6 +51,8 @@ export const Filter: FC<{
 				<Label>
 					<div>الوحدة</div>
 					<Input
+						icon={<Icon name="Search" />}
+						iconPosition="right"
 						onChange={(e) =>
 							setFormFilter((prev) => ({
 								...prev,

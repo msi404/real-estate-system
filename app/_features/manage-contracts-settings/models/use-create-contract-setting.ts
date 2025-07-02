@@ -3,8 +3,8 @@ import { formOptions } from '@tanstack/react-form'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { usePostApiContractsettingsMutation } from '@/app/_shared/api/enhanced/apiEnhance'
 import { ContractSettingSchema } from '@/features/manage-contracts-settings/models'
+import { usePostApiContractsettingsMutation } from '@/shared/api/enhanced'
 import { useAppForm } from '@/shared/models'
 
 export const useCreateContractSetting = () => {
