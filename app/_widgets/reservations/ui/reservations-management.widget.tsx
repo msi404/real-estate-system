@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { useTable } from '@/entities/reservations/models'
 import { Table } from '@/entities/reservations/ui'
 import { TableToolbar } from '@/shared/kit'
-import { Filter } from '@/widgets/reservations/ui'
+import { ToolbarOptions } from '@/widgets/reservations/ui'
 
 export const ReservationsManagementWidget: FC = () => {
 	const {
@@ -25,7 +25,7 @@ export const ReservationsManagementWidget: FC = () => {
 	return (
 		<div className="space-y-4 w-full">
 			<TableToolbar>
-				<Filter
+				<ToolbarOptions
 					globalFilter={globalFilter}
 					formFilter={formFilter}
 					applyFilters={applyFilters}

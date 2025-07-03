@@ -2,12 +2,13 @@
 import type { Dispatch, FC, SetStateAction } from 'react'
 import { Fragment } from 'react'
 
+import { CreateDialog } from '@/features/manage-reservations/ui'
 import type { GetApiContractsApiArg } from '@/shared/api'
 import { Icon } from '@/shared/kit'
 import { RefetchButton } from '@/shared/kit'
 import { Button, Input, Label } from '@/shared/ui'
 
-export const Filter: FC<{
+export const ToolbarOptions: FC<{
 	refetchFn: VoidFunction
 	resetFilters: VoidFunction
 	applyFilters: VoidFunction
@@ -65,6 +66,7 @@ export const Filter: FC<{
 				</Label>
 			</div>
 			<div className="space-x-3 flex justify-center items-center">
+				<CreateDialog />
 				<RefetchButton isFetching={isFetching} refetch={refetchFn} />
 				<Button disabled={!hasFormFilterValues} onClick={applyFilters}>
 					بحث

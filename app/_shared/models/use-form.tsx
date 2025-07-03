@@ -11,7 +11,7 @@ import { SubscribeButton } from '@/shared/kit/subscribe-button'
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
 	createFormHookContexts()
 
-export const { useAppForm } = createFormHook({
+export const { useAppForm, withForm } = createFormHook({
 	fieldContext,
 	formContext,
 	formComponents: { SubscribeButton },

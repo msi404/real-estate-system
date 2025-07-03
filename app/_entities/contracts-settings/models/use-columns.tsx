@@ -62,7 +62,10 @@ export const useColumns = () => {
 		{
 			id: 'managementAmount',
 			accessorKey: 'managementAmount',
-			header: 'الرسوم الادارية %'
+			header: 'الرسوم الادارية %',
+			cell: ({ cell }: { cell: any }) => {
+				return <span>{cell.getValue()}%</span>
+			}
 		},
 		{
 			id: 'actions',
