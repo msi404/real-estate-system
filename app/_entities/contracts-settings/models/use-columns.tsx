@@ -2,8 +2,8 @@
 import numeral from 'numeral'
 import { Fragment, useState } from 'react'
 
+import type { UpdateContractSettingCommandWithId } from '@/features/manage-contracts-settings/models'
 import { EditDialog } from '@/features/manage-contracts-settings/ui'
-import type { ContractSettingDto2 } from '@/shared/api'
 import { Icon } from '@/shared/kit'
 import { TableColumnHeader } from '@/shared/kit'
 import {
@@ -15,7 +15,7 @@ import {
 	DropdownMenuTrigger
 } from '@/shared/ui'
 
-const Options = ({ item }: { item: ContractSettingDto2 }) => {
+const Options = ({ item }: { item: UpdateContractSettingCommandWithId }) => {
 	const [isDialogOpen, setIsDialogOpen] = useState(false)
 	return (
 		<Fragment>

@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { useTable } from '@/entities/users/models'
 import { Table } from '@/entities/users/ui'
 import { TableToolbar } from '@/shared/kit'
-import { Filter } from '@/widgets/users/ui'
+import { ToolbarOptions } from '@/widgets/users/ui'
 
 export const UsersManagementWidget: FC = () => {
 	const {
@@ -24,8 +24,8 @@ export const UsersManagementWidget: FC = () => {
 
 	return (
 		<div className="space-y-4 w-full">
-			<TableToolbar>
-				<Filter
+			<TableToolbar className="justify-between items-center gap-4">
+				<ToolbarOptions
 					globalFilter={globalFilter}
 					formFilter={formFilter}
 					applyFilters={applyFilters}

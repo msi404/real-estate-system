@@ -18,7 +18,7 @@ export const SecureField: FC<
 		<Label
 			className={cn(
 				!field.state.meta.isValid ? 'text-destructive' : undefined,
-				'grid gap-4'
+				'grid gap-4 w-full'
 			)}
 		>
 			<div>{label}</div>

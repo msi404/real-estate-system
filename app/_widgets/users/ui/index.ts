@@ -1,1 +1,1 @@
-export * from '@/widgets/users/ui/filter'
+export * from '@/app/_widgets/users/ui/toolbar-options'

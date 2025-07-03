@@ -3,13 +3,15 @@ import { formOptions } from '@tanstack/react-form'
 import type { Dispatch, SetStateAction } from 'react'
 import { toast } from 'sonner'
 
-import { ContractSettingSchema } from '@/features/manage-contracts-settings/models'
-import { type ContractSettingDto2 } from '@/shared/api'
+import {
+	ContractSettingSchema,
+	type UpdateContractSettingCommandWithId
+} from '@/features/manage-contracts-settings/models'
 import { usePatchApiContractsettingsByIdMutation } from '@/shared/api/enhanced'
 import { useAppForm } from '@/shared/models'
 
 export const useUpdateContractSetting = (
-	item: ContractSettingDto2,
+	item: UpdateContractSettingCommandWithId & { id: number },
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 ) => {
 	const [updateContractSetting, { isLoading: isLoadingUpdate }] =

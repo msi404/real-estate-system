@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Fragment, useState } from 'react'
 
+import type { UpdateBankFormWithId } from '@/features/manage-banks/models'
 import { EditDialog } from '@/features/manage-banks/ui'
-import { type UpdateBankForm } from '@/shared/api'
 import { Icon, TableColumnHeader } from '@/shared/kit'
 import {
 	DropdownMenu,
@@ -13,7 +13,7 @@ import {
 	DropdownMenuTrigger
 } from '@/shared/ui'
 
-const Options = ({ item }: { item: UpdateBankForm }) => {
+const Options = ({ item }: { item: UpdateBankFormWithId }) => {
 	const [isDialogOpen, setIsDialogOpen] = useState(false)
 	return (
 		<Fragment>

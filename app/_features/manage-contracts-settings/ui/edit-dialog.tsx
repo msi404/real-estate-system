@@ -1,8 +1,10 @@
 'use client'
 import type { Dispatch, FC, SetStateAction } from 'react'
 
-import { useUpdateContractSetting } from '@/features/manage-contracts-settings/models'
-import type { ContractSettingDto2 } from '@/shared/api'
+import {
+	type UpdateContractSettingCommandWithId,
+	useUpdateContractSetting
+} from '@/features/manage-contracts-settings/models'
 import {
 	Button,
 	Dialog,
@@ -41,7 +43,7 @@ const downPaymentTypes: { value: string; label: string }[] = [
 ]
 
 export const EditDialog: FC<{
-	item: ContractSettingDto2
+	item: UpdateContractSettingCommandWithId
 	isDialogOpen: boolean
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 }> = ({ item, setIsDialogOpen, isDialogOpen }) => {

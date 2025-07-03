@@ -3,13 +3,15 @@ import { formOptions } from '@tanstack/react-form'
 import type { Dispatch, SetStateAction } from 'react'
 import { toast } from 'sonner'
 
-import { BankSchema } from '@/features/manage-banks/models'
-import { type UpdateBankForm } from '@/shared/api'
+import {
+	BankSchema,
+	type UpdateBankFormWithId
+} from '@/features/manage-banks/models'
 import { usePatchApiBanksByIdMutation } from '@/shared/api/enhanced'
 import { useAppForm } from '@/shared/models'
 
 export const useUpdateBank = (
-	item: UpdateBankForm,
+	item: UpdateBankFormWithId,
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 ) => {
 	const [updateContractSetting, { isLoading: isLoadingUpdate }] =

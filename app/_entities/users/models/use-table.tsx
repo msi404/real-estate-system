@@ -8,7 +8,8 @@ import {
 import { useState } from 'react'
 
 import { useColumns } from '@/entities/users/models'
-import { type GetApiUserApiArg, useGetApiUserQuery } from '@/shared/api'
+import type { GetApiUserApiArg } from '@/shared/api'
+import { useGetApiUserQuery } from '@/shared/api/enhanced'
 
 export const useTable = () => {
 	const [globalFilter, setGlobalFilter] = useState<GetApiUserApiArg>({})
