@@ -125,6 +125,9 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 						<Match when={cell.getValue() === 1}>
 							<Badge>جديد</Badge>
 						</Match>
+						<Match when={cell.getValue() === 3}>
+							<Badge variant="warning">الدفع قيد المعالجة</Badge>
+						</Match>
 						<Match when={cell.getValue() === 5}>
 							<Badge variant="destructive">مغلق</Badge>
 						</Match>

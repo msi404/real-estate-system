@@ -11,7 +11,7 @@ import { usePatchApiContractsettingsByIdMutation } from '@/shared/api/enhanced'
 import { useAppForm } from '@/shared/models'
 
 export const useUpdateContractSetting = (
-	item: UpdateContractSettingCommandWithId & { id: number },
+	item: UpdateContractSettingCommandWithId,
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 ) => {
 	const [updateContractSetting, { isLoading: isLoadingUpdate }] =
