@@ -1,8 +1,17 @@
 import { api } from '@/shared/api/appApi'
 
 const extendedApi = api.enhanceEndpoints({
-	addTagTypes: ['ContractsSettings'],
+	addTagTypes: ['ContractsSettings', 'Banks'],
 	endpoints: {
+		getApiBanks: {
+			providesTags: ['Banks']
+		},
+		postApiBanks: {
+			invalidatesTags: ['Banks']
+		},
+		patchApiBanksById: {
+			invalidatesTags: ['Banks']
+		},
 		getApiContractsettings: {
 			providesTags: ['ContractsSettings']
 		},
@@ -18,5 +27,8 @@ const extendedApi = api.enhanceEndpoints({
 export const {
 	usePostApiContractsettingsMutation,
 	usePatchApiContractsettingsByIdMutation,
-	useGetApiContractsettingsQuery
+	useGetApiContractsettingsQuery,
+	usePostApiBanksMutation,
+	useGetApiBanksQuery,
+	usePatchApiBanksByIdMutation
 } = extendedApi

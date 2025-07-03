@@ -3116,6 +3116,7 @@ export type CreateBankForm = {
 	accountName?: string
 }
 export type UpdateBankForm = {
+	id?: number
 	name?: string
 	accountNumber?: string
 	accountName?: string

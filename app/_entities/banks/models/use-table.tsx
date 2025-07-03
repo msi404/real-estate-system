@@ -8,7 +8,7 @@ import {
 import { useState } from 'react'
 
 import { useColumns } from '@/entities/banks/models/use-columns'
-import { useGetApiBanksQuery } from '@/shared/api'
+import { useGetApiBanksQuery } from '@/shared/api/enhanced'
 
 export const useTable = () => {
 	const { columns } = useColumns()
