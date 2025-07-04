@@ -1,14 +1,16 @@
 'use client'
+import { Formity, type OnReturn } from '@formity/react'
 import type { FC } from 'react'
+import { useCallback, useState } from 'react'
 
+import type { Status } from '@/features/manage-reservations/models'
+import { schema, type Values } from '@/features/manage-reservations/ui'
 import { Icon } from '@/shared/kit'
 import {
 	Button,
 	Dialog,
-	DialogClose,
 	DialogContent,
 	DialogDescription,
-	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
@@ -16,6 +18,17 @@ import {
 } from '@/shared/ui'
 
 export const CreateDialog: FC = () => {
+	const [status, setStatus] = useState<Status>({
+		type: 'formity',
+		submitting: false
+	})
+
+	const onReturn = useCallback<OnReturn<Values>>(async (output) => {
+		setStatus({ type: 'formity', submitting: true })
+		console.log(output)
+		setStatus({ type: 'end' })
+	}, [])
+
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
@@ -31,13 +44,8 @@ export const CreateDialog: FC = () => {
 					<DialogDescription>استمارة حجز وحدة سكنية</DialogDescription>
 				</DialogHeader>
 				<Separator className="absolute top-20" />
+				<Formity<Values> schema={schema} onReturn={onReturn} />
 				<Separator className=" absolute hidden md:block md:bottom-20 left-0 right-0" />
-				<DialogFooter className="mt-6">
-					<DialogClose asChild>
-						<Button variant="outline">الغاء</Button>
-					</DialogClose>
-					<Button>التالي</Button>
-				</DialogFooter>
 			</DialogContent>
 		</Dialog>
 	)
