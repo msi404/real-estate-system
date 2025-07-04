@@ -1,4 +1,4 @@
-import type { Form, Return, Schema } from '@formity/react'
+import type { Form, Return, Schema, Yield } from '@formity/react'
 import { Fragment } from 'react'
 
 import type {
@@ -14,8 +14,20 @@ import {
 
 export type Values = [
 	Form<CustomerInformationDto>,
+	Yield<{
+		next: [CustomerInformationDto]
+		back: []
+	}>,
 	Form<CustomerAddressDto>,
+	Yield<{
+		next: [CustomerAddressDto]
+		back: []
+	}>,
 	Form<CustomerIdentityDto>,
+	Yield<{
+		next: [CustomerIdentityDto]
+		back: []
+	}>,
 	Return<CustomerInformationDto & CustomerAddressDto & CustomerIdentityDto>
 ]
 
@@ -31,14 +43,16 @@ export const schema: Schema<Values> = [
 			render: ({ values, onNext }) => (
 				<Fragment>
 					<CustomerInformationForm defaultValues={values} onNext={onNext} />
-					{/* <DialogFooter className="mt-6">
-						<DialogClose asChild>
-							<Button variant="outline">الغاء</Button>
-						</DialogClose>
-						<NextButton>التالي</NextButton>
-					</DialogFooter> */}
 				</Fragment>
 			)
+		}
+	},
+	{
+		yield: {
+			next: ({ firstName, middleName, thirdName, fourthName }) => [
+				{ firstName, middleName, thirdName, fourthName }
+			],
+			back: () => []
 		}
 	},
 	{
@@ -56,12 +70,16 @@ export const schema: Schema<Values> = [
 						onBack={onBack}
 						onNext={onNext}
 					/>
-					{/* <DialogFooter className="mt-6">
-						<BackButton onBack={onBack}>رجوع</BackButton>
-						<NextButton>التالي</NextButton>
-					</DialogFooter> */}
 				</Fragment>
 			)
+		}
+	},
+	{
+		yield: {
+			next: ({ govId, zone, street, propertyNumber }) => [
+				{ govId, zone, street, propertyNumber }
+			],
+			back: () => []
 		}
 	},
 	{
@@ -77,12 +95,16 @@ export const schema: Schema<Values> = [
 						onBack={onBack}
 						onNext={onNext}
 					/>
-					{/* <DialogFooter className="mt-6">
-						<BackButton onBack={onBack}>رجوع</BackButton>
-						<NextButton>التالي</NextButton>
-					</DialogFooter> */}
 				</Fragment>
 			)
+		}
+	},
+	{
+		yield: {
+			next: ({ familyNumber, identityNumber }) => [
+				{ familyNumber, identityNumber }
+			],
+			back: () => []
 		}
 	},
 	{

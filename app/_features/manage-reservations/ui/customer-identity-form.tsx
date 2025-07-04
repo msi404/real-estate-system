@@ -58,7 +58,7 @@ export const CustomerIdentityForm: FC<{
 					</div>
 					<div className="flex my-4 justify-between">
 						<BackButton onBack={onBack}>رجوع</BackButton>
-						<NextButton>انشاء</NextButton>
+						<NextButton disabled={disabled}>انشاء</NextButton>
 					</div>
 				</div>
 			</Form>

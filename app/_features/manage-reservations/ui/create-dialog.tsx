@@ -1,5 +1,5 @@
 'use client'
-import { Formity, type OnReturn } from '@formity/react'
+import { Formity, type OnReturn, OnYield } from '@formity/react'
 import type { FC } from 'react'
 import { useCallback, useState } from 'react'
 
@@ -23,6 +23,10 @@ export const CreateDialog: FC = () => {
 		submitting: false
 	})
 
+	const onYield = useCallback<OnYield<Values>>((output) => {
+		console.log(output)
+	}, [])
+
 	const onReturn = useCallback<OnReturn<Values>>(async (output) => {
 		setStatus({ type: 'formity', submitting: true })
 		console.log(output)
@@ -44,7 +48,11 @@ export const CreateDialog: FC = () => {
 					<DialogDescription>استمارة حجز وحدة سكنية</DialogDescription>
 				</DialogHeader>
 				<Separator className="absolute top-20" />
-				<Formity<Values> schema={schema} onReturn={onReturn} />
+				<Formity<Values>
+					schema={schema}
+					onReturn={onReturn}
+					onYield={onYield}
+				/>
 				<Separator className=" absolute hidden md:block md:bottom-24 left-0 right-0" />
 			</DialogContent>
 		</Dialog>

@@ -33,7 +33,6 @@ export const CustomerInformationForm: FC<{
 	return (
 		<form
 			className="flex flex-col gap-6"
-			inert={disabled}
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
@@ -67,14 +66,12 @@ export const CustomerInformationForm: FC<{
 						</Field>
 					</div>
 					<DialogFooter className="my-4">
-						<div className="flex justify-between w-full">
-							<DialogClose>
-								<Button type="button" variant="outline">
-									الغاء
-								</Button>
-							</DialogClose>
-							<NextButton>التالي</NextButton>
-						</div>
+						<DialogClose asChild>
+							<Button type="button" variant="outline">
+								الغاء
+							</Button>
+						</DialogClose>
+						<NextButton disabled={disabled}>التالي</NextButton>
 					</DialogFooter>
 				</div>
 			</Form>
