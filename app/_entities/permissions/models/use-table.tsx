@@ -8,10 +8,8 @@ import {
 import { useState } from 'react'
 
 import { useColumns } from '@/entities/permissions/models'
-import {
-	type GetApiPermissionApiArg,
-	useGetApiPermissionQuery
-} from '@/shared/api'
+import type { GetApiPermissionApiArg } from '@/shared/api'
+import { useGetApiPermissionQuery } from '@/shared/api/enhanced'
 
 export const useTable = () => {
 	const [globalFilter, setGlobalFilter] = useState<GetApiPermissionApiArg>({})

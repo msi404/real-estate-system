@@ -7,7 +7,7 @@ import {
 	PermissionSchema,
 	type UpdatePermissionFormWithId
 } from '@/features/manage-permissions/models'
-import { usePatchApiPermissionByIdMutation } from '@/shared/api'
+import { usePatchApiPermissionByIdMutation } from '@/shared/api/enhanced'
 import { useAppForm } from '@/shared/models'
 
 export const useUpdatePermission = (

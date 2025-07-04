@@ -1,7 +1,7 @@
 import { api } from '@/shared/api/appApi'
 
 const extendedApi = api.enhanceEndpoints({
-	addTagTypes: ['ContractsSettings', 'Banks', 'Users'],
+	addTagTypes: ['ContractsSettings', 'Banks', 'Users', 'Permissions'],
 	endpoints: {
 		getApiBanks: {
 			providesTags: ['Banks']
@@ -29,6 +29,12 @@ const extendedApi = api.enhanceEndpoints({
 		},
 		patchApiUserById: {
 			invalidatesTags: ['Users']
+		},
+		getApiPermission: {
+			providesTags: ['Permissions']
+		},
+		patchApiPermissionById: {
+			invalidatesTags: ['Permissions']
 		}
 	}
 })
@@ -42,5 +48,7 @@ export const {
 	usePatchApiBanksByIdMutation,
 	useGetApiUserQuery,
 	usePostApiUserMutation,
-	usePatchApiUserByIdMutation
+	usePatchApiUserByIdMutation,
+	useGetApiPermissionQuery,
+	usePatchApiPermissionByIdMutation
 } = extendedApi
