@@ -14,7 +14,7 @@ export const useUpdateBank = (
 	item: UpdateBankFormWithId,
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 ) => {
-	const [updateContractSetting, { isLoading: isLoadingUpdate }] =
+	const [updateBank, { isLoading: isLoadingUpdate }] =
 		usePatchApiBanksByIdMutation()
 
 	const formOpt = formOptions({
@@ -25,7 +25,7 @@ export const useUpdateBank = (
 		},
 		onSubmit: async ({ value, formApi }) => {
 			try {
-				await updateContractSetting({
+				await updateBank({
 					id: item.id!,
 					updateBankForm: value
 				}).unwrap()

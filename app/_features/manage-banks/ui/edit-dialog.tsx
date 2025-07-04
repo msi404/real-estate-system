@@ -1,8 +1,10 @@
 'use client'
 import type { Dispatch, FC, SetStateAction } from 'react'
 
-import { useUpdateBank } from '@/features/manage-banks/models'
-import type { UpdateUserForm } from '@/shared/api'
+import {
+	type UpdateBankFormWithId,
+	useUpdateBank
+} from '@/features/manage-banks/models'
 import {
 	Button,
 	Dialog,
@@ -16,7 +18,7 @@ import {
 } from '@/shared/ui'
 
 export const EditDialog: FC<{
-	item: UpdateUserForm & { id: number }
+	item: UpdateBankFormWithId
 	isDialogOpen: boolean
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 }> = ({ item, setIsDialogOpen, isDialogOpen }) => {
