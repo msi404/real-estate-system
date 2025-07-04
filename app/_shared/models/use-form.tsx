@@ -1,7 +1,9 @@
 'use client'
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form'
 
+import { BackButton } from '@/shared/kit/back-button'
 import { Field } from '@/shared/kit/field'
+import { NextButton } from '@/shared/kit/next-button'
 import { NumberField } from '@/shared/kit/number-field'
 import { PriceField } from '@/shared/kit/price-field'
 import { SecureField } from '@/shared/kit/secure-field'
@@ -14,6 +16,6 @@ export const { fieldContext, formContext, useFieldContext, useFormContext } =
 export const { useAppForm, withForm } = createFormHook({
 	fieldContext,
 	formContext,
-	formComponents: { SubscribeButton },
+	formComponents: { SubscribeButton, BackButton, NextButton },
 	fieldComponents: { Field, SecureField, NumberField, SelectField, PriceField }
 })

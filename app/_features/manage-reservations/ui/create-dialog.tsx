@@ -1,7 +1,6 @@
 'use client'
 import type { FC } from 'react'
 
-import { ParentForm } from '@/features/manage-reservations/ui'
 import { Icon } from '@/shared/kit'
 import {
 	Button,
@@ -22,7 +21,7 @@ export const CreateDialog: FC = () => {
 			<DialogTrigger asChild>
 				<Button>
 					<Icon name="SquarePen" />
-					اضافة
+					اضافة استمارة حجز
 				</Button>
 			</DialogTrigger>
 
@@ -32,7 +31,6 @@ export const CreateDialog: FC = () => {
 					<DialogDescription>استمارة حجز وحدة سكنية</DialogDescription>
 				</DialogHeader>
 				<Separator className="absolute top-20" />
-				<ParentForm />
 				<Separator className=" absolute hidden md:block md:bottom-20 left-0 right-0" />
 				<DialogFooter className="mt-6">
 					<DialogClose asChild>

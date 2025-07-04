@@ -14,6 +14,9 @@ importers:
       '@casl/react':
         specifier: ^5.0.0
         version: 5.0.0(@casl/ability@6.7.3)(react@19.1.0)
+      '@formity/react':
+        specifier: ^1.0.0
+        version: 1.0.0(react@19.1.0)
       '@kudojs/toolbox':
         specifier: ^1.1.3
         version: 1.1.3(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -580,6 +583,14 @@ packages:
 
   '@floating-ui/utils@0.2.9':
     resolution: {integrity: sha512-MDWhGtE+eHw5JW7lq4qhc5yRLS11ERl1c7Z6Xd0a58DozHES6EnNNwUWbMiG4J9Cgj053Bhk8zvlhFYKVhULwg==}
+
+  '@formity/react@1.0.0':
+    resolution: {integrity: sha512-L/PMgit/K43VgIcBWsxx3lk17U6InyIdKuGo/TymFfpYnkk7iotCwYI5pxF3HRG+51NCBVr+sJiDtAmZgyackA==}
+    peerDependencies:
+      react: '>=16'
+
+  '@formity/system@1.0.0':
+    resolution: {integrity: sha512-BoKv2RvPm4WWir4Xmxb3cUyZtyXbnSqhxXvlScQUoXDbX57CUuveickpb+FqgdoIjzXed3FGZSES3o2rwsd3FQ==}
 
   '@humanfs/core@0.19.1':
     resolution: {integrity: sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA==}
@@ -4059,6 +4070,13 @@ snapshots:
       react-dom: 19.1.0(react@19.1.0)
 
   '@floating-ui/utils@0.2.9': {}
+
+  '@formity/react@1.0.0(react@19.1.0)':
+    dependencies:
+      '@formity/system': 1.0.0
+      react: 19.1.0
+
+  '@formity/system@1.0.0': {}
 
   '@humanfs/core@0.19.1': {}
 
