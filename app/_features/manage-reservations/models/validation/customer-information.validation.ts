@@ -21,8 +21,7 @@ export const CustomerInformationSchema = object({
 	fourthName: pipe(
 		string('يجب ان تكون احرف وكلمات فقط'),
 		nonEmpty('لا يجب ان يكون فارغ')
-	),
-	gender: pipe(enum_(genderTypes, 'يجب ان يكون احد القيم التالية'))
+	)
 })
 
 export type CustomerInformationDto = InferInput<

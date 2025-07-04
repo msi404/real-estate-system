@@ -45,7 +45,7 @@ export const CreateDialog: FC = () => {
 				</DialogHeader>
 				<Separator className="absolute top-20" />
 				<Formity<Values> schema={schema} onReturn={onReturn} />
-				<Separator className=" absolute hidden md:block md:bottom-20 left-0 right-0" />
+				<Separator className=" absolute hidden md:block md:bottom-24 left-0 right-0" />
 			</DialogContent>
 		</Dialog>
 	)

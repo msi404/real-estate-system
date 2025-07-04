@@ -1,17 +1,22 @@
 import type { Form, Return, Schema } from '@formity/react'
 import { Fragment } from 'react'
 
-import type { CustomerInformationDto } from '@/features/manage-reservations/models'
-import { CustomerInformationForm } from '@/features/manage-reservations/ui'
-import { BackButton, NextButton } from '@/shared/kit'
-import { Button, DialogClose, DialogFooter } from '@/shared/ui'
+import type {
+	CustomerAddressDto,
+	CustomerIdentityDto,
+	CustomerInformationDto
+} from '@/features/manage-reservations/models'
+import {
+	CustomerAddressForm,
+	CustomerIdentityForm,
+	CustomerInformationForm
+} from '@/features/manage-reservations/ui'
+
 export type Values = [
 	Form<CustomerInformationDto>,
-	Form<CustomerInformationDto>,
-	Form<CustomerInformationDto>,
-	Return<
-		CustomerInformationDto & CustomerInformationDto & CustomerInformationDto
-	>
+	Form<CustomerAddressDto>,
+	Form<CustomerIdentityDto>,
+	Return<CustomerInformationDto & CustomerAddressDto & CustomerIdentityDto>
 ]
 
 export const schema: Schema<Values> = [
@@ -21,18 +26,17 @@ export const schema: Schema<Values> = [
 				firstName: ['', []],
 				middleName: ['', []],
 				thirdName: ['', []],
-				fourthName: ['', []],
-				gender: [0, []]
+				fourthName: ['', []]
 			}),
 			render: ({ values, onNext }) => (
 				<Fragment>
 					<CustomerInformationForm defaultValues={values} onNext={onNext} />
-					<DialogFooter className="mt-6">
+					{/* <DialogFooter className="mt-6">
 						<DialogClose asChild>
 							<Button variant="outline">الغاء</Button>
 						</DialogClose>
 						<NextButton>التالي</NextButton>
-					</DialogFooter>
+					</DialogFooter> */}
 				</Fragment>
 			)
 		}
@@ -40,19 +44,22 @@ export const schema: Schema<Values> = [
 	{
 		form: {
 			values: () => ({
-				firstName: ['', []],
-				middleName: ['', []],
-				thirdName: ['', []],
-				fourthName: ['', []],
-				gender: [0, []]
+				govId: ['', []],
+				zone: ['', []],
+				street: ['', []],
+				propertyNumber: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
 				<Fragment>
-					<CustomerInformationForm defaultValues={values} onNext={onNext} />
-					<DialogFooter className="mt-6">
+					<CustomerAddressForm
+						defaultValues={values}
+						onBack={onBack}
+						onNext={onNext}
+					/>
+					{/* <DialogFooter className="mt-6">
 						<BackButton onBack={onBack}>رجوع</BackButton>
 						<NextButton>التالي</NextButton>
-					</DialogFooter>
+					</DialogFooter> */}
 				</Fragment>
 			)
 		}
@@ -60,30 +67,47 @@ export const schema: Schema<Values> = [
 	{
 		form: {
 			values: () => ({
-				firstName: ['', []],
-				middleName: ['', []],
-				thirdName: ['', []],
-				fourthName: ['', []],
-				gender: [0, []]
+				familyNumber: ['', []],
+				identityNumber: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
 				<Fragment>
-					<CustomerInformationForm defaultValues={values} onNext={onNext} />
-					<DialogFooter>
+					<CustomerIdentityForm
+						defaultValues={values}
+						onBack={onBack}
+						onNext={onNext}
+					/>
+					{/* <DialogFooter className="mt-6">
 						<BackButton onBack={onBack}>رجوع</BackButton>
-						<NextButton>انشاء</NextButton>
-					</DialogFooter>
+						<NextButton>التالي</NextButton>
+					</DialogFooter> */}
 				</Fragment>
 			)
 		}
 	},
 	{
-		return: ({ firstName, middleName, thirdName, fourthName, gender }) => ({
+		return: ({
+			firstName,
+			middleName,
+			thirdName,
+			fourthName,
+			govId,
+			zone,
+			street,
+			propertyNumber,
+			familyNumber,
+			identityNumber
+		}) => ({
 			firstName,
 			thirdName,
 			middleName,
 			fourthName,
-			gender
+			govId,
+			zone,
+			street,
+			propertyNumber,
+			familyNumber,
+			identityNumber
 		})
 	}
 ]

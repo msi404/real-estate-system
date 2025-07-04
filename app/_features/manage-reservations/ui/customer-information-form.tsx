@@ -6,8 +6,9 @@ import {
 	type CustomerInformationDto,
 	CustomerInformationSchema
 } from '@/features/manage-reservations/models'
+import { NextButton } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
-
+import { Button, DialogClose, DialogFooter } from '@/shared/ui'
 export const CustomerInformationForm: FC<{
 	defaultValues: CustomerInformationDto
 	onNext: OnNext
@@ -36,7 +37,7 @@ export const CustomerInformationForm: FC<{
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
-				void handleSubmit()
+				handleSubmit(onNext)
 			}}
 		>
 			<Form>
@@ -65,6 +66,16 @@ export const CustomerInformationForm: FC<{
 							)}
 						</Field>
 					</div>
+					<DialogFooter className="my-4">
+						<div className="flex justify-between w-full">
+							<DialogClose>
+								<Button type="button" variant="outline">
+									الغاء
+								</Button>
+							</DialogClose>
+							<NextButton>التالي</NextButton>
+						</div>
+					</DialogFooter>
 				</div>
 			</Form>
 		</form>

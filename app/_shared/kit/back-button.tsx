@@ -14,6 +14,7 @@ export const BackButton: FC<BackButtonProps> = ({ onBack, ...props }) => {
 		<form.Subscribe selector={(state) => state.values}>
 			{(values) => (
 				<Button
+					variant="outline"
 					{...props}
 					size="lg"
 					type="button"
