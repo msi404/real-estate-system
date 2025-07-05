@@ -2,11 +2,13 @@
 import type { Form, Return, Schema, Yield } from '@formity/react'
 
 import type {
+	BankInformationDto,
 	CustomerAddressDto,
 	CustomerIdentityDto,
 	CustomerInformationDto
 } from '@/features/manage-reservations/models'
 import {
+	BankInformationForm,
 	CustomerAddressForm,
 	CustomerIdentityForm,
 	CustomerInformationForm
@@ -28,7 +30,17 @@ export type Values = [
 		next: [CustomerIdentityDto]
 		back: []
 	}>,
-	Return<CustomerInformationDto & CustomerAddressDto & CustomerIdentityDto>
+	Form<BankInformationDto>,
+	Yield<{
+		next: [BankInformationDto]
+		back: []
+	}>,
+	Return<
+		CustomerInformationDto &
+			CustomerAddressDto &
+			CustomerIdentityDto &
+			BankInformationDto
+	>
 ]
 
 export const schema: Schema<Values> = [
@@ -136,6 +148,31 @@ export const schema: Schema<Values> = [
 		}
 	},
 	{
+		form: {
+			values: () => ({
+				name: ['', []],
+				accountNumber: ['', []],
+				accountName: ['', []]
+			}),
+			render: ({ values, onNext, onBack }) => (
+				<BankInformationForm
+					key="bankInormation"
+					defaultValues={values}
+					onBack={onBack}
+					onNext={onNext}
+				/>
+			)
+		}
+	},
+	{
+		yield: {
+			next: ({ name, accountNumber, accountName }) => [
+				{ name, accountNumber, accountName }
+			],
+			back: () => []
+		}
+	},
+	{
 		return: ({
 			firstName,
 			middleName,
@@ -152,7 +189,10 @@ export const schema: Schema<Values> = [
 			propertyNumber,
 			residenceNumber,
 			residenceFormNumber,
-			residenceAddress
+			residenceAddress,
+			name,
+			accountName,
+			accountNumber
 		}) => ({
 			firstName,
 			thirdName,
@@ -169,7 +209,10 @@ export const schema: Schema<Values> = [
 			propertyNumber,
 			residenceNumber,
 			residenceFormNumber,
-			residenceAddress
+			residenceAddress,
+			name,
+			accountName,
+			accountNumber
 		})
 	}
 ]

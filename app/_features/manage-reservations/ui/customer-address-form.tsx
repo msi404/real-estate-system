@@ -68,9 +68,7 @@ export const CustomerAddressForm: FC<{
 						</Field>
 					</div>
 					<div className="flex my-4 justify-between">
-						<BackButton onBack={() => onBack(store.state.values)}>
-							رجوع
-						</BackButton>
+						<BackButton onBack={onBack}>رجوع</BackButton>
 						<NextButton disabled={disabled}>التالي</NextButton>
 					</div>
 				</div>
