@@ -18,7 +18,7 @@ export const CustomerIdentityForm: FC<{
 }> = ({ defaultValues, onNext, onBack, disabled = false }) => {
 	const formOpt = formOptions({
 		defaultValues,
-		onSubmit: onNext,
+		onSubmit: () => onNext(store.state.values),
 		validators: {
 			onSubmit: CustomerIdentitySchema
 		}
@@ -27,7 +27,8 @@ export const CustomerIdentityForm: FC<{
 	const {
 		handleSubmit,
 		AppForm: Form,
-		AppField: Field
+		AppField: Field,
+		store
 	} = useAppForm({
 		...formOpt
 	})
@@ -39,7 +40,7 @@ export const CustomerIdentityForm: FC<{
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
-				handleSubmit(onNext)
+				handleSubmit()
 			}}
 		>
 			<Form>

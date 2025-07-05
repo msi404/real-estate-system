@@ -16,7 +16,7 @@ export const CustomerAddressForm: FC<{
 }> = ({ defaultValues, onNext, onBack, disabled = false }) => {
 	const formOpt = formOptions({
 		defaultValues,
-		onSubmit: onNext,
+		onSubmit: () => onNext(store.state.values),
 		validators: {
 			onSubmit: CustomerAddressSchema
 		}
@@ -38,7 +38,7 @@ export const CustomerAddressForm: FC<{
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
-				handleSubmit(onNext(store.state.values))
+				handleSubmit()
 			}}
 		>
 			<Form>

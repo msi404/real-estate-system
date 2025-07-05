@@ -16,7 +16,7 @@ export const CustomerInformationForm: FC<{
 }> = ({ defaultValues, onNext, disabled = false }) => {
 	const formOpt = formOptions({
 		defaultValues,
-		onSubmit: onNext,
+		onSubmit: () => onNext(store.state.values),
 		validators: {
 			onSubmit: CustomerInformationSchema
 		}
@@ -37,7 +37,7 @@ export const CustomerInformationForm: FC<{
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
-				handleSubmit(onNext(store.state.values))
+				handleSubmit()
 			}}
 		>
 			<Form>
