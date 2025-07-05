@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import type { Form, Return, Schema, Yield } from '@formity/react'
 
 import type {
@@ -37,7 +38,14 @@ export const schema: Schema<Values> = [
 				firstName: ['', []],
 				middleName: ['', []],
 				thirdName: ['', []],
-				fourthName: ['', []]
+				fourthName: ['', []],
+				surname: ['', []],
+				materialStatus: ['', []],
+				//@ts-expect-error
+				gender: ['', []],
+				jobTitle: ['', []],
+				//@ts-expect-error
+				ownershipPercentage: ['', []]
 			}),
 			render: ({ values, onNext }) => (
 				<CustomerInformationForm
@@ -50,8 +58,28 @@ export const schema: Schema<Values> = [
 	},
 	{
 		yield: {
-			next: ({ firstName, middleName, thirdName, fourthName }) => [
-				{ firstName, middleName, thirdName, fourthName }
+			next: ({
+				firstName,
+				middleName,
+				thirdName,
+				fourthName,
+				surname,
+				materialStatus,
+				gender,
+				jobTitle,
+				ownershipPercentage
+			}) => [
+				{
+					firstName,
+					middleName,
+					thirdName,
+					fourthName,
+					surname,
+					materialStatus,
+					gender,
+					jobTitle,
+					ownershipPercentage
+				}
 			],
 			back: () => []
 		}
@@ -85,8 +113,9 @@ export const schema: Schema<Values> = [
 	{
 		form: {
 			values: () => ({
-				familyNumber: ['', []],
-				identityNumber: ['', []]
+				residenceNumber: ['', []],
+				residenceAddress: ['', []],
+				residenceFormNumber: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
 				<CustomerIdentityForm
@@ -100,8 +129,8 @@ export const schema: Schema<Values> = [
 	},
 	{
 		yield: {
-			next: ({ familyNumber, identityNumber }) => [
-				{ familyNumber, identityNumber }
+			next: ({ residenceNumber, residenceFormNumber, residenceAddress }) => [
+				{ residenceNumber, residenceFormNumber, residenceAddress }
 			],
 			back: () => []
 		}
@@ -112,23 +141,35 @@ export const schema: Schema<Values> = [
 			middleName,
 			thirdName,
 			fourthName,
+			surname,
+			materialStatus,
+			gender,
+			jobTitle,
+			ownershipPercentage,
 			govId,
 			zone,
 			street,
 			propertyNumber,
-			familyNumber,
-			identityNumber
+			residenceNumber,
+			residenceFormNumber,
+			residenceAddress
 		}) => ({
 			firstName,
 			thirdName,
 			middleName,
 			fourthName,
+			surname,
+			materialStatus,
+			gender,
+			jobTitle,
+			ownershipPercentage,
 			govId,
 			zone,
 			street,
 			propertyNumber,
-			familyNumber,
-			identityNumber
+			residenceNumber,
+			residenceFormNumber,
+			residenceAddress
 		})
 	}
 ]

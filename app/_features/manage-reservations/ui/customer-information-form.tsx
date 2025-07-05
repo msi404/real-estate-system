@@ -9,6 +9,29 @@ import {
 import { NextButton } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
 import { Button, DialogClose, DialogFooter } from '@/shared/ui'
+
+const genderTypes: { value: number; label: string }[] = [
+	{
+		value: 1,
+		label: 'ذكر'
+	},
+	{
+		value: 2,
+		label: 'انثى'
+	}
+]
+
+const materialStatusTypes: { value: string; label: string }[] = [
+	{
+		value: 'married',
+		label: 'متزوج'
+	},
+	{
+		value: 'divorced',
+		label: 'مطلع'
+	}
+]
+
 export const CustomerInformationForm: FC<{
 	defaultValues: CustomerInformationDto
 	onNext: OnNext
@@ -57,12 +80,54 @@ export const CustomerInformationForm: FC<{
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<Field name="thirdName">
 							{({ Field: TextField }) => (
-								<TextField placeholder="اسم الجد" label="اسم الجد" />
+								<TextField placeholder="الاسم الثالث" label="الاسم الثالث" />
 							)}
 						</Field>
 						<Field name="fourthName">
 							{({ Field: TextField }) => (
-								<TextField placeholder="اسم العائلة" label="اسم العائلة" />
+								<TextField placeholder="الاسم الرابع" label="الاسم الرابع" />
+							)}
+						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+						<Field name="surname">
+							{({ Field: TextField }) => (
+								<TextField placeholder="اللقب" label="اللقب" />
+							)}
+						</Field>
+						<Field name="gender">
+							{({ SelectField }) => (
+								<SelectField
+									options={genderTypes}
+									label="الجنس"
+									placeholder="الجنس"
+								/>
+							)}
+						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+						<Field name="jobTitle">
+							{({ Field: TextField }) => (
+								<TextField placeholder="المهنة" label="المهنة" />
+							)}
+						</Field>
+						<Field name="ownershipPercentage">
+							{({ NumberField }) => (
+								<NumberField
+									placeholder="% نسبة الملكية"
+									label="نسبة الملكية"
+								/>
+							)}
+						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row">
+						<Field name="materialStatus">
+							{({ SelectField }) => (
+								<SelectField
+									options={materialStatusTypes}
+									label="الحالة الاجتماعية"
+									placeholder="الحالة الاجتماعية"
+								/>
 							)}
 						</Field>
 					</div>

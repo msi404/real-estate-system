@@ -1,4 +1,14 @@
-import { enum_, InferInput, nonEmpty, object, pipe, string } from 'valibot'
+import {
+	enum_,
+	InferInput,
+	maxValue,
+	minValue,
+	nonEmpty,
+	number,
+	object,
+	pipe,
+	string
+} from 'valibot'
 
 const genderTypes = {
 	Male: 1,
@@ -21,6 +31,24 @@ export const CustomerInformationSchema = object({
 	fourthName: pipe(
 		string('يجب ان تكون احرف وكلمات فقط'),
 		nonEmpty('لا يجب ان يكون فارغ')
+	),
+	surname: pipe(
+		string('يجب ان تكون احرف وكلمات فقط'),
+		nonEmpty('لا يجب ان يكون فارغ')
+	),
+	gender: pipe(enum_(genderTypes, 'يجب ان يكون احد القيم التالية')),
+	materialStatus: pipe(
+		string('يجب ان تكون احرف وكلمات فقط'),
+		nonEmpty('لا يجب ان يكون فارغ')
+	),
+	jobTitle: pipe(
+		string('يجب ان تكون احرف وكلمات فقط'),
+		nonEmpty('لا يجب ان يكون فارغ')
+	),
+	ownershipPercentage: pipe(
+		number('يجب ان يكون ارقام فقط'),
+		maxValue(100, 'لا يجب ان تكون اكبر من 100%'),
+		minValue(1, 'يجب ان تكون على الاقل 1%')
 	)
 })
 

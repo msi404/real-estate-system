@@ -46,14 +46,24 @@ export const CustomerIdentityForm: FC<{
 			<Form>
 				<div className="grid gap-4">
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
-						<Field name="familyNumber">
+						<Field name="residenceNumber">
 							{({ Field: TextField }) => (
-								<TextField placeholder="رقم العائلة" label="رقم العائلة" />
+								<TextField placeholder="رقم الاقامة" label="رقم الاقامة" />
 							)}
 						</Field>
-						<Field name="identityNumber">
+						<Field name="residenceFormNumber">
 							{({ Field: TextField }) => (
-								<TextField label="رقم الهوية" placeholder="رقم الهوية" />
+								<TextField
+									label="رقم استمارة الاقامة"
+									placeholder="رقم استمارة الاقامة"
+								/>
+							)}
+						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row">
+						<Field name="residenceAddress">
+							{({ Field: TextField }) => (
+								<TextField label="عنوان الاقامة" placeholder="عنوان الاقامة" />
 							)}
 						</Field>
 					</div>
