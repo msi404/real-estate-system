@@ -25,7 +25,8 @@ export const CustomerInformationForm: FC<{
 	const {
 		handleSubmit,
 		AppForm: Form,
-		AppField: Field
+		AppField: Field,
+		store
 	} = useAppForm({
 		...formOpt
 	})
@@ -36,7 +37,7 @@ export const CustomerInformationForm: FC<{
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
-				handleSubmit(onNext)
+				handleSubmit(onNext(store.state.values))
 			}}
 		>
 			<Form>

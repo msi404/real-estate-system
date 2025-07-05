@@ -1,5 +1,4 @@
 import type { Form, Return, Schema, Yield } from '@formity/react'
-import { Fragment } from 'react'
 
 import type {
 	CustomerAddressDto,
@@ -41,9 +40,11 @@ export const schema: Schema<Values> = [
 				fourthName: ['', []]
 			}),
 			render: ({ values, onNext }) => (
-				<Fragment>
-					<CustomerInformationForm defaultValues={values} onNext={onNext} />
-				</Fragment>
+				<CustomerInformationForm
+					key="information"
+					defaultValues={values}
+					onNext={onNext}
+				/>
 			)
 		}
 	},
@@ -64,13 +65,12 @@ export const schema: Schema<Values> = [
 				propertyNumber: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
-				<Fragment>
-					<CustomerAddressForm
-						defaultValues={values}
-						onBack={onBack}
-						onNext={onNext}
-					/>
-				</Fragment>
+				<CustomerAddressForm
+					key="address"
+					defaultValues={values}
+					onBack={onBack}
+					onNext={onNext}
+				/>
 			)
 		}
 	},
@@ -89,13 +89,12 @@ export const schema: Schema<Values> = [
 				identityNumber: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
-				<Fragment>
-					<CustomerIdentityForm
-						defaultValues={values}
-						onBack={onBack}
-						onNext={onNext}
-					/>
-				</Fragment>
+				<CustomerIdentityForm
+					key="identity"
+					defaultValues={values}
+					onBack={onBack}
+					onNext={onNext}
+				/>
 			)
 		}
 	},

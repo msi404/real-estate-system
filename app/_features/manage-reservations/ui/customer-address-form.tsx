@@ -25,7 +25,8 @@ export const CustomerAddressForm: FC<{
 	const {
 		handleSubmit,
 		AppForm: Form,
-		AppField: Field
+		AppField: Field,
+		store
 	} = useAppForm({
 		...formOpt
 	})
@@ -37,7 +38,7 @@ export const CustomerAddressForm: FC<{
 			onSubmit={(e) => {
 				e.preventDefault()
 				e.stopPropagation()
-				handleSubmit(onNext)
+				handleSubmit(onNext(store.state.values))
 			}}
 		>
 			<Form>
@@ -67,7 +68,9 @@ export const CustomerAddressForm: FC<{
 						</Field>
 					</div>
 					<div className="flex my-4 justify-between">
-						<BackButton onBack={onBack}>رجوع</BackButton>
+						<BackButton onBack={() => onBack(store.state.values)}>
+							رجوع
+						</BackButton>
 						<NextButton disabled={disabled}>التالي</NextButton>
 					</div>
 				</div>
