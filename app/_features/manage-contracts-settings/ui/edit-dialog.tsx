@@ -5,6 +5,7 @@ import {
 	type UpdateContractSettingCommandWithId,
 	useUpdateContractSetting
 } from '@/features/manage-contracts-settings/models'
+import { InputRow } from '@/shared/kit'
 import {
 	Button,
 	Dialog,
@@ -75,7 +76,7 @@ export const EditDialog: FC<{
 				>
 					<Form>
 						<div className="grid gap-4">
-							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+							<InputRow>
 								<Field name="name">
 									{({ Field: TextField }) => (
 										<TextField
@@ -95,8 +96,8 @@ export const EditDialog: FC<{
 										/>
 									)}
 								</Field>
-							</div>
-							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+							</InputRow>
+							<InputRow>
 								<Field name="managementAmount">
 									{({ NumberField }) => (
 										<NumberField
@@ -115,7 +116,7 @@ export const EditDialog: FC<{
 										/>
 									)}
 								</Field>
-							</div>
+							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="downPayment">
 									{({ NumberField }) => (

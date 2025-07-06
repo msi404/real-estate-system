@@ -2,7 +2,7 @@
 import type { FC } from 'react'
 
 import { useCreateBank } from '@/features/manage-banks/models'
-import { Icon } from '@/shared/kit'
+import { Icon, InputRow } from '@/shared/kit'
 import {
 	Button,
 	Dialog,
@@ -53,7 +53,7 @@ export const CreateDialog: FC = () => {
 				>
 					<Form>
 						<div className="grid gap-4">
-							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+							<InputRow>
 								<Field name="name">
 									{({ Field: TextField }) => (
 										<TextField
@@ -73,7 +73,7 @@ export const CreateDialog: FC = () => {
 										/>
 									)}
 								</Field>
-							</div>
+							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="accountName">
 									{({ Field: TextField }) => (

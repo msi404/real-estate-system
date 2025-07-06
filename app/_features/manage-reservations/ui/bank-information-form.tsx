@@ -6,7 +6,7 @@ import {
 	type BankInformationDto,
 	BankInformationSchema
 } from '@/features/manage-reservations/models'
-import { BackButton, NextButton } from '@/shared/kit'
+import { BackButton, InputRow, NextButton } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
 export const BankInformationForm: FC<{
 	defaultValues: BankInformationDto
@@ -50,7 +50,7 @@ export const BankInformationForm: FC<{
 							)}
 						</Field>
 					</div>
-					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+					<InputRow>
 						<Field name="accountName">
 							{({ Field: TextField }) => (
 								<TextField placeholder="اسم الحساب" label="اسم الحساب" />
@@ -61,7 +61,7 @@ export const BankInformationForm: FC<{
 								<TextField label="رقم الحساب" placeholder="رقم الحساب" />
 							)}
 						</Field>
-					</div>
+					</InputRow>
 					<div className="flex my-4 justify-between">
 						<BackButton onBack={onBack}>رجوع</BackButton>
 						<NextButton disabled={disabled}>انشاء</NextButton>

@@ -5,6 +5,7 @@ import {
 	type UpdateUserFormWithId,
 	useUpdateUser
 } from '@/features/manage-users/models'
+import { InputRow } from '@/shared/kit'
 import {
 	Button,
 	Dialog,
@@ -50,7 +51,7 @@ export const EditDialog: FC<{
 				>
 					<Form>
 						<div className="grid gap-4">
-							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+							<InputRow>
 								<Field name="firstName">
 									{({ Field: TextField }) => (
 										<TextField
@@ -69,8 +70,8 @@ export const EditDialog: FC<{
 										/>
 									)}
 								</Field>
-							</div>
-							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+							</InputRow>
+							<InputRow>
 								<Field name="lastName">
 									{({ Field: TextField }) => (
 										<TextField
@@ -89,7 +90,7 @@ export const EditDialog: FC<{
 										/>
 									)}
 								</Field>
-							</div>
+							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="password">
 									{({ SecureField }) => (
