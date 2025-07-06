@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { useTable } from '@/entities/reservations/models'
 import { Table } from '@/entities/reservations/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { ToolbarOptions } from '@/widgets/reservations/ui'
 
 export const ReservationsManagementWidget: FC = () => {
@@ -23,7 +23,7 @@ export const ReservationsManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar>
 				<ToolbarOptions
 					globalFilter={globalFilter}
@@ -43,6 +43,6 @@ export const ReservationsManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

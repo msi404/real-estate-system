@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { useTable } from '@/entities/payment-templates/models'
 import { Table } from '@/entities/payment-templates/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/payment-templates/ui'
 
 export const PaymentTemplatesManagementWidget: FC = () => {
@@ -23,7 +23,7 @@ export const PaymentTemplatesManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar>
 				<Filter
 					globalFilter={globalFilter}
@@ -43,6 +43,6 @@ export const PaymentTemplatesManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

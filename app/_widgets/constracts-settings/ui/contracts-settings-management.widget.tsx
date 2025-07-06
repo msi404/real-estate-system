@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { useTable } from '@/entities/contracts-settings/models'
 import { Table } from '@/entities/contracts-settings/ui'
 import { CreateDialog } from '@/features/manage-contracts-settings/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/constracts-settings/ui'
 
 export const ContractSettingsManagementWidget: FC = () => {
@@ -19,7 +19,7 @@ export const ContractSettingsManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar className="justify-end gap-4">
 				<CreateDialog />
 				<Filter refetchFn={refetch} isFetching={isFetching} />
@@ -32,6 +32,6 @@ export const ContractSettingsManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

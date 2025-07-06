@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { useTable } from '@/entities/users/models'
 import { Table } from '@/entities/users/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { ToolbarOptions } from '@/widgets/users/ui'
 
 export const UsersManagementWidget: FC = () => {
@@ -23,7 +23,7 @@ export const UsersManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar className="justify-between items-center gap-4">
 				<ToolbarOptions
 					globalFilter={globalFilter}
@@ -43,6 +43,6 @@ export const UsersManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

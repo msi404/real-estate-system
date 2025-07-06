@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { useTable } from '@/entities/banks/models'
 import { Table } from '@/entities/banks/ui'
 import { CreateDialog } from '@/features/manage-banks/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/banks/ui'
 
 export const BanksManagementWidget: FC = () => {
@@ -19,7 +19,7 @@ export const BanksManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar className="justify-end gap-4">
 				<CreateDialog />
 				<Filter isFetching={isFetching} refetchFn={refetch} />
@@ -32,6 +32,6 @@ export const BanksManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

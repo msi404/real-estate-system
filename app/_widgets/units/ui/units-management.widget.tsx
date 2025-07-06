@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { useTable } from '@/entities/units/models'
 import { Table } from '@/entities/units/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/units/ui'
 
 export const UnitsManagementWidget: FC = () => {
@@ -23,7 +23,7 @@ export const UnitsManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar>
 				<Filter
 					globalFilter={globalFilter}
@@ -43,6 +43,6 @@ export const UnitsManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { useTable } from '@/entities/contracts/models'
 import { Table } from '@/entities/contracts/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/contracts/ui'
 
 export const ContractManagementWidget: FC = () => {
@@ -23,7 +23,7 @@ export const ContractManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar>
 				<Filter
 					globalFilter={globalFilter}
@@ -43,6 +43,6 @@ export const ContractManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

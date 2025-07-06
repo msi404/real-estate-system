@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { useTable } from '@/entities/permissions/models'
 import { Table } from '@/entities/permissions/ui'
-import { TableToolbar } from '@/shared/kit'
+import { ResponsiveContainer, TableToolbar } from '@/shared/kit'
 import { Filter } from '@/widgets/permissions/ui'
 
 export const PermissionsManagementWidget: FC = () => {
@@ -23,7 +23,7 @@ export const PermissionsManagementWidget: FC = () => {
 	} = useTable()
 
 	return (
-		<div className="space-y-4 w-full">
+		<ResponsiveContainer>
 			<TableToolbar>
 				<Filter
 					globalFilter={globalFilter}
@@ -43,6 +43,6 @@ export const PermissionsManagementWidget: FC = () => {
 				isLoading={isLoading}
 				pageSize={pagination.pageSize}
 			/>
-		</div>
+		</ResponsiveContainer>
 	)
 }

@@ -28,7 +28,7 @@ const materialStatusTypes: { value: string; label: string }[] = [
 	},
 	{
 		value: 'divorced',
-		label: 'مطلع'
+		label: 'مطلق'
 	}
 ]
 

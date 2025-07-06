@@ -59,7 +59,7 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 		},
 		{
 			id: 'customerFirstName',
-			accessorKey: 'customer.firstName',
+			accessorKey: 'customer',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="اسم الزبون" />
 			),
@@ -67,11 +67,13 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 				return (
 					<Switch>
 						<Match when={cell.getValue() !== undefined}>
-							<Highlighter
-								searchWords={[globalFilter.customerName!]}
-								autoEscape
-								textToHighlight={cell.getValue()}
-							/>
+							<div className="max-w-50 break-words whitespace-normal">
+								<Highlighter
+									searchWords={[globalFilter.customerName!]}
+									autoEscape
+									textToHighlight={`${cell.getValue().firstName} ${cell.getValue().middleName} ${cell.getValue().thirdName} ${cell.getValue().fourthName}`}
+								/>
+							</div>
 						</Match>
 						<Match when={cell.getValue() === undefined}>
 							<span>لا يوجد بيانات</span>
