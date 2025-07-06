@@ -1,8 +1,9 @@
+import { PageContainer } from '@/shared/kit'
 import { UnitsManagementWidget } from '@/widgets/units'
 export const UnitsPage = () => {
 	return (
-		<div className="grid items-center justify-items-center min-h-screen py-12">
+		<PageContainer>
 			<UnitsManagementWidget />
-		</div>
+		</PageContainer>
 	)
 }

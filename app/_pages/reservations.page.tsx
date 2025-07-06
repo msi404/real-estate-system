@@ -1,8 +1,9 @@
+import { PageContainer } from '@/shared/kit'
 import { ReservationsManagementWidget } from '@/widgets/reservations'
 export const ReservationsPage = () => {
 	return (
-		<div className="grid items-center justify-items-center min-h-screen py-12">
+		<PageContainer>
 			<ReservationsManagementWidget />
-		</div>
+		</PageContainer>
 	)
 }

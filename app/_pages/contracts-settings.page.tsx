@@ -1,8 +1,9 @@
+import { PageContainer } from '@/shared/kit'
 import { ContractSettingsManagementWidget } from '@/widgets/constracts-settings'
 export const ContractsSettingsPage = () => {
 	return (
-		<div className="grid items-center justify-items-center min-h-screen py-12">
+		<PageContainer>
 			<ContractSettingsManagementWidget />
-		</div>
+		</PageContainer>
 	)
 }

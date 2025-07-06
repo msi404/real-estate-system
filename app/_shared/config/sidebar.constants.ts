@@ -93,9 +93,9 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 		items: [
 			{
 				title: 'تقرير العقود',
-				url: '/banks',
+				url: '/contracts-report',
 				icon: 'ChartColumn',
-				subject: 'BanksPage'
+				subject: 'ContractsReportPage'
 			},
 			{
 				title: 'تقرير الحجز',
