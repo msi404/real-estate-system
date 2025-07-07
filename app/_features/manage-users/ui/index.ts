@@ -1,3 +1,6 @@
 export * from '@/app/_features/manage-users/ui/create-dialog'
 export * from '@/app/_features/manage-users/ui/edit-dialog'
 export * from '@/app/_features/manage-users/ui/edit-permissions-dialog'
+export * from '@/app/_features/manage-users/ui/manage-banks-form'
+export * from '@/app/_features/manage-users/ui/manage-blocks-form'
+export * from '@/app/_features/manage-users/ui/permissions-sidebar'
