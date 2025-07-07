@@ -32,7 +32,7 @@ export const ToolbarOptions: FC<{
 	)
 	return (
 		<Fragment>
-			<div className="flex flex-wrap items-center gap-8 w-3xl">
+			<div className="flex md:flex-wrap items-center gap-8 w-3xl">
 				<InputRow className="w-full">
 					<Label className="flex md:gap-10 w-full">
 						<div>الاسم</div>
@@ -84,7 +84,7 @@ export const ToolbarOptions: FC<{
 							value={formFilter.contractNumber ?? ''}
 						/>
 					</Label>
-					<Label className="flex md:gap-5 w-full">
+					<Label className="flex md:gap-5 gap-7 w-full">
 						<div>الوحدة</div>
 						<Input
 							icon={<Icon name="Search" />}

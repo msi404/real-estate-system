@@ -99,9 +99,9 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 			},
 			{
 				title: 'تقرير الحجز',
-				url: '/users',
+				url: '/reservations-report',
 				icon: 'ChartColumn',
-				subject: 'UsersPage'
+				subject: 'ReservationsReportPage'
 			},
 			{
 				title: 'تقرير الوحدات',

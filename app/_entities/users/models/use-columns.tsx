@@ -5,7 +5,7 @@ import { Fragment, useState } from 'react'
 import Highlighter from 'react-highlight-words'
 
 import type { UpdateUserFormWithId } from '@/features/manage-users/models'
-import { EditDialog } from '@/features/manage-users/ui'
+import { EditDialog, EditPermissionsDialog } from '@/features/manage-users/ui'
 import type { GetApiUserApiArg } from '@/shared/api'
 import { Icon } from '@/shared/kit'
 import { TableColumnHeader } from '@/shared/kit'
@@ -20,6 +20,7 @@ import {
 
 const Options = ({ item }: { item: UpdateUserFormWithId }) => {
 	const [isDialogOpen, setIsDialogOpen] = useState(false)
+	const [isPermissionDialogOpen, setIsPermissionDialogOpen] = useState(false)
 	return (
 		<Fragment>
 			<DropdownMenu>
@@ -33,12 +34,21 @@ const Options = ({ item }: { item: UpdateUserFormWithId }) => {
 						<Icon name="SquarePen" />
 						تعديل
 					</DropdownMenuItem>
+					<DropdownMenuItem onClick={() => setIsPermissionDialogOpen(true)}>
+						<Icon name="Lock" />
+						الصلاحيات
+					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
 			<EditDialog
 				item={item}
 				isDialogOpen={isDialogOpen}
 				setIsDialogOpen={setIsDialogOpen}
+			/>
+			<EditPermissionsDialog
+				item={item}
+				isDialogOpen={isPermissionDialogOpen}
+				setIsDialogOpen={setIsPermissionDialogOpen}
 			/>
 		</Fragment>
 	)

@@ -32,8 +32,8 @@ export const Filter: FC<{
 
 	return (
 		<Fragment>
-			<div className="flex gap-4 mx-4">
-				<Label>
+			<div className="flex md:flex-wrap gap-4 mx-4">
+				<Label className="md:gap-4">
 					<div className="">العقد</div>
 					<Input
 						icon={<Icon name="Search" />}

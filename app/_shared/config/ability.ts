@@ -13,6 +13,7 @@ export type Subjects =
 	| 'PermissionsPage'
 	| 'PaymentTemplatesPage'
 	| 'ContractsReportPage'
+	| 'ReservationsReportPage'
 	| 'all'
 
 export type AppAbility = MongoAbility<[Actions, Subjects]>
