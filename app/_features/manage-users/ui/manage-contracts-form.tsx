@@ -13,18 +13,11 @@ export const ManageContractsForm = withForm({
 	},
 
 	render: function Render({
-		form: { AppField: Field, AppForm: Form, handleSubmit: onSubmit, state },
+		form: { AppField: Field, AppForm: Form, state },
 		title
 	}) {
 		return (
-			<form
-				className="flex flex-col gap-6 overflow-x-hidden overflow-y-auto"
-				onSubmit={(e) => {
-					e.preventDefault()
-					e.stopPropagation()
-					onSubmit()
-				}}
-			>
+			<form className="flex flex-col gap-6 overflow-x-hidden overflow-y-auto">
 				<h1 className="font-bold text-xl">{title}</h1>
 				<Form>
 					<Card className="grid gap-4 shadow-none">

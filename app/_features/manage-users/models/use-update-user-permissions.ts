@@ -4,18 +4,17 @@ import type { Dispatch, SetStateAction } from 'react'
 import { toast } from 'sonner'
 
 import {
-	type UpdateUserFormWithId,
-	UpdateUserSchema
-} from '@/features/manage-users/models'
-import { usePatchApiUserByIdMutation } from '@/shared/api/enhanced'
+	type PutApiUserByIdPermissionsApiArg,
+	usePutApiUserByIdPermissionsMutation
+} from '@/shared/api'
 import { useAppForm } from '@/shared/models'
 
 export const useUpdateUserPermissions = (
-	item: UpdateUserFormWithId,
+	item: PutApiUserByIdPermissionsApiArg,
 	setIsDialogOpen: Dispatch<SetStateAction<boolean>>
 ) => {
-	const [updateUser, { isLoading: isLoadingUpdate }] =
-		usePatchApiUserByIdMutation()
+	const [updateUserPermissions, { isLoading: isLoadingUpdate }] =
+		usePutApiUserByIdPermissionsMutation()
 
 	const formOpt = formOptions({
 		defaultValues: {
@@ -26,9 +25,9 @@ export const useUpdateUserPermissions = (
 		},
 		onSubmit: async ({ value, formApi }) => {
 			try {
-				await updateUser({
+				await updateUserPermissions({
 					id: item.id!,
-					updateUserForm: value
+					updateUserPermissionsForm: value
 				}).unwrap()
 				formApi.reset()
 				toast.success('تم تعديل المستخدم')
@@ -49,9 +48,6 @@ export const useUpdateUserPermissions = (
 			} finally {
 				setIsDialogOpen(false)
 			}
-		},
-		validators: {
-			onSubmit: UpdateUserSchema
 		}
 	})
 

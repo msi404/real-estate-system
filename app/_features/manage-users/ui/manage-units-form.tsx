@@ -13,18 +13,11 @@ export const ManageUnitsForm = withForm({
 	},
 
 	render: function Render({
-		form: { AppField: Field, AppForm: Form, handleSubmit: onSubmit, state },
+		form: { AppField: Field, AppForm: Form, state },
 		title
 	}) {
 		return (
-			<form
-				className="flex flex-col gap-6"
-				onSubmit={(e) => {
-					e.preventDefault()
-					e.stopPropagation()
-					onSubmit()
-				}}
-			>
+			<div className="flex flex-col gap-6">
 				<h1 className="font-bold text-xl">{title}</h1>
 				<Form>
 					<Card className="grid gap-4 shadow-none overflow-hidden">
@@ -84,7 +77,7 @@ export const ManageUnitsForm = withForm({
 						</FieldContainer>
 					</Card>
 				</Form>
-			</form>
+			</div>
 		)
 	}
 })
