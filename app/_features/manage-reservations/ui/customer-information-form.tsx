@@ -64,7 +64,7 @@ export const CustomerInformationForm: FC<{
 			}}
 		>
 			<Form>
-				<div className="grid gap-4">
+				<div className="grid gap-4 flex-row-reverse">
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<Field name="firstName">
 							{({ Field: TextField }) => (
@@ -132,12 +132,12 @@ export const CustomerInformationForm: FC<{
 						</Field>
 					</div>
 					<DialogFooter className="my-4">
+						<NextButton disabled={disabled}>التالي</NextButton>
 						<DialogClose asChild>
 							<Button type="button" variant="outline">
 								الغاء
 							</Button>
 						</DialogClose>
-						<NextButton disabled={disabled}>التالي</NextButton>
 					</DialogFooter>
 				</div>
 			</Form>

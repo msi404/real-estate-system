@@ -16,7 +16,7 @@ export const PermissionsSidebar: FC<{
 	selectedSidebarItem: (typeof SIDEBAR_ITEMS)[number]
 }> = ({ onSelect, selectedSidebarItem }) => {
 	return (
-		<SidebarContent className="py-8">
+		<SidebarContent className="py-8 border border-l">
 			<For each={SIDEBAR_ITEMS}>
 				{(item) => (
 					<SidebarMenu key={item.uri}>

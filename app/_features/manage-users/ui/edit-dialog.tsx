@@ -104,10 +104,10 @@ export const EditDialog: FC<{
 							</div>
 							<Separator className=" absolute hidden md:block md:bottom-20 left-0 right-0" />
 							<DialogFooter className="mt-6">
+								<Submit label="تعديل" />
 								<DialogClose asChild>
 									<Button variant="outline">الغاء</Button>
 								</DialogClose>
-								<Submit label="تعديل" />
 							</DialogFooter>
 						</div>
 					</Form>

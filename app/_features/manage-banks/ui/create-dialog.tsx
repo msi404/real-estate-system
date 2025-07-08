@@ -87,10 +87,10 @@ export const CreateDialog: FC = () => {
 							</div>
 							<Separator className=" absolute hidden md:block md:bottom-20 left-0 right-0" />
 							<DialogFooter className="mt-6">
+								<Submit label="انشاء" />
 								<DialogClose asChild>
 									<Button variant="outline">الغاء</Button>
 								</DialogClose>
-								<Submit label="انشاء" />
 							</DialogFooter>
 						</div>
 					</Form>

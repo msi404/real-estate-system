@@ -17,7 +17,7 @@ export const ManageContractsForm = withForm({
 		title
 	}) {
 		return (
-			<form className="flex flex-col gap-6 overflow-x-hidden overflow-y-auto">
+			<div className="flex flex-col gap-6 overflow-x-hidden overflow-y-auto">
 				<h1 className="font-bold text-xl">{title}</h1>
 				<Form>
 					<Card className="grid gap-4 shadow-none">
@@ -143,7 +143,7 @@ export const ManageContractsForm = withForm({
 						</FieldContainer>
 					</Card>
 				</Form>
-			</form>
+			</div>
 		)
 	}
 })
