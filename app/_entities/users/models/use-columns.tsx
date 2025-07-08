@@ -4,9 +4,11 @@ import parsePhoneNumber from 'libphonenumber-js'
 import { Fragment, useState } from 'react'
 import Highlighter from 'react-highlight-words'
 
-import type { UpdateUserFormWithId } from '@/features/manage-users/models'
 import { EditDialog, EditPermissionsDialog } from '@/features/manage-users/ui'
-import type { GetApiUserApiArg } from '@/shared/api'
+import type {
+	GetApiUserApiArg,
+	PutApiUserByIdPermissionsApiArg
+} from '@/shared/api'
 import { Icon } from '@/shared/kit'
 import { TableColumnHeader } from '@/shared/kit'
 import {
@@ -18,7 +20,7 @@ import {
 	DropdownMenuTrigger
 } from '@/shared/ui'
 
-const Options = ({ item }: { item: UpdateUserFormWithId }) => {
+const Options = ({ item }: { item: PutApiUserByIdPermissionsApiArg }) => {
 	const [isDialogOpen, setIsDialogOpen] = useState(false)
 	const [isPermissionDialogOpen, setIsPermissionDialogOpen] = useState(false)
 	return (
