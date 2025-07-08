@@ -9,8 +9,22 @@ import {
 	useUpdateUserPermissions
 } from '@/features/manage-users/models'
 import {
+	ManageAccountsForm,
+	ManageAttachmentsForm,
 	ManageBanksForm,
 	ManageBlocksForm,
+	ManageComplexForm,
+	ManageContractsForm,
+	ManagePaymentsTemplatesForm,
+	ManagePermissionsForm,
+	ManagePermissionsGroupsForm,
+	ManageServicesForm,
+	ManageStatsForm,
+	ManageTemplatesForm,
+	ManageUnitsForm,
+	ManageUsersForm,
+	ManageZonesForm,
+	ManageZonesTypesForm,
 	PermissionsSidebar
 } from '@/features/manage-users/ui'
 import {
@@ -35,13 +49,13 @@ export const EditPermissionsDialog: FC<{
 
 	return (
 		<Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-			<DialogContent className="p-0 flex md:overflow-hidden">
+			<DialogContent className="p-0 flex mb-0">
 				<SidebarProvider defaultOpen>
 					<PermissionsSidebar
 						selectedSidebarItem={selectedSidebarItem}
 						onSelect={setSelectedSidebarItem}
 					/>
-					<div className="flex flex-col md:w-[400px] px-4 pt-10 border">
+					<div className="flex flex-col md:w-[400px] px-4 pt-10">
 						<DialogHeader className="mb-6">
 							<DialogTitle>تعديل صلاحيات المستخدم</DialogTitle>
 							<DialogDescription>
@@ -49,11 +63,56 @@ export const EditPermissionsDialog: FC<{
 							</DialogDescription>
 						</DialogHeader>
 						<Switch>
-							<Match when={selectedSidebarItem.uri === '/'}>
+							<Match when={selectedSidebarItem.uri === '/banks'}>
 								<ManageBanksForm title="المصارف" form={form} />
 							</Match>
-							<Match when={selectedSidebarItem.uri === '/contracts'}>
+							<Match when={selectedSidebarItem.uri === '/blocks'}>
 								<ManageBlocksForm title="الاحياء" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/stats'}>
+								<ManageStatsForm title="الحالات" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/contracts'}>
+								<ManageContractsForm title="العقود" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/templates'}>
+								<ManageTemplatesForm title="القوالب" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/permissions'}>
+								<ManagePermissionsForm title="الصلاحيات" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/permissions-groups'}>
+								<ManagePermissionsGroupsForm
+									title="مجاميع الصلاحيات"
+									form={form}
+								/>
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/services'}>
+								<ManageServicesForm title="الخدمات" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/units'}>
+								<ManageUnitsForm title="الوحدات" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/users'}>
+								<ManageUsersForm title="المستخدمين" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/zones'}>
+								<ManageZonesForm title="المناطق" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/zones-types'}>
+								<ManageZonesTypesForm title="انواع المناطق" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/attachments'}>
+								<ManageAttachmentsForm title="المرفقات" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/resident-complex'}>
+								<ManageComplexForm title="المجمع السكني" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/payments-templates'}>
+								<ManagePaymentsTemplatesForm title="نماذج الدفع" form={form} />
+							</Match>
+							<Match when={selectedSidebarItem.uri === '/accounts'}>
+								<ManageAccountsForm title="الحسابات" form={form} />
 							</Match>
 						</Switch>
 					</div>

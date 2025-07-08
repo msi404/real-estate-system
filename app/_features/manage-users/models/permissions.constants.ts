@@ -9,72 +9,82 @@ type SidebarItem = {
 export const SIDEBAR_ITEMS: SidebarItem[] = [
 	{
 		title: 'المصارف',
-		uri: '/',
+		uri: '/banks',
 		icon: 'Landmark'
 	},
 	{
 		title: 'الاحياء',
-		uri: '/contracts',
+		uri: '/blocks',
 		icon: 'Building2'
 	},
 	{
 		title: 'الحالات',
-		uri: '/reservations',
+		uri: '/stats',
 		icon: 'ClipboardMinus'
 	},
 	{
 		title: 'العقود',
-		uri: '/units',
+		uri: '/contracts',
 		icon: 'File'
 	},
 	{
 		title: 'القوالب',
-		uri: '/payment-templates',
+		uri: '/templates',
 		icon: 'GalleryHorizontalEnd'
 	},
 	{
 		title: 'الصلاحيات',
-		uri: '/contracts-settings',
+		uri: '/permissions',
 		icon: 'Lock'
 	},
 	{
 		title: 'مجاميع الصلاحيات',
-		uri: '/contracts-settings',
+		uri: '/permissions-groups',
 		icon: 'BookLock'
 	},
 	{
 		title: 'الخدمات',
-		uri: '/contracts-settings',
+		uri: '/services',
 		icon: 'HandPlatter'
 	},
 	{
 		title: 'الوحدات',
-		uri: '/contracts-settings',
+		uri: '/units',
 		icon: 'House'
 	},
 	{
 		title: 'المستخدمين',
-		uri: '/contracts-settings',
+		uri: '/users',
 		icon: 'Users'
 	},
 	{
 		title: 'المناطق',
-		uri: '/contracts-settings',
+		uri: '/zones',
 		icon: 'Grid2x2'
 	},
 	{
 		title: 'انواع المناطق',
-		uri: '/contracts-settings',
+		uri: '/zones-types',
 		icon: 'Component'
 	},
 	{
-		title: 'المرافق',
-		uri: '/contracts-settings',
-		icon: 'Blocks'
+		title: 'المرفقات',
+		uri: '/attachments',
+		icon: 'Paperclip'
 	},
 	{
 		title: 'المجمع السكني',
-		uri: '/contracts-settings',
-		icon: 'Blocks'
+		uri: '/resident-complex',
+		icon: 'Grid3x3'
+	},
+	{
+		title: 'نماذج الدفع',
+		uri: '/payments-templates',
+		icon: 'WalletCards'
+	},
+	{
+		title: 'الحسابات',
+		uri: '/accounts',
+		icon: 'NotepadText'
 	}
 ]
