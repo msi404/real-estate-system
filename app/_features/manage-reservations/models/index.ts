@@ -4,3 +4,4 @@ export * from '@/app/_features/manage-reservations/models/validation/customer-ad
 export * from '@/app/_features/manage-reservations/models/validation/customer-identity.validation'
 export * from '@/app/_features/manage-reservations/models/validation/customer-information.validation'
 export * from '@/app/_features/manage-reservations/models/validation/customer-residence.validation'
+export * from '@/app/_features/manage-reservations/models/validation/price-information.validation'

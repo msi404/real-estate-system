@@ -4,12 +4,14 @@ import type { Form, Return, Schema, Yield } from '@formity/react'
 import type {
 	BankInformationDto,
 	CustomerAndAddressAndIdentityAndResidenceDto,
-	CustomerInformationDto
+	CustomerInformationDto,
+	PriceInformationAndPropertyDto
 } from '@/features/manage-reservations/models'
 import {
 	BankInformationForm,
 	CustomerAddressAndIdentityAndResidenceForm,
-	CustomerInformationForm
+	CustomerInformationForm,
+	PriceInformationAndPropertyForm
 } from '@/features/manage-reservations/ui'
 
 export type Values = [
@@ -26,6 +28,11 @@ export type Values = [
 	Form<BankInformationDto>,
 	Yield<{
 		next: [BankInformationDto]
+		back: []
+	}>,
+	Form<PriceInformationAndPropertyDto>,
+	Yield<{
+		next: [PriceInformationAndPropertyDto]
 		back: []
 	}>,
 	Return<
@@ -165,6 +172,56 @@ export const schema: Schema<Values> = [
 		}
 	},
 	{
+		form: {
+			values: () => ({
+				//@ts-expect-error
+				newPricePerMeter: ['', []],
+				//@ts-expect-error
+				contractTotalAmount: ['', []],
+				//@ts-expect-error
+				managementAmount: ['', []],
+				//@ts-expect-error
+				downPayment: ['', []],
+				additionalCostsNote: ['', []],
+				//@ts-expect-error
+				downPaymentType: ['', []],
+				deliveryDuration: ['', []]
+			}),
+			render: ({ values, onNext, onBack }) => (
+				<PriceInformationAndPropertyForm
+					key="priceInformationAndPropertyForm"
+					defaultValues={values}
+					onBack={onBack}
+					onNext={onNext}
+				/>
+			)
+		}
+	},
+	{
+		yield: {
+			next: ({
+				newPricePerMeter,
+				contractTotalAmount,
+				managementAmount,
+				downPayment,
+				downPaymentType,
+				deliveryDuration,
+				additionalCostsNote
+			}) => [
+				{
+					newPricePerMeter,
+					contractTotalAmount,
+					managementAmount,
+					downPayment,
+					downPaymentType,
+					deliveryDuration,
+					additionalCostsNote
+				}
+			],
+			back: () => []
+		}
+	},
+	{
 		return: ({
 			firstName,
 			middleName,
@@ -186,7 +243,13 @@ export const schema: Schema<Values> = [
 			residenceAddress,
 			name,
 			accountName,
-			accountNumber
+			accountNumber,
+			newPricePerMeter,
+			downPayment,
+			downPaymentType,
+			deliveryDuration,
+			additionalCostsNote,
+			contractTotalAmount
 		}) => ({
 			firstName,
 			thirdName,
@@ -208,7 +271,13 @@ export const schema: Schema<Values> = [
 			residenceAddress,
 			name,
 			accountName,
-			accountNumber
+			accountNumber,
+			newPricePerMeter,
+			downPayment,
+			downPaymentType,
+			deliveryDuration,
+			additionalCostsNote,
+			contractTotalAmount
 		})
 	}
 ]

@@ -63,7 +63,7 @@ export const BankInformationForm: FC<{
 						</Field>
 					</InputRow>
 					<div className="flex my-4 justify-between">
-						<NextButton disabled={disabled}>انشاء</NextButton>
+						<NextButton disabled={disabled}>التالي</NextButton>
 						<BackButton onBack={onBack}>رجوع</BackButton>
 					</div>
 				</div>
