@@ -43,7 +43,15 @@ export const useColumns = (globalFilter: GetApiUnitsApiArg) => {
 			accessorKey: 'area',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="المساحة" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return (
+					<div className="space-x-1">
+						<span>{cell.getValue()}</span>
+						<sup>متر 2</sup>
+					</div>
+				)
+			}
 		},
 		{
 			id: 'status',

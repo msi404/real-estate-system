@@ -1,6 +1,6 @@
 'use client'
-import { useTable } from '@/entities/contracts-report/models'
-import { Table, ToolbarOptions } from '@/entities/contracts-report/ui'
+import { useTable } from '@/entities/reservations-report/models'
+import { Table, ToolbarOptions } from '@/entities/reservations-report/ui'
 import { PageContainer, ResponsiveContainer, TableToolbar } from '@/shared/kit'
 
 export const ReservationsReportPage = () => {

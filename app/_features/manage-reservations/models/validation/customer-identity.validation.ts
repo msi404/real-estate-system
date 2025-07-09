@@ -1,15 +1,11 @@
 import { InferInput, nonEmpty, object, pipe, string } from 'valibot'
 
 export const CustomerIdentitySchema = object({
-	residenceNumber: pipe(
+	familyNumber: pipe(
 		string('يجب ان تكون احرف وكلمات فقط'),
 		nonEmpty('لا يجب ان يكون فارغ')
 	),
-	residenceFormNumber: pipe(
-		string('يجب ان تكون احرف وكلمات فقط'),
-		nonEmpty('لا يجب ان يكون فارغ')
-	),
-	residenceAddress: pipe(
+	identityNumber: pipe(
 		string('يجب ان تكون احرف وكلمات فقط'),
 		nonEmpty('لا يجب ان يكون فارغ')
 	)

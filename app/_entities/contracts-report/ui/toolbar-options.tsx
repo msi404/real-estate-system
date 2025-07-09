@@ -49,41 +49,6 @@ export const ToolbarOptions: FC<{
 							value={formFilter.customerName ?? ''}
 						/>
 					</Label>
-					<Label className="flex w-full">
-						<div>رقم العقد</div>
-						<Input
-							type="number"
-							icon={<Icon name="Search" />}
-							iconPosition="right"
-							onChange={(e) =>
-								setFormFilter((prev) => ({
-									...prev,
-									contractId:
-										e.target.value === '' ? undefined : Number(e.target.value)
-								}))
-							}
-							placeholder="رقم العقد"
-							value={formFilter.contractId ?? ''}
-						/>
-					</Label>
-				</InputRow>
-				<InputRow className="w-full">
-					<Label className="flex w-full">
-						<div>رقم الاستمارة</div>
-						<Input
-							type="number"
-							icon={<Icon name="Search" />}
-							iconPosition="right"
-							onChange={(e) =>
-								setFormFilter((prev) => ({
-									...prev,
-									contractNumber: e.target.value
-								}))
-							}
-							placeholder="رقم الاستمارة"
-							value={formFilter.contractNumber ?? ''}
-						/>
-					</Label>
 					<Label className="flex md:gap-5 gap-7 w-full">
 						<div>الوحدة</div>
 						<Input

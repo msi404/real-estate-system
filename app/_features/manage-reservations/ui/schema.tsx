@@ -5,13 +5,15 @@ import type {
 	BankInformationDto,
 	CustomerAddressDto,
 	CustomerIdentityDto,
-	CustomerInformationDto
+	CustomerInformationDto,
+	CustomerResidenceDto
 } from '@/features/manage-reservations/models'
 import {
 	BankInformationForm,
 	CustomerAddressForm,
 	CustomerIdentityForm,
-	CustomerInformationForm
+	CustomerInformationForm,
+	CustomerResidenceForm
 } from '@/features/manage-reservations/ui'
 
 export type Values = [
@@ -30,6 +32,11 @@ export type Values = [
 		next: [CustomerIdentityDto]
 		back: []
 	}>,
+	Form<CustomerResidenceDto>,
+	Yield<{
+		next: [CustomerResidenceDto]
+		back: []
+	}>,
 	Form<BankInformationDto>,
 	Yield<{
 		next: [BankInformationDto]
@@ -39,6 +46,7 @@ export type Values = [
 		CustomerInformationDto &
 			CustomerAddressDto &
 			CustomerIdentityDto &
+			CustomerResidenceDto &
 			BankInformationDto
 	>
 ]
@@ -125,13 +133,37 @@ export const schema: Schema<Values> = [
 	{
 		form: {
 			values: () => ({
+				familyNumber: ['', []],
+				identityNumber: ['', []]
+			}),
+			render: ({ values, onNext, onBack }) => (
+				<CustomerIdentityForm
+					key="identity"
+					defaultValues={values}
+					onBack={onBack}
+					onNext={onNext}
+				/>
+			)
+		}
+	},
+	{
+		yield: {
+			next: ({ familyNumber, identityNumber }) => [
+				{ familyNumber, identityNumber }
+			],
+			back: () => []
+		}
+	},
+	{
+		form: {
+			values: () => ({
 				residenceNumber: ['', []],
 				residenceAddress: ['', []],
 				residenceFormNumber: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
-				<CustomerIdentityForm
-					key="identity"
+				<CustomerResidenceForm
+					key="residence"
 					defaultValues={values}
 					onBack={onBack}
 					onNext={onNext}
@@ -187,6 +219,8 @@ export const schema: Schema<Values> = [
 			zone,
 			street,
 			propertyNumber,
+			familyNumber,
+			identityNumber,
 			residenceNumber,
 			residenceFormNumber,
 			residenceAddress,
@@ -207,6 +241,8 @@ export const schema: Schema<Values> = [
 			zone,
 			street,
 			propertyNumber,
+			familyNumber,
+			identityNumber,
 			residenceNumber,
 			residenceFormNumber,
 			residenceAddress,

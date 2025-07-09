@@ -46,13 +46,13 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 			{
 				title: 'الوحدات',
 				url: '/units',
-				icon: 'Key',
+				icon: 'LayoutGrid',
 				subject: 'UnitsPage'
 			},
 			{
 				title: 'نماذج الدفع',
 				url: '/payment-templates',
-				icon: 'CreditCard',
+				icon: 'WalletCards',
 				subject: 'PaymentTemplatesPage'
 			},
 			{
@@ -105,12 +105,6 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 			},
 			{
 				title: 'تقرير الوحدات',
-				url: '/permissions',
-				icon: 'ChartColumn',
-				subject: 'PermissionsPage'
-			},
-			{
-				title: 'تقرير الدفعات',
 				url: '/permissions',
 				icon: 'ChartColumn',
 				subject: 'PermissionsPage'
