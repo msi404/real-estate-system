@@ -3,10 +3,8 @@ import { formOptions } from '@tanstack/react-form'
 import type { Dispatch, SetStateAction } from 'react'
 import { toast } from 'sonner'
 
-import {
-	type PutApiUserByIdPermissionsApiArg,
-	usePutApiUserByIdPermissionsMutation
-} from '@/shared/api'
+import type { PutApiUserByIdPermissionsApiArg } from '@/shared/api'
+import { usePutApiUserByIdPermissionsMutation } from '@/shared/api/enhanced'
 import { useAppForm } from '@/shared/models'
 
 export const useUpdateUserPermissions = (

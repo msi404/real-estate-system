@@ -35,6 +35,9 @@ const extendedApi = api.enhanceEndpoints({
 		},
 		patchApiPermissionById: {
 			invalidatesTags: ['Permissions']
+		},
+		putApiUserByIdPermissions: {
+			invalidatesTags: ['Users']
 		}
 	}
 })
@@ -50,5 +53,6 @@ export const {
 	usePostApiUserMutation,
 	usePatchApiUserByIdMutation,
 	useGetApiPermissionQuery,
-	usePatchApiPermissionByIdMutation
+	usePatchApiPermissionByIdMutation,
+	usePutApiUserByIdPermissionsMutation
 } = extendedApi
