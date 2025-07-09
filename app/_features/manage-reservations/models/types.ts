@@ -1,3 +1,9 @@
+import type {
+	CustomerAddressDto,
+	CustomerIdentityDto,
+	CustomerResidenceDto
+} from '@/features/manage-reservations/models'
+
 export type Status = FormityStatus | EndStatus
 
 export type FormityStatus = {
@@ -8,3 +14,7 @@ export type FormityStatus = {
 export type EndStatus = {
 	type: 'end'
 }
+
+export type CustomerAndAddressAndIdentityAndResidenceDto = CustomerAddressDto &
+	CustomerIdentityDto &
+	CustomerResidenceDto

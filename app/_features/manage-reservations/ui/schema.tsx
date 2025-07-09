@@ -3,17 +3,13 @@ import type { Form, Return, Schema, Yield } from '@formity/react'
 
 import type {
 	BankInformationDto,
-	CustomerAddressDto,
-	CustomerIdentityDto,
-	CustomerInformationDto,
-	CustomerResidenceDto
+	CustomerAndAddressAndIdentityAndResidenceDto,
+	CustomerInformationDto
 } from '@/features/manage-reservations/models'
 import {
 	BankInformationForm,
-	CustomerAddressForm,
-	CustomerIdentityForm,
-	CustomerInformationForm,
-	CustomerResidenceForm
+	CustomerAddressAndIdentityAndResidenceForm,
+	CustomerInformationForm
 } from '@/features/manage-reservations/ui'
 
 export type Values = [
@@ -22,19 +18,9 @@ export type Values = [
 		next: [CustomerInformationDto]
 		back: []
 	}>,
-	Form<CustomerAddressDto>,
+	Form<CustomerAndAddressAndIdentityAndResidenceDto>,
 	Yield<{
-		next: [CustomerAddressDto]
-		back: []
-	}>,
-	Form<CustomerIdentityDto>,
-	Yield<{
-		next: [CustomerIdentityDto]
-		back: []
-	}>,
-	Form<CustomerResidenceDto>,
-	Yield<{
-		next: [CustomerResidenceDto]
+		next: [CustomerAndAddressAndIdentityAndResidenceDto]
 		back: []
 	}>,
 	Form<BankInformationDto>,
@@ -44,9 +30,7 @@ export type Values = [
 	}>,
 	Return<
 		CustomerInformationDto &
-			CustomerAddressDto &
-			CustomerIdentityDto &
-			CustomerResidenceDto &
+			CustomerAndAddressAndIdentityAndResidenceDto &
 			BankInformationDto
 	>
 ]
@@ -110,60 +94,16 @@ export const schema: Schema<Values> = [
 				govId: ['', []],
 				zone: ['', []],
 				street: ['', []],
-				propertyNumber: ['', []]
-			}),
-			render: ({ values, onNext, onBack }) => (
-				<CustomerAddressForm
-					key="address"
-					defaultValues={values}
-					onBack={onBack}
-					onNext={onNext}
-				/>
-			)
-		}
-	},
-	{
-		yield: {
-			next: ({ govId, zone, street, propertyNumber }) => [
-				{ govId, zone, street, propertyNumber }
-			],
-			back: () => []
-		}
-	},
-	{
-		form: {
-			values: () => ({
+				propertyNumber: ['', []],
 				familyNumber: ['', []],
-				identityNumber: ['', []]
-			}),
-			render: ({ values, onNext, onBack }) => (
-				<CustomerIdentityForm
-					key="identity"
-					defaultValues={values}
-					onBack={onBack}
-					onNext={onNext}
-				/>
-			)
-		}
-	},
-	{
-		yield: {
-			next: ({ familyNumber, identityNumber }) => [
-				{ familyNumber, identityNumber }
-			],
-			back: () => []
-		}
-	},
-	{
-		form: {
-			values: () => ({
+				identityNumber: ['', []],
 				residenceNumber: ['', []],
-				residenceAddress: ['', []],
-				residenceFormNumber: ['', []]
+				residenceFormNumber: ['', []],
+				residenceAddress: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
-				<CustomerResidenceForm
-					key="residence"
+				<CustomerAddressAndIdentityAndResidenceForm
+					key="addressAndIdentityAndResidence"
 					defaultValues={values}
 					onBack={onBack}
 					onNext={onNext}
@@ -173,8 +113,28 @@ export const schema: Schema<Values> = [
 	},
 	{
 		yield: {
-			next: ({ residenceNumber, residenceFormNumber, residenceAddress }) => [
-				{ residenceNumber, residenceFormNumber, residenceAddress }
+			next: ({
+				govId,
+				zone,
+				street,
+				propertyNumber,
+				familyNumber,
+				identityNumber,
+				residenceNumber,
+				residenceFormNumber,
+				residenceAddress
+			}) => [
+				{
+					govId,
+					zone,
+					street,
+					propertyNumber,
+					familyNumber,
+					identityNumber,
+					residenceNumber,
+					residenceFormNumber,
+					residenceAddress
+				}
 			],
 			back: () => []
 		}

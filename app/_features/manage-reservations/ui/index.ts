@@ -1,5 +1,6 @@
 export * from '@/app/_features/manage-reservations/ui/bank-information-form'
 export * from '@/app/_features/manage-reservations/ui/create-dialog'
+export * from '@/app/_features/manage-reservations/ui/customer-address-and-identity-and-residence-form'
 export * from '@/app/_features/manage-reservations/ui/customer-address-form'
 export * from '@/app/_features/manage-reservations/ui/customer-identity-form'
 export * from '@/app/_features/manage-reservations/ui/customer-information-form'

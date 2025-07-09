@@ -1,78 +1,53 @@
-import type { OnBack, OnNext } from '@formity/react'
 import { formOptions } from '@tanstack/react-form'
-import type { FC } from 'react'
 
-import {
-	type CustomerAddressDto,
-	CustomerAddressSchema
-} from '@/features/manage-reservations/models'
-import { BackButton, NextButton } from '@/shared/kit'
-import { useAppForm } from '@/shared/models'
-export const CustomerAddressForm: FC<{
-	defaultValues: CustomerAddressDto
-	onNext: OnNext
-	onBack: OnBack
-	disabled?: boolean
-}> = ({ defaultValues, onNext, onBack, disabled = false }) => {
-	const formOpt = formOptions({
-		defaultValues,
-		onSubmit: () => onNext(store.state.values),
-		validators: {
-			onSubmit: CustomerAddressSchema
-		}
-	})
+import { withForm } from '@/shared/models'
 
-	const {
-		handleSubmit,
-		AppForm: Form,
-		AppField: Field,
-		store
-	} = useAppForm({
-		...formOpt
-	})
+const formOpts = formOptions({
+	defaultValues: {
+		govId: '',
+		zone: '',
+		street: '',
+		propertyNumber: '',
+		familyNumber: '',
+		identityNumber: '',
+		residenceNumber: '',
+		residenceFormNumber: '',
+		residenceAddress: ''
+	}
+})
 
-	return (
-		<form
-			className="flex flex-col gap-6"
-			inert={disabled}
-			onSubmit={(e) => {
-				e.preventDefault()
-				e.stopPropagation()
-				handleSubmit()
-			}}
-		>
-			<Form>
+export const CustomerAddressForm = withForm({
+	...formOpts,
+	render: function Render({ form }) {
+		return (
+			<form.AppForm>
 				<div className="grid gap-4">
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
-						<Field name="govId">
+						<form.AppField name="govId">
 							{({ Field: TextField }) => (
 								<TextField placeholder="المحافظة" label="المحافظة" />
 							)}
-						</Field>
-						<Field name="zone">
+						</form.AppField>
+						<form.AppField name="zone">
 							{({ Field: TextField }) => (
 								<TextField label="المحلة" placeholder="المحلة" />
 							)}
-						</Field>
+						</form.AppField>
 					</div>
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
-						<Field name="street">
+						<form.AppField name="street">
 							{({ Field: TextField }) => (
 								<TextField placeholder="الزقاق" label="الزقاق" />
 							)}
-						</Field>
-						<Field name="propertyNumber">
+						</form.AppField>
+						<form.AppField name="propertyNumber">
 							{({ Field: TextField }) => (
 								<TextField placeholder="الدار" label="الدار" />
 							)}
-						</Field>
-					</div>
-					<div className="flex my-4 justify-between">
-						<NextButton disabled={disabled}>التالي</NextButton>
-						<BackButton onBack={onBack}>رجوع</BackButton>
+						</form.AppField>
 					</div>
 				</div>
-			</Form>
-		</form>
-	)
-}
+			</form.AppForm>
+		)
+	}
+})
