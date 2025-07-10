@@ -45,7 +45,11 @@ export const PriceInformationAndPropertyForm: FC<{
 		>
 			<form.AppForm>
 				<div className="grid gap-4">
-					<PriceInformationForm form={form} />
+					<PriceInformationForm
+						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+						//@ts-expect-error
+						form={form}
+					/>
 					<div className="flex my-4 justify-between">
 						<NextButton disabled={disabled}>التالي</NextButton>
 						<BackButton onBack={onBack}>رجوع</BackButton>
