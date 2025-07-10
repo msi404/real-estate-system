@@ -183,8 +183,8 @@ export const schema: Schema<Values> = [
 				//@ts-expect-error
 				downPayment: ['', []],
 				additionalCostsNote: ['', []],
-				//@ts-expect-error
 				downPaymentType: ['', []],
+				//@ts-expect-error
 				deliveryDuration: ['', []]
 			}),
 			render: ({ values, onNext, onBack }) => (
