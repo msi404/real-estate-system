@@ -52,7 +52,7 @@ export const EditDialog: FC<{
 						<div className="grid gap-4">
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="userDefinedName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											label="الاسم"
 											placeholder="اسم الوصول"

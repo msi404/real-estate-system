@@ -22,16 +22,16 @@ export const PriceInformationForm = withForm({
 				<div className="grid gap-4">
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<form.AppField name="newPricePerMeter">
-							{({ PriceField }) => (
-								<PriceField
+							{({ CurrencyField }) => (
+								<CurrencyField
 									placeholder="سعر المتر (د.ع)"
 									label="سعر المتر (د.ع)"
 								/>
 							)}
 						</form.AppField>
 						<form.AppField name="contractTotalAmount">
-							{({ PriceField }) => (
-								<PriceField
+							{({ CurrencyField }) => (
+								<CurrencyField
 									label="المبلغ الكلي للعقد (د.ع)"
 									placeholder="المبلغ الكلي للعقد (د.ع)"
 								/>
@@ -48,19 +48,19 @@ export const PriceInformationForm = withForm({
 							)}
 						</form.AppField>
 						<form.AppField name="additionalCostsNote">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="الملاحظات" label="الملاحظات" />
 							)}
 						</form.AppField>
 					</div>
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<form.AppField name="downPayment">
-							{({ PriceField }) => (
-								<PriceField placeholder="المقدمة %" label="المقدمة %" />
+							{({ CurrencyField }) => (
+								<CurrencyField placeholder="المقدمة %" label="المقدمة %" />
 							)}
 						</form.AppField>
 						<form.AppField name="downPaymentType">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="نوع المقدمة" label="نوع المقدمة" />
 							)}
 						</form.AppField>

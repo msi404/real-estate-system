@@ -60,7 +60,7 @@ export const CreateDialog: FC = () => {
 						<div className="grid gap-4">
 							<InputRow>
 								<Field name="firstName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم الاول"
 											disabled={isLoading}
@@ -69,7 +69,7 @@ export const CreateDialog: FC = () => {
 									)}
 								</Field>
 								<Field name="middleName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم الاوسط"
 											disabled={isLoading}
@@ -80,7 +80,7 @@ export const CreateDialog: FC = () => {
 							</InputRow>
 							<InputRow>
 								<Field name="lastName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="اسم العائلة"
 											disabled={isLoading}
@@ -89,7 +89,7 @@ export const CreateDialog: FC = () => {
 									)}
 								</Field>
 								<Field name="phoneNumber">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="رقم الهاتف"
 											disabled={isLoading}
@@ -110,7 +110,7 @@ export const CreateDialog: FC = () => {
 									)}
 								</Field>
 								<Field name="email">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											type="email"
 											placeholder="البريد الالكتروني"

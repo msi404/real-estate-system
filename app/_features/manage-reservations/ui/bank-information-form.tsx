@@ -45,19 +45,19 @@ export const BankInformationForm: FC<{
 				<div className="grid gap-4">
 					<div className="flex-col flex items-start md:flex-row">
 						<Field name="name">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="اختر المصرف" label="اختر المصرف" />
 							)}
 						</Field>
 					</div>
 					<InputRow>
 						<Field name="accountName">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="اسم الحساب" label="اسم الحساب" />
 							)}
 						</Field>
 						<Field name="accountNumber">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField label="رقم الحساب" placeholder="رقم الحساب" />
 							)}
 						</Field>

@@ -55,7 +55,7 @@ export const CreateDialog: FC = () => {
 						<div className="grid gap-4">
 							<InputRow>
 								<Field name="name">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم"
 											disabled={isLoading}
@@ -64,7 +64,7 @@ export const CreateDialog: FC = () => {
 									)}
 								</Field>
 								<Field name="accountNumber">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											type="number"
 											label="رقم الحساب"
@@ -76,7 +76,7 @@ export const CreateDialog: FC = () => {
 							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="accountName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											label="اسم الحساب"
 											placeholder="اسم الحساب"

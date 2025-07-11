@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib'
 import { useFieldContext } from '@/shared/models'
 import { Input, Label } from '@/shared/ui'
 
-export const Field: FC<
+export const TextField: FC<
 	{ label: string } & InputHTMLAttributes<HTMLInputElement>
 > = ({ label, ...props }) => {
 	const field = useFieldContext<string>()

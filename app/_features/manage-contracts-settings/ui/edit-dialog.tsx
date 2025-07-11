@@ -108,8 +108,8 @@ export const EditDialog: FC<{
 									)}
 								</Field>
 								<Field name="pricePerMeter">
-									{({ PriceField }) => (
-										<PriceField
+									{({ CurrencyField }) => (
+										<CurrencyField
 											placeholder="سعر المتر (د.ع)"
 											disabled={isLoadingUpdate}
 											label="سعر المتر (د.ع)"

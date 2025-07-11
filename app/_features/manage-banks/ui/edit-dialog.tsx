@@ -53,7 +53,7 @@ export const EditDialog: FC<{
 						<div className="grid gap-4">
 							<InputRow>
 								<Field name="name">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم"
 											disabled={isLoadingUpdate}
@@ -62,7 +62,7 @@ export const EditDialog: FC<{
 									)}
 								</Field>
 								<Field name="accountNumber">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											label="رقم الحساب"
 											placeholder="رقم الحساب"
@@ -73,7 +73,7 @@ export const EditDialog: FC<{
 							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="accountName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											label="اسم الحساب"
 											placeholder="اسم الحساب"

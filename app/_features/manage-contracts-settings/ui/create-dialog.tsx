@@ -110,8 +110,8 @@ export const CreateDialog: FC = () => {
 									)}
 								</Field>
 								<Field name="pricePerMeter">
-									{({ PriceField }) => (
-										<PriceField
+									{({ CurrencyField }) => (
+										<CurrencyField
 											placeholder="سعر المتر (د.ع)"
 											disabled={isLoading}
 											label="سعر المتر (د.ع)"

@@ -24,24 +24,24 @@ export const CustomerAddressForm = withForm({
 				<div className="grid gap-4">
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<form.AppField name="govId">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="المحافظة" label="المحافظة" />
 							)}
 						</form.AppField>
 						<form.AppField name="zone">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField label="المحلة" placeholder="المحلة" />
 							)}
 						</form.AppField>
 					</div>
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<form.AppField name="street">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="الزقاق" label="الزقاق" />
 							)}
 						</form.AppField>
 						<form.AppField name="propertyNumber">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="الدار" label="الدار" />
 							)}
 						</form.AppField>

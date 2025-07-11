@@ -32,7 +32,7 @@ export const LoginForm: FC = () => {
 			<Form>
 				<div className="grid gap-6">
 					<Field name="username">
-						{({ Field: TextField }) => (
+						{({ TextField }) => (
 							<TextField
 								placeholder="example@mail.com"
 								disabled={isLoading}

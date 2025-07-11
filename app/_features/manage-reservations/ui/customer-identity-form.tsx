@@ -24,12 +24,12 @@ export const CustomerIdentityForm = withForm({
 				<div className="grid gap-4">
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<form.AppField name="familyNumber">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField placeholder="رقم العائلة" label="رقم العائلة" />
 							)}
 						</form.AppField>
 						<form.AppField name="identityNumber">
-							{({ Field: TextField }) => (
+							{({ TextField }) => (
 								<TextField label="رقم الهوية" placeholder="رقم الهوية" />
 							)}
 						</form.AppField>
