@@ -132,7 +132,10 @@ export const CustomerInformationForm: FC<{
 						</Field>
 						<Field name="phoneNumber">
 							{({ PhoneField }) => (
-								<PhoneField label="رقم الهاتف" placeholder="رقم الهاتف" />
+								<PhoneField
+									label="رقم الهاتف"
+									placeholder="+954 0000 000 0000"
+								/>
 							)}
 						</Field>
 					</div>
