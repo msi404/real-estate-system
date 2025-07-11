@@ -53,7 +53,7 @@ export const EditDialog: FC<{
 						<div className="grid gap-4">
 							<InputRow>
 								<Field name="firstName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم الاول"
 											disabled={isLoadingUpdate}
@@ -62,7 +62,7 @@ export const EditDialog: FC<{
 									)}
 								</Field>
 								<Field name="middleName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم الاوسط"
 											disabled={isLoadingUpdate}
@@ -73,7 +73,7 @@ export const EditDialog: FC<{
 							</InputRow>
 							<InputRow>
 								<Field name="lastName">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="اسم العائلة"
 											disabled={isLoadingUpdate}
@@ -82,8 +82,8 @@ export const EditDialog: FC<{
 									)}
 								</Field>
 								<Field name="phoneNumber">
-									{({ Field: TextField }) => (
-										<TextField
+									{({ PhoneField }) => (
+										<PhoneField
 											placeholder="رقم الهاتف"
 											disabled={isLoadingUpdate}
 											label="رقم الهاتف"

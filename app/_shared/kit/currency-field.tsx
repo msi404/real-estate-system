@@ -1,7 +1,6 @@
 'use client'
 import { For, Show } from '@kudojs/toolbox'
 import type { FC, InputHTMLAttributes } from 'react'
-import { useState } from 'react'
 import CurrencyFormat from 'react-currency-format'
 
 import { cn } from '@/shared/lib'
@@ -11,7 +10,6 @@ import { Label } from '@/shared/ui'
 export const CurrencyField: FC<
 	{ label: string; className?: string } & InputHTMLAttributes<HTMLInputElement>
 > = ({ label, className, ...props }) => {
-	const [value, setValue] = useState<string | undefined>('')
 	const field = useFieldContext<number | undefined>()
 
 	return (
@@ -31,12 +29,11 @@ export const CurrencyField: FC<
 					className
 				)}
 				onValueChange={(values) => {
-					setValue(values.value)
 					field.setValue(parseInt(values.value))
 				}}
 				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 				//@ts-expect-error
-				value={value}
+				value={String(field.state.value)}
 				{...props}
 				thousandSeparator={true}
 				suffix={' د.ع'}

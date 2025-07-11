@@ -4,8 +4,10 @@ import { createFormHook, createFormHookContexts } from '@tanstack/react-form'
 import { CurrencyField } from '@/app/_shared/kit/currency-field'
 import { TextField } from '@/app/_shared/kit/text-field'
 import { BackButton } from '@/shared/kit/back-button'
+import { DatePickerField } from '@/shared/kit/date-picker-field'
 import { NextButton } from '@/shared/kit/next-button'
 import { NumberField } from '@/shared/kit/number-field'
+import { PercentageField } from '@/shared/kit/percentage-field'
 import { PhoneField } from '@/shared/kit/phone-field'
 import { SecureField } from '@/shared/kit/secure-field'
 import { SelectField } from '@/shared/kit/select-field'
@@ -26,6 +28,8 @@ export const { useAppForm, withForm } = createFormHook({
 		SelectField,
 		CurrencyField,
 		SwitchField,
-		PhoneField
+		PhoneField,
+		DatePickerField,
+		PercentageField
 	}
 })

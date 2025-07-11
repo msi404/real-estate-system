@@ -1,4 +1,5 @@
 import {
+	date,
 	enum_,
 	InferInput,
 	maxValue,
@@ -36,6 +37,7 @@ export const CustomerInformationSchema = object({
 		string('يجب ان تكون احرف وكلمات فقط'),
 		nonEmpty('لا يجب ان يكون فارغ')
 	),
+	birthDate: pipe(date('يجب اختيار تاريخ')),
 	gender: pipe(enum_(genderTypes, 'يجب ان يكون احد القيم التالية')),
 	materialStatus: pipe(
 		string('يجب ان تكون احرف وكلمات فقط'),

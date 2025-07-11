@@ -1,6 +1,6 @@
 'use client'
 import { For, Show } from '@kudojs/toolbox'
-import { InputMask } from '@react-input/mask'
+import { format, InputMask, unformat } from '@react-input/mask'
 import type { FC, InputHTMLAttributes } from 'react'
 
 import { cn } from '@/shared/lib'
@@ -34,9 +34,17 @@ export const PhoneField: FC<
 				)}
 				{...props}
 				type="text"
-				value={field.state.value ?? ''}
+				value={format(field.state.value, {
+					mask: '+954 ____-___-____',
+					replacement: { _: /\d/ }
+				})}
 				onChange={(e) => {
-					field.handleChange(e.target.value)
+					field.setValue(
+						unformat(e.target.value, {
+							mask: '+954 ____-___-____',
+							replacement: { _: /\d/ }
+						})
+					)
 				}}
 			/>
 			<Show when={!field.state.meta.isValid}>

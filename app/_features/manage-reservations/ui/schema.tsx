@@ -57,7 +57,9 @@ export const schema: Schema<Values> = [
 				jobTitle: ['', []],
 				//@ts-expect-error
 				ownershipPercentage: ['', []],
-				phoneNumber: ['', []]
+				phoneNumber: ['', []],
+				//@ts-expect-error
+				birthDate: ['', []]
 			}),
 			render: ({ values, onNext }) => (
 				<CustomerInformationForm
@@ -80,7 +82,8 @@ export const schema: Schema<Values> = [
 				gender,
 				jobTitle,
 				ownershipPercentage,
-				phoneNumber
+				phoneNumber,
+				birthDate
 			}) => [
 				{
 					firstName,
@@ -92,7 +95,8 @@ export const schema: Schema<Values> = [
 					gender,
 					jobTitle,
 					ownershipPercentage,
-					phoneNumber
+					phoneNumber,
+					birthDate
 				}
 			],
 			back: () => []
@@ -236,6 +240,7 @@ export const schema: Schema<Values> = [
 			jobTitle,
 			ownershipPercentage,
 			phoneNumber,
+			birthDate,
 			govId,
 			zone,
 			street,
@@ -265,6 +270,7 @@ export const schema: Schema<Values> = [
 			jobTitle,
 			ownershipPercentage,
 			phoneNumber,
+			birthDate,
 			govId,
 			zone,
 			street,

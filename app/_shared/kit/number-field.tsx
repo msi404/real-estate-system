@@ -31,7 +31,7 @@ export const NumberField: FC<
 				type="number"
 				value={field.state.value ?? ''}
 				onChange={(e) => {
-					field.handleChange(Number(e.target.value))
+					field.handleChange(parseInt(e.target.value))
 				}}
 			/>
 			<Show when={!field.state.meta.isValid}>

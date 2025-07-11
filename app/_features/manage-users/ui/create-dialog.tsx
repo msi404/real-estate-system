@@ -89,8 +89,8 @@ export const CreateDialog: FC = () => {
 									)}
 								</Field>
 								<Field name="phoneNumber">
-									{({ TextField }) => (
-										<TextField
+									{({ PhoneField }) => (
+										<PhoneField
 											placeholder="رقم الهاتف"
 											disabled={isLoading}
 											label="رقم الهاتف"

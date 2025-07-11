@@ -95,6 +95,13 @@ export const CustomerInformationForm: FC<{
 								<TextField placeholder="اللقب" label="اللقب" />
 							)}
 						</Field>
+						<Field name="jobTitle">
+							{({ TextField }) => (
+								<TextField placeholder="المهنة" label="المهنة" />
+							)}
+						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<Field name="gender">
 							{({ SelectField }) => (
 								<SelectField
@@ -104,23 +111,6 @@ export const CustomerInformationForm: FC<{
 								/>
 							)}
 						</Field>
-					</div>
-					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
-						<Field name="jobTitle">
-							{({ TextField }) => (
-								<TextField placeholder="المهنة" label="المهنة" />
-							)}
-						</Field>
-						<Field name="ownershipPercentage">
-							{({ NumberField }) => (
-								<NumberField
-									placeholder="% نسبة الملكية"
-									label="نسبة الملكية %"
-								/>
-							)}
-						</Field>
-					</div>
-					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<Field name="materialStatus">
 							{({ SelectField }) => (
 								<SelectField
@@ -130,12 +120,29 @@ export const CustomerInformationForm: FC<{
 								/>
 							)}
 						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+						<Field name="ownershipPercentage">
+							{({ PercentageField }) => (
+								<PercentageField
+									placeholder="% نسبة الملكية"
+									label="نسبة الملكية %"
+								/>
+							)}
+						</Field>
 						<Field name="phoneNumber">
 							{({ PhoneField }) => (
 								<PhoneField
 									label="رقم الهاتف"
 									placeholder="+954 0000 000 0000"
 								/>
+							)}
+						</Field>
+					</div>
+					<div className="flex-col flex items-start md:flex-row">
+						<Field name="birthDate">
+							{({ DatePickerField }) => (
+								<DatePickerField label="تاريخ الميلاد" />
 							)}
 						</Field>
 					</div>

@@ -101,8 +101,8 @@ export const CreateDialog: FC = () => {
 							</InputRow>
 							<InputRow>
 								<Field name="managementAmount">
-									{({ NumberField }) => (
-										<NumberField
+									{({ PercentageField }) => (
+										<PercentageField
 											placeholder="% الرسوم الادارية"
 											disabled={isLoading}
 											label="% الرسوم الادارية"
@@ -121,8 +121,8 @@ export const CreateDialog: FC = () => {
 							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="downPayment">
-									{({ NumberField }) => (
-										<NumberField
+									{({ PercentageField }) => (
+										<PercentageField
 											className="rounded-l-none"
 											placeholder="% المقدمة"
 											disabled={isLoading}
