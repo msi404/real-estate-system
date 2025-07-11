@@ -27,7 +27,7 @@ const paymentMethods: { value: string | number; label: string }[] = [
 	},
 	{
 		value: 6,
-		label: 'متغيرة'
+		label: 'مخصص'
 	}
 ]
 const downPaymentTypes: { value: string; label: string }[] = [

@@ -29,7 +29,7 @@ const paymentMethods: { value: string | number; label: string }[] = [
 	},
 	{
 		value: 6,
-		label: 'متغيرة'
+		label: 'مخصص'
 	}
 ]
 const downPaymentTypes: { value: string; label: string }[] = [
@@ -99,8 +99,8 @@ export const EditDialog: FC<{
 							</InputRow>
 							<InputRow>
 								<Field name="managementAmount">
-									{({ NumberField }) => (
-										<NumberField
+									{({ PercentageField }) => (
+										<PercentageField
 											placeholder="% الرسوم الادارية"
 											disabled={isLoadingUpdate}
 											label="% الرسوم الادارية"
@@ -119,8 +119,8 @@ export const EditDialog: FC<{
 							</InputRow>
 							<div className="flex-col flex items-start md:flex-row">
 								<Field name="downPayment">
-									{({ NumberField }) => (
-										<NumberField
+									{({ PercentageField }) => (
+										<PercentageField
 											className="rounded-l-none"
 											placeholder="% المقدمة"
 											disabled={isLoadingUpdate}

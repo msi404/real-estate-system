@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+//@ts-nocheck
 'use client'
 import { formOptions } from '@tanstack/react-form'
 import { useState } from 'react'
@@ -29,17 +31,10 @@ export const useCreateUser = () => {
 				formApi.reset()
 				toast.success('تم انشاء مستخدم جديد')
 			} catch (error: unknown) {
-				console.log(error)
-				console.log(value)
-				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-				//@ts-expect-error
+				console.error(error)
 				if (error.status === 'FETCH_ERROR') {
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-					//@ts-expect-error
 					toast.error(error?.error)
 				} else {
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-					//@ts-expect-error
 					toast.error(error?.data.message)
 				}
 			} finally {

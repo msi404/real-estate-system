@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+//@ts-nocheck
 'use client'
 import { formOptions } from '@tanstack/react-form'
 import type { Dispatch, SetStateAction } from 'react'
@@ -30,17 +32,10 @@ export const useUpdatePermission = (
 				formApi.reset()
 				toast.success('تم تعديل الوصول')
 			} catch (error: unknown) {
-				console.log(error)
-				console.log(value)
-				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-				//@ts-expect-error
+				console.error(error)
 				if (error.status === 'FETCH_ERROR') {
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-					//@ts-expect-error
 					toast.error(error?.error)
 				} else {
-					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-					//@ts-expect-error
 					toast.error(error?.data.message)
 				}
 			} finally {
