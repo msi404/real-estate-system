@@ -120,7 +120,7 @@ export const CustomerInformationForm: FC<{
 							)}
 						</Field>
 					</div>
-					<div className="flex-col flex items-start md:flex-row">
+					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<Field name="materialStatus">
 							{({ SelectField }) => (
 								<SelectField
@@ -128,6 +128,11 @@ export const CustomerInformationForm: FC<{
 									label="الحالة الاجتماعية"
 									placeholder="الحالة الاجتماعية"
 								/>
+							)}
+						</Field>
+						<Field name="phoneNumber">
+							{({ PhoneField }) => (
+								<PhoneField label="رقم الهاتف" placeholder="رقم الهاتف" />
 							)}
 						</Field>
 					</div>

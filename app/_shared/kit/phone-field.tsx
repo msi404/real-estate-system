@@ -23,7 +23,6 @@ export const PhoneField: FC<
 			<InputMask
 				dir="ltr"
 				data-slot="input"
-				showMask
 				mask="+954 ____-___-____"
 				replacement={{ _: /\d/ }}
 				className={cn(

@@ -49,6 +49,10 @@ export const CustomerInformationSchema = object({
 		number('يجب ان يكون ارقام فقط'),
 		maxValue(100, 'لا يجب ان تكون اكبر من 100%'),
 		minValue(1, 'يجب ان تكون على الاقل 1%')
+	),
+	phoneNumber: pipe(
+		string('يجب ان تكون احرف وكلمات فقط'),
+		nonEmpty('لا يجب ان يكون فارغ')
 	)
 })
 

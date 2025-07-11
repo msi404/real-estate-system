@@ -80,7 +80,7 @@ export const CreateDialog: FC = () => {
 						<div className="grid gap-4">
 							<InputRow>
 								<Field name="name">
-									{({ Field: TextField }) => (
+									{({ TextField }) => (
 										<TextField
 											placeholder="الاسم"
 											disabled={isLoading}
