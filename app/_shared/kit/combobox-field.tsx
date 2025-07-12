@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 'use client'
 
+import { Show } from '@kudojs/toolbox'
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react'
 import { type FC, useState } from 'react'
 
@@ -65,10 +66,12 @@ export const ComboboxField: FC<{
 							className
 						)}
 					>
-						{field.state.value
-							? options.find((option) => option.value === field.state.value)
+						<Show when={field.state.value} fallback={placeholder}>
+							{
+								options.find((option) => option.value === field.state.value)
 									?.label
-							: placeholder}
+							}
+						</Show>
 						<ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 					</Button>
 				</PopoverTrigger>
