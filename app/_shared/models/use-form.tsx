@@ -1,10 +1,9 @@
 'use client'
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form'
 
-import { CurrencyField } from '@/app/_shared/kit/currency-field'
-import { TextField } from '@/app/_shared/kit/text-field'
 import { BackButton } from '@/shared/kit/back-button'
 import { ComboboxField } from '@/shared/kit/combobox-field'
+import { CurrencyField } from '@/shared/kit/currency-field'
 import { DatePickerField } from '@/shared/kit/date-picker-field'
 import { NextButton } from '@/shared/kit/next-button'
 import { NumberField } from '@/shared/kit/number-field'
@@ -14,6 +13,7 @@ import { SecureField } from '@/shared/kit/secure-field'
 import { SelectField } from '@/shared/kit/select-field'
 import { SubscribeButton } from '@/shared/kit/subscribe-button'
 import { SwitchField } from '@/shared/kit/switch-field'
+import { TextField } from '@/shared/kit/text-field'
 
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
 	createFormHookContexts()

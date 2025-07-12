@@ -26,7 +26,7 @@ export const DatePickerField: FC<{
 				<Button
 					variant="outline"
 					className={cn(
-						'w-full justify-start text-left font-normal',
+						'w-full justify-start text-left font-normal bg-white',
 						!field.state.value && 'text-muted-foreground'
 					)}
 				>

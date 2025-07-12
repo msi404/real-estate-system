@@ -2,6 +2,8 @@ import {
 	email,
 	enum_,
 	InferInput,
+	maxLength,
+	minLength,
 	nonEmpty,
 	object,
 	pipe,
@@ -33,6 +35,8 @@ export const UserSchema = object({
 	),
 	phoneNumber: pipe(
 		string('يجب ادخال رقم الهاتف بشكل صحيح'),
+		maxLength(11, 'يجب ادخال رقم هاتف صحيح'),
+		minLength(11, 'يجب ادخال رقم هاتف صحيح'),
 		nonEmpty('لا يجب ان يكون فارغ')
 	),
 	password: pipe(
@@ -57,6 +61,8 @@ export const UpdateUserSchema = object({
 	),
 	phoneNumber: pipe(
 		string('يجب ادخال رقم الهاتف بشكل صحيح'),
+		maxLength(11, 'يجب ادخال رقم هاتف صحيح'),
+		minLength(11, 'يجب ادخال رقم هاتف صحيح'),
 		nonEmpty('لا يجب ان يكون فارغ')
 	),
 	password: pipe(

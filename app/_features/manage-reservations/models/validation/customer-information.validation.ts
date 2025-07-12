@@ -2,7 +2,9 @@ import {
 	date,
 	enum_,
 	InferInput,
+	maxLength,
 	maxValue,
+	minLength,
 	minValue,
 	nonEmpty,
 	number,
@@ -54,6 +56,8 @@ export const CustomerInformationSchema = object({
 	),
 	phoneNumber: pipe(
 		string('يجب ان تكون احرف وكلمات فقط'),
+		maxLength(11, 'يجب ادخال رقم هاتف صحيح'),
+		minLength(11, 'يجب ادخال رقم هاتف صحيح'),
 		nonEmpty('لا يجب ان يكون فارغ')
 	)
 })
