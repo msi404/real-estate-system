@@ -134,7 +134,7 @@ export const CustomerInformationForm: FC<{
 							{({ PhoneField }) => (
 								<PhoneField
 									label="رقم الهاتف"
-									placeholder="+954 0000 000 0000"
+									placeholder="+964 0000 000 0000"
 								/>
 							)}
 						</Field>

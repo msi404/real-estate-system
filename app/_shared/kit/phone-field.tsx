@@ -23,7 +23,7 @@ export const PhoneField: FC<
 			<InputMask
 				dir="ltr"
 				data-slot="input"
-				mask="+954 ____-___-____"
+				mask="+964 ____ ___ ____"
 				replacement={{ _: /\d/ }}
 				className={cn(
 					!field.state.meta.isValid
@@ -35,13 +35,13 @@ export const PhoneField: FC<
 				{...props}
 				type="text"
 				value={format(field.state.value, {
-					mask: '+954 ____-___-____',
+					mask: '+964 ____ ___ ____',
 					replacement: { _: /\d/ }
 				})}
 				onChange={(e) => {
 					field.setValue(
 						unformat(e.target.value, {
-							mask: '+954 ____-___-____',
+							mask: '+964 ____ ___ ____',
 							replacement: { _: /\d/ }
 						})
 					)

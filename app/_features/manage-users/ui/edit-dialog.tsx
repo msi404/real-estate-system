@@ -84,7 +84,7 @@ export const EditDialog: FC<{
 								<Field name="phoneNumber">
 									{({ PhoneField }) => (
 										<PhoneField
-											placeholder="رقم الهاتف"
+											placeholder="+964 0000 000 0000"
 											disabled={isLoadingUpdate}
 											label="رقم الهاتف"
 										/>
