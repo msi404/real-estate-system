@@ -17,5 +17,9 @@ export const api = createApi({
 			return headers
 		}
 	}),
-	endpoints: () => ({})
+	endpoints: () => ({}),
+	keepUnusedDataFor: 0,
+	refetchOnMountOrArgChange: true,
+	refetchOnReconnect: true,
+	refetchOnFocus: true
 })

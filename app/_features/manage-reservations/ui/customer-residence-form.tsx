@@ -1,5 +1,6 @@
 import { formOptions } from '@tanstack/react-form'
 
+import type { CustomerAndAddressAndIdentityAndResidenceDto } from '@/features/manage-reservations/models'
 import { withForm } from '@/shared/models'
 
 const formOpts = formOptions({
@@ -13,7 +14,7 @@ const formOpts = formOptions({
 		residenceNumber: '',
 		residenceFormNumber: '',
 		residenceAddress: ''
-	}
+	} as CustomerAndAddressAndIdentityAndResidenceDto
 })
 
 export const CustomerResidenceForm = withForm({

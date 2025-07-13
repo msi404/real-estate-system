@@ -40,8 +40,8 @@ export const PriceInformationForm = withForm({
 					</div>
 					<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 						<form.AppField name="managementAmount">
-							{({ NumberField }) => (
-								<NumberField
+							{({ PercentageField }) => (
+								<PercentageField
 									placeholder="الرسوم الادارية %"
 									label="الرسوم الادارية %"
 								/>
