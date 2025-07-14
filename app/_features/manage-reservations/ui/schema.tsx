@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import type { Form, Return, Schema, Yield } from '@formity/react'
 
+import type { FormityStatus } from '@/features/manage-reservations/models'
 import type {
 	BankInformationDto,
 	CustomerAndAddressAndIdentityAndResidenceDto,
@@ -41,8 +42,12 @@ export type Values = [
 			BankInformationDto
 	>
 ]
+export type Params = {
+	status: FormityStatus
+	onChangeStatus: (status: FormityStatus) => void
+}
 
-export const schema: Schema<Values> = [
+export const schema: Schema<Values, object, Params> = [
 	{
 		form: {
 			values: () => ({
@@ -61,9 +66,11 @@ export const schema: Schema<Values> = [
 				//@ts-expect-error
 				birthDate: ['', []]
 			}),
-			render: ({ values, onNext }) => (
+			render: ({ values, params, onNext }) => (
 				<CustomerInformationForm
-					key="information"
+					status={params.status}
+					onChangeStatus={params.onChangeStatus}
+					id="information"
 					defaultValues={values}
 					onNext={onNext}
 				/>
@@ -115,10 +122,12 @@ export const schema: Schema<Values> = [
 				residenceFormNumber: ['', []],
 				residenceAddress: ['', []]
 			}),
-			render: ({ values, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack }) => (
 				<CustomerAddressAndIdentityAndResidenceForm
-					key="addressAndIdentityAndResidence"
+					status={params.status}
+					id="addressAndIdentityAndResidence"
 					defaultValues={values}
+					onChangeStatus={params.onChangeStatus}
 					onBack={onBack}
 					onNext={onNext}
 				/>
@@ -160,9 +169,11 @@ export const schema: Schema<Values> = [
 				accountNumber: ['', []],
 				accountName: ['', []]
 			}),
-			render: ({ values, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack }) => (
 				<BankInformationForm
-					key="bankInormation"
+					status={params.status}
+					onChangeStatus={params.onChangeStatus}
+					id="bankInormation"
 					defaultValues={values}
 					onBack={onBack}
 					onNext={onNext}
@@ -194,8 +205,9 @@ export const schema: Schema<Values> = [
 				//@ts-expect-error
 				deliveryDuration: ['', []]
 			}),
-			render: ({ values, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack }) => (
 				<PriceInformationAndPropertyForm
+					status={params.status}
 					key="priceInformationAndPropertyForm"
 					defaultValues={values}
 					onBack={onBack}

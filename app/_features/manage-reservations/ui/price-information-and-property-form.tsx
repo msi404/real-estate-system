@@ -4,6 +4,7 @@ import type { FC } from 'react'
 import { object } from 'valibot'
 
 import {
+	type FormityStatus,
 	type PriceInformationAndPropertyDto,
 	PriceInformationSchema
 } from '@/features/manage-reservations/models'
@@ -16,6 +17,7 @@ const PriceInformationAndPropertySchema = object({
 })
 
 export const PriceInformationAndPropertyForm: FC<{
+	status: FormityStatus
 	defaultValues: PriceInformationAndPropertyDto
 	onNext: OnNext
 	onBack: OnBack

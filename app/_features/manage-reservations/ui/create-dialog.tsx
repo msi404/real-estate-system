@@ -4,8 +4,13 @@ import type { FC } from 'react'
 import { useCallback, useState } from 'react'
 
 import type { Status } from '@/features/manage-reservations/models'
-import { schema, type Values } from '@/features/manage-reservations/ui'
+import {
+	type Params,
+	schema,
+	type Values
+} from '@/features/manage-reservations/ui'
 import { Icon } from '@/shared/kit'
+import { AnimatedHeight } from '@/shared/kit/animated-height'
 import {
 	Button,
 	Dialog,
@@ -18,18 +23,19 @@ import {
 } from '@/shared/ui'
 
 export const CreateDialog: FC = () => {
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [status, setStatus] = useState<Status>({
 		type: 'formity',
-		submitting: false
+		submitting: false,
+		moving: false
 	})
 
 	const onYield = useCallback<OnYield<Values>>((output) => {
+		// setStatus({ type: 'formity', moving: false, submitting: true })
 		console.log(output)
 	}, [])
 
 	const onReturn = useCallback<OnReturn<Values>>(async (output) => {
-		setStatus({ type: 'formity', submitting: true })
+		setStatus({ type: 'formity', moving: false, submitting: true })
 		console.log(output)
 		setStatus({ type: 'end' })
 	}, [])
@@ -49,12 +55,16 @@ export const CreateDialog: FC = () => {
 					<DialogDescription>استمارة حجز وحدة سكنية</DialogDescription>
 				</DialogHeader>
 				<Separator className="absolute top-20" />
-				<Formity<Values>
-					schema={schema}
-					onReturn={onReturn}
-					onYield={onYield}
-				/>
-				<Separator className=" absolute hidden md:block md:bottom-24 left-0 right-0" />
+				<AnimatedHeight>
+					<Formity<Values, object, Params>
+						schema={schema}
+						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+						//@ts-expect-error
+						params={{ status, onChangeStatus: (status) => setStatus(status) }}
+						onReturn={onReturn}
+						onYield={onYield}
+					/>
+				</AnimatedHeight>
 			</DialogContent>
 		</Dialog>
 	)

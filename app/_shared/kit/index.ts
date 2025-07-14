@@ -1,3 +1,4 @@
+export * from '@/app/_shared/kit/animated-height'
 export * from '@/app/_shared/kit/app-pagination'
 export * from '@/app/_shared/kit/app-settings'
 export * from '@/app/_shared/kit/app-sidebar'
