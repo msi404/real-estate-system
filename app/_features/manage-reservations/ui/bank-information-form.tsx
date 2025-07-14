@@ -30,7 +30,7 @@ export const BankInformationForm: FC<{
 	const handleBack = useCallback<OnBack>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'back', submitting: false })
-			onBack(values)
+			setTimeout(() => onBack(values), 0)
 		},
 		[onBack, onChangeStatus]
 	)
@@ -104,7 +104,7 @@ export const BankInformationForm: FC<{
 							</InputRow>
 							<div className="flex my-4 justify-between">
 								<NextButton disabled={status.submitting}>التالي</NextButton>
-								<BackButton onBack={onBack}>رجوع</BackButton>
+								<BackButton onBack={values.onBack}>رجوع</BackButton>
 							</div>
 						</div>
 					</Form>

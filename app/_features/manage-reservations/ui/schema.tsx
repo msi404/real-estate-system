@@ -208,7 +208,8 @@ export const schema: Schema<Values, object, Params> = [
 			render: ({ values, params, onNext, onBack }) => (
 				<PriceInformationAndPropertyForm
 					status={params.status}
-					key="priceInformationAndPropertyForm"
+					onChangeStatus={params.onChangeStatus}
+					id="priceInformationAndPropertyForm"
 					defaultValues={values}
 					onBack={onBack}
 					onNext={onNext}

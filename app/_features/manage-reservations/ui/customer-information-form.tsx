@@ -41,15 +41,7 @@ export const CustomerInformationForm: FC<{
 	onChangeStatus: (status: FormityStatus) => void
 	defaultValues: CustomerInformationDto
 	onNext: OnNext
-	disabled?: boolean
-}> = ({
-	defaultValues,
-	onNext,
-	disabled = false,
-	status,
-	onChangeStatus,
-	id
-}) => {
+}> = ({ defaultValues, onNext, status, onChangeStatus, id }) => {
 	const handleNext = useCallback<OnNext>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'next', submitting: false })
@@ -199,7 +191,7 @@ export const CustomerInformationForm: FC<{
 								</Field>
 							</div>
 							<DialogFooter className="my-4">
-								<NextButton disabled={disabled}>التالي</NextButton>
+								<NextButton disabled={status.submitting}>التالي</NextButton>
 								<DialogClose asChild>
 									<Button type="button" variant="outline">
 										الغاء

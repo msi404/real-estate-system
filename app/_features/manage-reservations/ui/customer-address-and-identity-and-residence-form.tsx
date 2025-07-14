@@ -33,8 +33,6 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 	defaultValues: CustomerAndAddressAndIdentityAndResidenceDto
 	onNext: OnNext
 	onBack: OnBack
-
-	disabled?: boolean
 }> = ({ defaultValues, onNext, onBack, status, onChangeStatus, id }) => {
 	const handleNext = useCallback<OnNext>(
 		(values) => {
@@ -47,7 +45,7 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 	const handleBack = useCallback<OnBack>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'back', submitting: false })
-			onBack(values)
+			setTimeout(() => onBack(values), 0)
 		},
 		[onBack, onChangeStatus]
 	)
@@ -99,7 +97,7 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 							<CustomerResidenceForm form={form} />
 							<div className="flex my-4 justify-between">
 								<NextButton disabled={status.submitting}>التالي</NextButton>
-								<BackButton onBack={onBack}>رجوع</BackButton>
+								<BackButton onBack={values.onBack}>رجوع</BackButton>
 							</div>
 						</div>
 					</form.AppForm>
