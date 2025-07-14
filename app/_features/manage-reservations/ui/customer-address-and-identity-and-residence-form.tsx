@@ -78,7 +78,7 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 				animate={{
 					x: 0,
 					opacity: 1,
-					transition: { duration: 0.25 }
+					transition: { delay: 0.1, duration: 0.25 }
 				}}
 				{...motionProps(status.moving)}
 				className="flex flex-col gap-6 h-full"
