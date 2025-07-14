@@ -12,7 +12,8 @@ import {
 	BankInformationForm,
 	CustomerAddressAndIdentityAndResidenceForm,
 	CustomerInformationForm,
-	PriceInformationAndPropertyForm
+	PriceInformationAndPropertyForm,
+	ReviewInformation
 } from '@/features/manage-reservations/ui'
 
 export type Values = [
@@ -36,6 +37,11 @@ export type Values = [
 		next: [PriceInformationAndPropertyDto]
 		back: []
 	}>,
+	Form<
+		CustomerInformationDto &
+			CustomerAndAddressAndIdentityAndResidenceDto &
+			BankInformationDto
+	>,
 	Return<
 		CustomerInformationDto &
 			CustomerAndAddressAndIdentityAndResidenceDto &
@@ -239,6 +245,81 @@ export const schema: Schema<Values, object, Params> = [
 				}
 			],
 			back: () => []
+		}
+	},
+	{
+		form: {
+			values: ({
+				firstName,
+				middleName,
+				thirdName,
+				fourthName,
+				surname,
+				materialStatus,
+				gender,
+				jobTitle,
+				ownershipPercentage,
+				phoneNumber,
+				birthDate,
+				govId,
+				zone,
+				street,
+				propertyNumber,
+				familyNumber,
+				identityNumber,
+				residenceNumber,
+				residenceFormNumber,
+				residenceAddress,
+				name,
+				accountName,
+				accountNumber,
+				newPricePerMeter,
+				downPayment,
+				downPaymentType,
+				deliveryDuration,
+				additionalCostsNote,
+				contractTotalAmount
+			}) => ({
+				firstName: [firstName, [firstName]],
+				middleName: [middleName, [middleName]],
+				thirdName: [thirdName, [thirdName]],
+				fourthName: [fourthName, [fourthName]],
+				surname: [surname, [surname]],
+				materialStatus: [materialStatus, [materialStatus]],
+				gender: [gender, [gender]],
+				jobTitle: [jobTitle, [jobTitle]],
+				ownershipPercentage: [ownershipPercentage, [ownershipPercentage]],
+				phoneNumber: [phoneNumber, [phoneNumber]],
+				birthDate: [birthDate, [birthDate.toDateString()]],
+				govId: [govId, [govId]],
+				zone: [zone, [zone]],
+				street: [street, [street]],
+				propertyNumber: [propertyNumber, [propertyNumber]],
+				familyNumber: [familyNumber, [familyNumber]],
+				identityNumber: [identityNumber, [jobTitle]],
+				residenceNumber: [residenceNumber, [residenceAddress]],
+				residenceFormNumber: [residenceFormNumber, [residenceFormNumber]],
+				residenceAddress: [residenceAddress, [residenceAddress]],
+				name: [name, [name]],
+				accountName: [accountName, [accountName]],
+				accountNumber: [accountNumber, [accountNumber]],
+				newPricePerMeter: [newPricePerMeter, [newPricePerMeter]],
+				downPayment: [downPayment, [downPayment]],
+				downPaymentType: [downPaymentType, [downPaymentType]],
+				deliveryDuration: [deliveryDuration, [deliveryDuration]],
+				additionalCostsNote: [additionalCostsNote, [additionalCostsNote]],
+				contractTotalAmount: [contractTotalAmount, [contractTotalAmount]]
+			}),
+			render: ({ values, params, onNext, onBack }) => (
+				<ReviewInformation
+					status={params.status}
+					onChangeStatus={params.onChangeStatus}
+					id="reviewInformation"
+					defaultValues={values}
+					onBack={onBack}
+					onNext={onNext}
+				/>
+			)
 		}
 	},
 	{

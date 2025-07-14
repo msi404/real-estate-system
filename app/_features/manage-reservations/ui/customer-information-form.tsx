@@ -2,7 +2,7 @@ import type { OnNext } from '@formity/react'
 import { formOptions } from '@tanstack/react-form'
 import { AnimatePresence, motion, type MotionProps } from 'motion/react'
 import type { FC } from 'react'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import {
 	type CustomerInformationDto,
@@ -24,15 +24,44 @@ const genderTypes: { value: number; label: string }[] = [
 	}
 ]
 
-const materialStatusTypes: { value: string; label: string }[] = [
-	{
-		value: 'married',
-		label: 'متزوج'
-	},
-	{
-		value: 'divorced',
-		label: 'مطلق'
-	}
+const materialStatusTypesMale: { value: string; label: string }[] = [
+	{ value: 'married', label: 'متزوج' },
+	{ value: 'divorced', label: 'مطلق' },
+	{ value: 'single', label: 'اعزب' },
+	{ value: 'widowed', label: 'ارمل' }
+]
+
+const materialStatusTypesFemale: { value: string; label: string }[] = [
+	{ value: 'married', label: 'متزوجة' },
+	{ value: 'divorced', label: 'مطلقة' },
+	{ value: 'single', label: 'عزباء' },
+	{ value: 'widowed', label: 'ارملة' }
+]
+
+const jobTitleOptionsMale: { value: string; label: string }[] = [
+	{ value: 'مهندس', label: 'مهندس' },
+	{ value: 'طبيب', label: 'طبيب' },
+	{ value: 'مدرس', label: 'مدرس' },
+	{ value: 'محاسب', label: 'محاسب' },
+	{ value: 'كاسب', label: 'كاسب' },
+	{ value: 'محامي', label: 'محامي' },
+	{ value: 'موظف', label: 'موظف' },
+	{ value: 'عامل', label: 'عامل' },
+	{ value: 'تاجر', label: 'تاجر' },
+	{ value: 'طالب', label: 'طالب' },
+	{ value: 'اخرى', label: 'اخرى' }
+]
+
+const jobTitleOptionsFemale: { value: string; label: string }[] = [
+	{ value: 'مهندسة', label: 'مهندسة' },
+	{ value: 'طبيبة', label: 'طبيبة' },
+	{ value: 'مدرسة', label: 'مدرسة' },
+	{ value: 'محاسبة', label: 'محاسبة' },
+	{ value: 'ربة بيت', label: 'ربة بيت' },
+	{ value: 'محامية', label: 'محامية' },
+	{ value: 'موظفة', label: 'موظفة' },
+	{ value: 'طالبة', label: 'طالبة' },
+	{ value: 'اخرى', label: 'اخرى' }
 ]
 
 export const CustomerInformationForm: FC<{
@@ -72,6 +101,24 @@ export const CustomerInformationForm: FC<{
 		...formOpt
 	})
 
+	const setRerender = useState(0)[1]
+	useEffect(() => {
+		const unsubscribe = store.subscribe(() => {
+			setRerender((v) => v + 1)
+		})
+		return unsubscribe
+	}, [store])
+
+	const genderSelected =
+		store.state.values.gender === 1 || store.state.values.gender === 2
+	const jobTitleOptions =
+		store.state.values.gender === 2
+			? jobTitleOptionsFemale
+			: jobTitleOptionsMale
+	const materialStatusTypes =
+		store.state.values.gender === 2
+			? materialStatusTypesFemale
+			: materialStatusTypesMale
 	return (
 		<AnimatePresence
 			mode="popLayout"
@@ -139,13 +186,6 @@ export const CustomerInformationForm: FC<{
 										<TextField placeholder="اللقب" label="اللقب" />
 									)}
 								</Field>
-								<Field name="jobTitle">
-									{({ TextField }) => (
-										<TextField placeholder="المهنة" label="المهنة" />
-									)}
-								</Field>
-							</div>
-							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
 								<Field name="gender">
 									{({ SelectField }) => (
 										<SelectField
@@ -155,12 +195,25 @@ export const CustomerInformationForm: FC<{
 										/>
 									)}
 								</Field>
+							</div>
+							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
+								<Field name="jobTitle">
+									{({ ComboboxField }) => (
+										<ComboboxField
+											placeholder="المهنة"
+											label="المهنة"
+											options={jobTitleOptions}
+											disabled={!genderSelected}
+										/>
+									)}
+								</Field>
 								<Field name="materialStatus">
 									{({ SelectField }) => (
 										<SelectField
 											options={materialStatusTypes}
 											label="الحالة الاجتماعية"
 											placeholder="الحالة الاجتماعية"
+											disabled={!genderSelected}
 										/>
 									)}
 								</Field>

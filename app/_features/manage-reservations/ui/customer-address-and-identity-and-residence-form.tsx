@@ -17,7 +17,6 @@ import {
 	CustomerIdentityForm,
 	CustomerResidenceForm
 } from '@/features/manage-reservations/ui'
-import { BackButton, NextButton } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
 
 const CustomerAndAddressAndIdentityAndResidenceSchema = object({
@@ -96,8 +95,10 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 							<CustomerIdentityForm form={form} />
 							<CustomerResidenceForm form={form} />
 							<div className="flex my-4 justify-between">
-								<NextButton disabled={status.submitting}>التالي</NextButton>
-								<BackButton onBack={values.onBack}>رجوع</BackButton>
+								<form.NextButton disabled={status.submitting}>
+									التالي
+								</form.NextButton>
+								<form.BackButton onBack={values.onBack}>رجوع</form.BackButton>
 							</div>
 						</div>
 					</form.AppForm>

@@ -10,7 +10,6 @@ import {
 	type Values
 } from '@/features/manage-reservations/ui'
 import { Icon } from '@/shared/kit'
-import { AnimatedHeight } from '@/shared/kit/animated-height'
 import {
 	Button,
 	Dialog,
@@ -30,7 +29,6 @@ export const CreateDialog: FC = () => {
 	})
 
 	const onYield = useCallback<OnYield<Values>>((output) => {
-		// setStatus({ type: 'formity', moving: false, submitting: true })
 		console.log(output)
 	}, [])
 
@@ -49,22 +47,20 @@ export const CreateDialog: FC = () => {
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent>
+			<DialogContent className="h-[95%]">
 				<DialogHeader className="mb-6">
 					<DialogTitle>استمارة حجز</DialogTitle>
 					<DialogDescription>استمارة حجز وحدة سكنية</DialogDescription>
 				</DialogHeader>
 				<Separator className="absolute top-20" />
-				<AnimatedHeight>
-					<Formity<Values, object, Params>
-						schema={schema}
-						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-						//@ts-expect-error
-						params={{ status, onChangeStatus: (status) => setStatus(status) }}
-						onReturn={onReturn}
-						onYield={onYield}
-					/>
-				</AnimatedHeight>
+				<Formity<Values, object, Params>
+					schema={schema}
+					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+					//@ts-expect-error
+					params={{ status, onChangeStatus: (status) => setStatus(status) }}
+					onReturn={onReturn}
+					onYield={onYield}
+				/>
 			</DialogContent>
 		</Dialog>
 	)
