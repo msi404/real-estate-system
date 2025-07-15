@@ -1,6 +1,7 @@
 import '@/app/_shared/styles/globals.css'
 
 import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
 
 import { AppSidebar, Container, Protected } from '@/shared/kit'
 import {
@@ -23,6 +24,8 @@ export default async function Layout({
 	children
 }: Readonly<{
 	children: React.ReactNode
+	banks: ReactNode
+	users: ReactNode
 }>) {
 	return (
 		<Protected>
