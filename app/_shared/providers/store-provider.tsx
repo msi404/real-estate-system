@@ -18,10 +18,10 @@ export const StoreProvider: FC<Props> = ({ children }) => {
 
 	useEffect(() => {
 		if (storeRef.current != null) {
-			const unsubscribe = setupListeners(storeRef.current.dispatch)
+			const unsubscribe = setupListeners(storeRef.current.store.dispatch)
 			return unsubscribe
 		}
 	}, [])
 
-	return <Provider store={storeRef.current}>{children}</Provider>
+	return <Provider store={storeRef.current.store}>{children}</Provider>
 }

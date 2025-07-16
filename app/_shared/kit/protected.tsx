@@ -16,13 +16,11 @@ export const Protected: FC<ProtectedProps> = ({ children }) => {
 	const [checked, setChecked] = useState(false)
 
 	useEffect(() => {
-		const user = localStorage.getItem('user')
-
-		if ((!user || !token) && pathname !== '/login') {
+		if (!token && pathname !== '/login') {
 			console.warn('[Protected] Redirecting to login...')
 			redirect('/login')
 		}
-		if (user && token) {
+		if (token) {
 			setChecked(true)
 		}
 	}, [pathname, token])

@@ -23,13 +23,13 @@ const defaultState: AuthState = {
 
 const loadInitialState = (): AuthState => {
 	if (typeof window !== 'undefined') {
-		const stored = localStorage.getItem('user')
+		const stored = localStorage.getItem('persist:root')
 		if (stored) {
 			try {
-				return JSON.parse(stored)
+				return JSON.parse(JSON.parse(stored).auth)
 			} catch (e) {
 				console.error('Failed to parse localStorage user', e)
-				localStorage.removeItem('user')
+				localStorage.removeItem('persist:root')
 			}
 		}
 	}
@@ -44,15 +44,9 @@ export const authSlice = createSlice({
 	reducers: {
 		setUser: (state, action: PayloadAction<Partial<AuthState>>) => {
 			const user = { ...state, ...action.payload }
-			if (typeof window !== 'undefined') {
-				localStorage.setItem('user', JSON.stringify(user))
-			}
 			return user
 		},
 		logout: () => {
-			if (typeof window !== 'undefined') {
-				localStorage.removeItem('user')
-			}
 			return defaultState
 		}
 	},
@@ -63,9 +57,6 @@ export const authSlice = createSlice({
 				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 				//@ts-expect-error
 				const userData: AuthState = payload.data
-				if (typeof window !== 'undefined') {
-					localStorage.setItem('user', JSON.stringify(userData))
-				}
 				return userData
 			}
 		)
