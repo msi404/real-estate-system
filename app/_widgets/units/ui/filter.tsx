@@ -36,6 +36,7 @@ export const Filter: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						onChange={(e) =>

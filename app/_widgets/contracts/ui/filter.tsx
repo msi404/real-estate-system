@@ -36,6 +36,7 @@ export const Filter: FC<{
 				<Label className="md:gap-4">
 					<div className="">العقد</div>
 					<Input
+						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						type="number"
@@ -53,6 +54,7 @@ export const Filter: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						onChange={(e) =>
@@ -68,6 +70,7 @@ export const Filter: FC<{
 				<Label>
 					<div>الوحدة</div>
 					<Input
+						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						onChange={(e) =>

@@ -43,7 +43,10 @@ export const AppTable = <TData,>({
 								<TableRow key={headerGroup.id}>
 									<For each={headerGroup.headers}>
 										{(header: any) => (
-											<TableHead className="text-start" key={header.id}>
+											<TableHead
+												className="text-start text-muted-foreground"
+												key={header.id}
+											>
 												<Show when={!header.isPlaceholder} fallback={null}>
 													{flexRender(
 														header.column.columnDef.header,

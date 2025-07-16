@@ -57,7 +57,7 @@ export const AppPagination = <T,>({ table, total }: AppPaginationProps<T>) => {
 	const pages = generatePageRange()
 
 	return (
-		<Card className="flex flex-col w-full max-w-full md:max-w-8xl mx-auto overflow-hidden md:flex-row justify-between items-center px-4 py-6 gap-4 text-sm">
+		<Card className="flex flex-col w-full max-w-full md:max-w-8xl mx-auto overflow-hidden md:flex-row justify-between items-center px-4 py-5 gap-4 text-sm">
 			<div>
 				عرض من <span className="font-medium">{startItem}</span> إلى{' '}
 				<span className="font-medium">{endItem}</span> من أصل{' '}

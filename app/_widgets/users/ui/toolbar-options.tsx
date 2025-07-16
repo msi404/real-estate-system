@@ -36,6 +36,7 @@ export const ToolbarOptions: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						onChange={(e) =>
@@ -51,6 +52,7 @@ export const ToolbarOptions: FC<{
 				<Label>
 					<div>البريد</div>
 					<Input
+						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						onChange={(e) =>

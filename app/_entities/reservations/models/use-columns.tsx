@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Match, Switch } from '@kudojs/toolbox'
 import { format } from 'date-fns'
+import { ar } from 'date-fns/locale'
 import parsePhoneNumber from 'libphonenumber-js'
 import numeral from 'numeral'
 import Highlighter from 'react-highlight-words'
@@ -112,7 +113,11 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 				<TableColumnHeader column={column} title="التاريخ" />
 			),
 			cell: ({ cell }: { cell: any }) => {
-				return <span>{format(cell.getValue(), 'yyyy/MM/dd')}</span>
+				return (
+					<span className="text-muted-foreground">
+						{format(cell.getValue(), 'MMMM d, yyyy', { locale: ar })}
+					</span>
+				)
 			}
 		},
 		{
@@ -125,13 +130,19 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 				return (
 					<Switch>
 						<Match when={cell.getValue() === 1}>
-							<Badge variant="outline">جديد</Badge>
+							<Badge className="text-muted-foreground" variant="outline">
+								جديد
+							</Badge>
 						</Match>
 						<Match when={cell.getValue() === 3}>
-							<Badge variant="warning">الدفع قيد المعالجة</Badge>
+							<Badge className="text-muted-foreground" variant="outline">
+								الدفع قيد المعالجة
+							</Badge>
 						</Match>
 						<Match when={cell.getValue() === 5}>
-							<Badge variant="destructive">مغلق</Badge>
+							<Badge className="text-muted-foreground" variant="outline">
+								مغلق
+							</Badge>
 						</Match>
 					</Switch>
 				)

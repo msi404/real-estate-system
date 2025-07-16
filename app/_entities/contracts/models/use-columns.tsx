@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Match, Switch } from '@kudojs/toolbox'
 import { format } from 'date-fns'
+import { ar } from 'date-fns/locale'
 import parsePhoneNumber from 'libphonenumber-js'
 import numeral from 'numeral'
 import Highlighter from 'react-highlight-words'
@@ -118,7 +119,11 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 				<TableColumnHeader column={column} title="التاريخ" />
 			),
 			cell: ({ cell }: { cell: any }) => {
-				return <span>{format(cell.getValue(), 'yyyy/MM/dd')}</span>
+				return (
+					<span className="text-muted-foreground">
+						{format(cell.getValue(), 'MMMM d, yyyy', { locale: ar })}
+					</span>
+				)
 			}
 		},
 		{
