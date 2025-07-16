@@ -27,7 +27,7 @@ export default async function Layout({
 			{/* {children} */}
 			<Tabs defaultValue="users" className="flex flex-col gap-2">
 				<TabsList>
-					<TabsTrigger value="users">المتستخدمين</TabsTrigger>
+					<TabsTrigger value="users">المستخدمين</TabsTrigger>
 					<TabsTrigger value="banks">المصارف</TabsTrigger>
 					<TabsTrigger value="contractsSettings">اعدادات العقود</TabsTrigger>
 				</TabsList>
