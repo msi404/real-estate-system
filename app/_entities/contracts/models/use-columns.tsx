@@ -131,13 +131,13 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 				return (
 					<Switch>
 						<Match when={cell.getValue() === 1}>
-							<Badge>جديد</Badge>
+							<Badge variant="outline">جديد</Badge>
 						</Match>
 						<Match when={cell.getValue() === 3}>
-							<Badge variant="warning">الدفع قيد المعالجة</Badge>
+							<Badge variant="outline">الدفع قيد المعالجة</Badge>
 						</Match>
 						<Match when={cell.getValue() === 5}>
-							<Badge variant="destructive">مغلق</Badge>
+							<Badge variant="outline">مغلق</Badge>
 						</Match>
 					</Switch>
 				)
@@ -153,11 +153,16 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 				return (
 					<Switch>
 						<Match when={cell.getValue() !== undefined}>
-							<Highlighter
-								searchWords={[globalFilter.unitName!]}
-								autoEscape
-								textToHighlight={cell.getValue()}
-							/>
+							<Badge
+								variant="outline"
+								className="space-x-1 py-1.5 text-muted-foreground"
+							>
+								<Highlighter
+									searchWords={[globalFilter.unitName!]}
+									autoEscape
+									textToHighlight={cell.getValue()}
+								/>
+							</Badge>
 						</Match>
 						<Match when={cell.getValue() === undefined}>
 							<span>لا يوجد بيانات</span>
@@ -171,7 +176,17 @@ export const useColumns = (globalFilter: GetApiContractsApiArg) => {
 			accessorKey: 'unit.block.name',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="الحي" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return (
+					<Badge
+						variant="outline"
+						className="space-x-1 py-1.5 text-muted-foreground"
+					>
+						<span>{cell.getValue()}</span>
+					</Badge>
+				)
+			}
 		},
 		{
 			id: 'pricePerMeter',

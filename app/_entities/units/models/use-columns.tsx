@@ -3,7 +3,7 @@ import { Match, Switch } from '@kudojs/toolbox'
 import Highlighter from 'react-highlight-words'
 
 import type { GetApiUnitsApiArg } from '@/shared/api'
-import { TableColumnHeader } from '@/shared/kit'
+import { Icon, TableColumnHeader } from '@/shared/kit'
 import { Badge } from '@/shared/ui'
 
 export const useColumns = (globalFilter: GetApiUnitsApiArg) => {
@@ -36,7 +36,17 @@ export const useColumns = (globalFilter: GetApiUnitsApiArg) => {
 			accessorKey: 'block.name',
 			header: ({ column }: any) => (
 				<TableColumnHeader column={column} title="الحي" />
-			)
+			),
+			cell: ({ cell }: { cell: any }) => {
+				return (
+					<Badge
+						variant="outline"
+						className="space-x-1 py-1.5 text-muted-foreground"
+					>
+						<span>{cell.getValue()}</span>
+					</Badge>
+				)
+			}
 		},
 		{
 			id: 'area',
@@ -46,10 +56,13 @@ export const useColumns = (globalFilter: GetApiUnitsApiArg) => {
 			),
 			cell: ({ cell }: { cell: any }) => {
 				return (
-					<div className="space-x-1">
+					<Badge
+						variant="outline"
+						className="space-x-1 py-1.5 text-muted-foreground"
+					>
 						<span>{cell.getValue()}</span>
 						<sup>متر 2</sup>
-					</div>
+					</Badge>
 				)
 			}
 		},
@@ -63,13 +76,25 @@ export const useColumns = (globalFilter: GetApiUnitsApiArg) => {
 				return (
 					<Switch>
 						<Match when={cell.getValue() === 1}>
-							<Badge variant="outline">متاح</Badge>
+							<Badge variant="outline">
+								<Icon
+									className="fill-green-500 dark:fill-green-400 text-accent"
+									name="CircleCheck"
+								/>
+								متاح
+							</Badge>
 						</Match>
 						<Match when={cell.getValue() === 3}>
-							<Badge>مباع</Badge>
+							<Badge variant="outline">
+								<Icon color="orange" name="CircleDotDashed" />
+								مباع
+							</Badge>
 						</Match>
 						<Match when={cell.getValue() === 2}>
-							<Badge variant="destructive">محجوز</Badge>
+							<Badge variant="outline">
+								<Icon name="CircleDashed" />
+								محجوز
+							</Badge>
 						</Match>
 					</Switch>
 				)

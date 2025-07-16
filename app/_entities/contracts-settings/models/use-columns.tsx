@@ -7,6 +7,7 @@ import { EditDialog } from '@/features/manage-contracts-settings/ui'
 import { Icon } from '@/shared/kit'
 import { TableColumnHeader } from '@/shared/kit'
 import {
+	Badge,
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -64,7 +65,14 @@ export const useColumns = () => {
 			accessorKey: 'managementAmount',
 			header: 'الرسوم الادارية %',
 			cell: ({ cell }: { cell: any }) => {
-				return <span>{cell.getValue()}%</span>
+				return (
+					<Badge
+						variant="outline"
+						className="space-x-1 py-1.5 text-muted-foreground"
+					>
+						<span>{cell.getValue()}%</span>
+					</Badge>
+				)
 			}
 		},
 		{

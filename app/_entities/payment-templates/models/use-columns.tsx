@@ -72,10 +72,16 @@ export const useColumns = (globalFilter: GetApiPaymenttemplateApiArg) => {
 				return (
 					<Switch>
 						<Match when={cell.getValue() === 6}>
-							<Badge>متغير</Badge>
+							<Badge variant="outline">
+								<Icon name="RotateCcw" />
+								متغير
+							</Badge>
 						</Match>
 						<Match when={cell.getValue() === 2}>
-							<Badge variant="destructive">كاش</Badge>
+							<Badge variant="outline">
+								<Icon name="DollarSign" />
+								كاش
+							</Badge>
 						</Match>
 					</Switch>
 				)

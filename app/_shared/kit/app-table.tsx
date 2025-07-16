@@ -34,10 +34,10 @@ export const AppTable = <TData,>({
 	isLoading
 }: AppTableProps<TData>) => {
 	return (
-		<Card className="w-full max-w-full md:max-w-8xl mx-auto overflow-hidden">
-			<CardContent className="p-2 overflow-x-auto">
+		<Card className="w-full max-w-full md:max-w-8xl mx-auto overflow-hidden p-0">
+			<CardContent className="p-0 overflow-x-auto">
 				<Table style={{ minWidth: 'max-content' }}>
-					<TableHeader>
+					<TableHeader className="bg-muted">
 						<For each={table.getHeaderGroups()}>
 							{(headerGroup: HeaderGroup<any>) => (
 								<TableRow key={headerGroup.id}>
