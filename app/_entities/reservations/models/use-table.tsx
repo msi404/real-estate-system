@@ -5,7 +5,8 @@ import {
 	type SortingState,
 	useReactTable
 } from '@tanstack/react-table'
-import { useState } from 'react'
+import { useQueryState } from 'nuqs'
+import { useEffect, useRef, useState } from 'react'
 
 import { useColumns } from '@/entities/reservations/models'
 import {
@@ -14,7 +15,15 @@ import {
 } from '@/shared/api'
 
 export const useTable = () => {
-	const [globalFilter, setGlobalFilter] = useState<GetApiContractsApiArg>({})
+	const didInitilizeUrl = useRef(false)
+	const [globalFilter, setGlobalFilter] = useQueryState<GetApiContractsApiArg>(
+		'filter',
+		{
+			defaultValue: {},
+			parse: (value) => (value ? JSON.parse(value) : {}),
+			serialize: (value) => JSON.stringify(value)
+		}
+	)
 	const [formFilter, setFormFilter] = useState<GetApiContractsApiArg>({})
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
@@ -44,6 +53,13 @@ export const useTable = () => {
 			globalFilter
 		}
 	})
+
+	useEffect(() => {
+		if (!didInitilizeUrl.current) {
+			setFormFilter(globalFilter)
+			didInitilizeUrl.current = true
+		}
+	}, [globalFilter])
 
 	const applyFilters = () => {
 		table.resetPageIndex()

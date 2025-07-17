@@ -5,14 +5,23 @@ import {
 	type SortingState,
 	useReactTable
 } from '@tanstack/react-table'
-import { useState } from 'react'
+import { useQueryState } from 'nuqs'
+import { useEffect, useRef, useState } from 'react'
 
 import { useColumns } from '@/entities/permissions/models'
 import type { GetApiPermissionApiArg } from '@/shared/api'
 import { useGetApiPermissionQuery } from '@/shared/api/enhanced'
 
 export const useTable = () => {
-	const [globalFilter, setGlobalFilter] = useState<GetApiPermissionApiArg>({})
+	const didInitilizeUrl = useRef(false)
+	const [globalFilter, setGlobalFilter] = useQueryState<GetApiPermissionApiArg>(
+		'filter',
+		{
+			defaultValue: {},
+			parse: (value) => (value ? JSON.parse(value) : {}),
+			serialize: (value) => JSON.stringify(value)
+		}
+	)
 	const [formFilter, setFormFilter] = useState<GetApiPermissionApiArg>({})
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
@@ -42,6 +51,13 @@ export const useTable = () => {
 			globalFilter
 		}
 	})
+
+	useEffect(() => {
+		if (!didInitilizeUrl.current) {
+			setFormFilter(globalFilter)
+			didInitilizeUrl.current = true
+		}
+	}, [globalFilter])
 
 	const applyFilters = () => {
 		table.resetPageIndex()
