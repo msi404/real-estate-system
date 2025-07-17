@@ -1,9 +1,9 @@
-import type { OnBack, OnNext } from '@formity/react'
+import type { GetState, OnBack, OnNext, State } from '@formity/react'
 import { formOptions } from '@tanstack/react-form'
 import parsePhoneNumber from 'libphonenumber-js'
 import { AnimatePresence, motion, type MotionProps } from 'motion/react'
 import type { FC } from 'react'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 
 import type {
 	BankInformationDto,
@@ -15,16 +15,29 @@ import { FieldContainer } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
 import { Card } from '@/shared/ui'
 
+function saveState(state: State) {
+	localStorage.setItem('state', JSON.stringify(state))
+}
+
 export const ReviewInformation: FC<{
 	defaultValues: CustomerInformationDto &
 		CustomerAndAddressAndIdentityAndResidenceDto &
 		BankInformationDto
 	id: string
 	status: FormityStatus
+	getState: GetState
 	onChangeStatus: (status: FormityStatus) => void
 	onNext: OnNext
 	onBack: OnBack
-}> = ({ defaultValues, onBack, onChangeStatus, onNext, status, id }) => {
+}> = ({
+	defaultValues,
+	onBack,
+	onChangeStatus,
+	onNext,
+	status,
+	id,
+	getState
+}) => {
 	const handleNext = useCallback<OnNext>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'next', submitting: false })
@@ -41,8 +54,8 @@ export const ReviewInformation: FC<{
 		[onBack, onChangeStatus]
 	)
 	const values = useMemo(
-		() => ({ onNext: handleNext, onBack: handleBack, status }),
-		[handleNext, handleBack, status]
+		() => ({ onNext: handleNext, onBack: handleBack, status, getState }),
+		[handleNext, handleBack, status, getState]
 	)
 
 	const formOpt = formOptions({
@@ -55,6 +68,18 @@ export const ReviewInformation: FC<{
 	})
 
 	const phone = parsePhoneNumber(form.store.state.values.phoneNumber, 'IQ')
+
+	useEffect(() => {
+		const unsubscribe = form.store.subscribe(({ currentVal }) => {
+			const state = getState(currentVal)
+			saveState(state)
+		})
+
+		const state = getState(form.store.state.values)
+		saveState(state)
+		return unsubscribe
+	}, [form.store, getState])
+
 	return (
 		<AnimatePresence
 			mode="popLayout"
@@ -83,7 +108,7 @@ export const ReviewInformation: FC<{
 					<form.AppForm>
 						<div className="grid gap-4">
 							<div className="flex-col flex items-start md:flex-row md:justify-between gap-3">
-								<Card className="flex-1">
+								<Card className="flex-1 rounded-md overflow-clip">
 									<FieldContainer className="text-start flex-col">
 										<span className="text-slate-400">الاسم الاول</span>
 										<div>{form.store.state.values.firstName}</div>
@@ -101,7 +126,7 @@ export const ReviewInformation: FC<{
 										<div>{form.store.state.values.fourthName}</div>
 									</FieldContainer>
 								</Card>
-								<Card>
+								<Card className="rounded-md overflow-clip">
 									<FieldContainer className="text-start flex-col">
 										<span className="text-slate-400">المحافظة</span>
 										<div>{form.store.state.values.govId}</div>

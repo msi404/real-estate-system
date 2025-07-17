@@ -1,8 +1,8 @@
-import type { OnBack, OnNext } from '@formity/react'
+import type { GetState, OnBack, OnNext, State } from '@formity/react'
 import { formOptions } from '@tanstack/react-form'
 import { AnimatePresence, motion, type MotionProps } from 'motion/react'
 import type { FC } from 'react'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { object } from 'valibot'
 
 import {
@@ -19,6 +19,10 @@ import {
 } from '@/features/manage-reservations/ui'
 import { useAppForm } from '@/shared/models'
 
+function saveState(state: State) {
+	localStorage.setItem('state', JSON.stringify(state))
+}
+
 const CustomerAndAddressAndIdentityAndResidenceSchema = object({
 	...CustomerAddressSchema.entries,
 	...CustomerIdentitySchema.entries,
@@ -29,10 +33,19 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 	id: string
 	status: FormityStatus
 	onChangeStatus: (status: FormityStatus) => void
+	getState: GetState
 	defaultValues: CustomerAndAddressAndIdentityAndResidenceDto
 	onNext: OnNext
 	onBack: OnBack
-}> = ({ defaultValues, onNext, onBack, status, onChangeStatus, id }) => {
+}> = ({
+	defaultValues,
+	onNext,
+	onBack,
+	status,
+	onChangeStatus,
+	id,
+	getState
+}) => {
 	const handleNext = useCallback<OnNext>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'next', submitting: false })
@@ -49,8 +62,8 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 		[onBack, onChangeStatus]
 	)
 	const values = useMemo(
-		() => ({ onNext: handleNext, onBack: handleBack, status }),
-		[handleNext, handleBack, status]
+		() => ({ onNext: handleNext, onBack: handleBack, status, getState }),
+		[handleNext, handleBack, status, getState]
 	)
 
 	const formOpt = formOptions({
@@ -64,6 +77,18 @@ export const CustomerAddressAndIdentityAndResidenceForm: FC<{
 	const form = useAppForm({
 		...formOpt
 	})
+
+	useEffect(() => {
+		const unsubscribe = form.store.subscribe(({ currentVal }) => {
+			const state = getState(currentVal)
+			saveState(state)
+		})
+
+		const state = getState(form.store.state.values)
+		saveState(state)
+		return unsubscribe
+	}, [form.store, getState])
+
 	return (
 		<AnimatePresence
 			mode="popLayout"

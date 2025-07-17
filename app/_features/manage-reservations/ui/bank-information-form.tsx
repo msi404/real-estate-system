@@ -1,8 +1,8 @@
-import type { OnBack, OnNext } from '@formity/react'
+import type { GetState, OnBack, OnNext, State } from '@formity/react'
 import { formOptions } from '@tanstack/react-form'
 import { AnimatePresence, motion, type MotionProps } from 'motion/react'
 import type { FC } from 'react'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 
 import {
 	type BankInformationDto,
@@ -11,14 +11,28 @@ import {
 } from '@/features/manage-reservations/models'
 import { BackButton, InputRow, NextButton } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
+
+function saveState(state: State) {
+	localStorage.setItem('state', JSON.stringify(state))
+}
+
 export const BankInformationForm: FC<{
 	id: string
 	status: FormityStatus
 	onChangeStatus: (status: FormityStatus) => void
+	getState: GetState
 	defaultValues: BankInformationDto
 	onNext: OnNext
 	onBack: OnBack
-}> = ({ id, defaultValues, onNext, onBack, status, onChangeStatus }) => {
+}> = ({
+	id,
+	defaultValues,
+	onNext,
+	onBack,
+	status,
+	onChangeStatus,
+	getState
+}) => {
 	const handleNext = useCallback<OnNext>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'next', submitting: false })
@@ -35,8 +49,8 @@ export const BankInformationForm: FC<{
 		[onBack, onChangeStatus]
 	)
 	const values = useMemo(
-		() => ({ onNext: handleNext, onBack: handleBack, status }),
-		[handleNext, handleBack, status]
+		() => ({ onNext: handleNext, onBack: handleBack, status, getState }),
+		[handleNext, handleBack, status, getState]
 	)
 	const formOpt = formOptions({
 		defaultValues,
@@ -54,6 +68,17 @@ export const BankInformationForm: FC<{
 	} = useAppForm({
 		...formOpt
 	})
+
+	useEffect(() => {
+		const unsubscribe = store.subscribe(({ currentVal }) => {
+			const state = getState(currentVal)
+			saveState(state)
+		})
+
+		const state = getState(store.state.values)
+		saveState(state)
+		return unsubscribe
+	}, [store, getState])
 
 	return (
 		<AnimatePresence

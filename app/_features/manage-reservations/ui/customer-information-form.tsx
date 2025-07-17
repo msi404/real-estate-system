@@ -1,4 +1,4 @@
-import type { OnNext } from '@formity/react'
+import type { GetState, OnNext, State } from '@formity/react'
 import { formOptions } from '@tanstack/react-form'
 import { AnimatePresence, motion, type MotionProps } from 'motion/react'
 import type { FC } from 'react'
@@ -11,7 +11,11 @@ import {
 } from '@/features/manage-reservations/models'
 import { NextButton } from '@/shared/kit'
 import { useAppForm } from '@/shared/models'
-import { Button, DialogClose, DialogFooter } from '@/shared/ui'
+import { Button } from '@/shared/ui'
+
+function saveState(state: State) {
+	localStorage.setItem('state', JSON.stringify(state))
+}
 
 const genderTypes: { value: number; label: string }[] = [
 	{
@@ -68,9 +72,10 @@ export const CustomerInformationForm: FC<{
 	id: string
 	status: FormityStatus
 	onChangeStatus: (status: FormityStatus) => void
+	getState: GetState
 	defaultValues: CustomerInformationDto
 	onNext: OnNext
-}> = ({ defaultValues, onNext, status, onChangeStatus, id }) => {
+}> = ({ defaultValues, onNext, status, onChangeStatus, id, getState }) => {
 	const handleNext = useCallback<OnNext>(
 		(values) => {
 			onChangeStatus({ type: 'formity', moving: 'next', submitting: false })
@@ -80,8 +85,8 @@ export const CustomerInformationForm: FC<{
 	)
 
 	const values = useMemo(
-		() => ({ onNext: handleNext, status }),
-		[handleNext, status]
+		() => ({ onNext: handleNext, status, getState }),
+		[handleNext, status, getState]
 	)
 
 	const formOpt = formOptions({
@@ -100,6 +105,17 @@ export const CustomerInformationForm: FC<{
 	} = useAppForm({
 		...formOpt
 	})
+
+	useEffect(() => {
+		const unsubscribe = store.subscribe(({ currentVal }) => {
+			const state = getState(currentVal)
+			saveState(state)
+		})
+
+		const state = getState(store.state.values)
+		saveState(state)
+		return unsubscribe
+	}, [store, getState])
 
 	const setRerender = useState(0)[1]
 	useEffect(() => {
@@ -243,14 +259,12 @@ export const CustomerInformationForm: FC<{
 									)}
 								</Field>
 							</div>
-							<DialogFooter className="my-4">
+							<div className="flex justify-between">
 								<NextButton disabled={status.submitting}>التالي</NextButton>
-								<DialogClose asChild>
-									<Button type="button" variant="outline">
-										الغاء
-									</Button>
-								</DialogClose>
-							</DialogFooter>
+								<Button type="button" variant="outline">
+									الغاء
+								</Button>
+							</div>
 						</div>
 					</Form>
 				</form>

@@ -72,8 +72,9 @@ export const schema: Schema<Values, object, Params> = [
 				//@ts-expect-error
 				birthDate: ['', []]
 			}),
-			render: ({ values, params, onNext }) => (
+			render: ({ values, params, onNext, getState }) => (
 				<CustomerInformationForm
+					getState={getState}
 					status={params.status}
 					onChangeStatus={params.onChangeStatus}
 					id="information"
@@ -128,8 +129,9 @@ export const schema: Schema<Values, object, Params> = [
 				residenceFormNumber: ['', []],
 				residenceAddress: ['', []]
 			}),
-			render: ({ values, params, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack, getState }) => (
 				<CustomerAddressAndIdentityAndResidenceForm
+					getState={getState}
 					status={params.status}
 					id="addressAndIdentityAndResidence"
 					defaultValues={values}
@@ -175,8 +177,9 @@ export const schema: Schema<Values, object, Params> = [
 				accountNumber: ['', []],
 				accountName: ['', []]
 			}),
-			render: ({ values, params, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack, getState }) => (
 				<BankInformationForm
+					getState={getState}
 					status={params.status}
 					onChangeStatus={params.onChangeStatus}
 					id="bankInormation"
@@ -211,8 +214,9 @@ export const schema: Schema<Values, object, Params> = [
 				//@ts-expect-error
 				deliveryDuration: ['', []]
 			}),
-			render: ({ values, params, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack, getState }) => (
 				<PriceInformationAndPropertyForm
+					getState={getState}
 					status={params.status}
 					onChangeStatus={params.onChangeStatus}
 					id="priceInformationAndPropertyForm"
@@ -290,7 +294,7 @@ export const schema: Schema<Values, object, Params> = [
 				jobTitle: [jobTitle, [jobTitle]],
 				ownershipPercentage: [ownershipPercentage, [ownershipPercentage]],
 				phoneNumber: [phoneNumber, [phoneNumber]],
-				birthDate: [birthDate, [birthDate.toDateString()]],
+				birthDate: [birthDate, [new Date(birthDate).getDate()]],
 				govId: [govId, [govId]],
 				zone: [zone, [zone]],
 				street: [street, [street]],
@@ -310,8 +314,9 @@ export const schema: Schema<Values, object, Params> = [
 				additionalCostsNote: [additionalCostsNote, [additionalCostsNote]],
 				contractTotalAmount: [contractTotalAmount, [contractTotalAmount]]
 			}),
-			render: ({ values, params, onNext, onBack }) => (
+			render: ({ values, params, onNext, onBack, getState }) => (
 				<ReviewInformation
+					getState={getState}
 					status={params.status}
 					onChangeStatus={params.onChangeStatus}
 					id="reviewInformation"

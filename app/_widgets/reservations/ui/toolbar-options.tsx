@@ -1,8 +1,9 @@
 'use client'
+import Link from 'next/link'
 import type { Dispatch, FC, SetStateAction } from 'react'
 import { Fragment } from 'react'
 
-import { CreateDialog } from '@/features/manage-reservations/ui'
+// import { CreateDialog } from '@/features/manage-reservations/ui'
 import type { GetApiContractsApiArg } from '@/shared/api'
 import { Icon } from '@/shared/kit'
 import { RefetchButton } from '@/shared/kit'
@@ -68,7 +69,13 @@ export const ToolbarOptions: FC<{
 				</Label>
 			</div>
 			<div className="space-x-3 flex justify-center items-center">
-				<CreateDialog />
+				{/* <CreateDialog /> */}
+				<Button asChild>
+					<Link href="/reservations/create">
+						<Icon name="SquarePen" />
+						اضافة استمارة حجز
+					</Link>
+				</Button>
 				<RefetchButton isFetching={isFetching} refetch={refetchFn} />
 				<Button disabled={!hasFormFilterValues} onClick={applyFilters}>
 					بحث
