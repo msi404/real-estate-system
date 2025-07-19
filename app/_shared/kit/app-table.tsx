@@ -63,10 +63,23 @@ export const AppTable = <TData,>({
 					<TableBody>
 						<Switch>
 							<Match when={isError}>
-								<div className="flex justify-center mx-auto">
-									<p>يبدو ان هناك خطاأ في الخادم</p>
-									<Icon size={120} color="red" name="ServerCrash" />
-								</div>
+								<TableRow>
+									<TableCell colSpan={table.getAllColumns().length}>
+										<div className="flex flex-col md:items-center justify-center my-4 gap-4">
+											<div className="flex gap-4">
+												<h1 className="font-extrabold text-lg">
+													يبدو ان هناك خطاأ في الخادم
+												</h1>
+												<Icon color="orange" name="TriangleAlert" />
+											</div>
+
+											<p className="text-muted-foreground">
+												يرجى المحاولة في وقت لاحق
+											</p>
+											<Icon size={120} color="red" name="ServerCrash" />
+										</div>
+									</TableCell>
+								</TableRow>
 							</Match>
 							<Match when={isLoading}>
 								{Array.from({ length: 15 }).map(() => (
