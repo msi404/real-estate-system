@@ -41,8 +41,8 @@ export const LoginForm: FC = () => {
 						)}
 					</Field>
 					<Field name="password">
-						{({ SecureField }) => (
-							<SecureField
+						{({ TextField }) => (
+							<TextField
 								placeholder="********"
 								disabled={isLoading}
 								label="كلمة المرور"

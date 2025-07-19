@@ -4,7 +4,7 @@
 import { formOptions } from '@tanstack/react-form'
 import { toast } from 'sonner'
 
-import { LoginSchema } from '@/features/login/models'
+import { LoginDto, LoginSchema } from '@/features/login/models'
 import { usePostApiAuthMutation } from '@/shared/api'
 import { useAppForm } from '@/shared/models'
 
@@ -16,7 +16,7 @@ export const useLoginUser = () => {
 			username: '',
 			password: '',
 			customerPhoneNumber: ''
-		},
+		} as LoginDto,
 		onSubmit: async ({ value, formApi }) => {
 			try {
 				await loginUser({ loginUserCommand: value }).unwrap()
