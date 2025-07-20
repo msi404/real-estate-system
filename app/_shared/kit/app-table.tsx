@@ -68,7 +68,7 @@ export const AppTable = <TData,>({
 										<div className="flex flex-col md:items-center justify-center my-4 gap-4">
 											<div className="flex gap-4">
 												<h1 className="font-extrabold text-lg">
-													يبدو ان هناك خطاأ في الخادم
+													يبدو ان هناك خطأ في الخادم
 												</h1>
 												<Icon color="orange" name="TriangleAlert" />
 											</div>
