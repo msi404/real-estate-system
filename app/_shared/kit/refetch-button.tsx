@@ -8,9 +8,14 @@ export const RefetchButton: FC<
 		refetch: VoidFunction
 		isFetching: boolean
 	} & ComponentPropsWithoutRef<'button'>
-> = ({ refetch, isFetching }) => {
+> = ({ refetch, isFetching, ...props }) => {
 	return (
-		<Button variant="outline" disabled={isFetching} onClick={refetch}>
+		<Button
+			{...props}
+			variant="outline"
+			disabled={isFetching}
+			onClick={refetch}
+		>
 			<Icon name="RotateCcw" />
 			اعادة التحميل
 		</Button>

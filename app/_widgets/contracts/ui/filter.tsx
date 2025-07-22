@@ -36,6 +36,7 @@ export const Filter: FC<{
 				<Label className="md:gap-4">
 					<div className="">العقد</div>
 					<Input
+						data-test="contract-number"
 						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
@@ -54,6 +55,7 @@ export const Filter: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						data-test="contract-customer-name"
 						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
@@ -70,6 +72,7 @@ export const Filter: FC<{
 				<Label>
 					<div>الوحدة</div>
 					<Input
+						data-test="contract-unit-name"
 						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
@@ -85,11 +88,20 @@ export const Filter: FC<{
 				</Label>
 			</div>
 			<div className="space-x-3 flex justify-center items-center">
-				<RefetchButton isFetching={isFetching} refetch={refetchFn} />
-				<Button disabled={!hasFormFilterValues} onClick={applyFilters}>
+				<RefetchButton
+					data-test="refetch-contracts"
+					isFetching={isFetching}
+					refetch={refetchFn}
+				/>
+				<Button
+					data-test="search-contracts"
+					disabled={!hasFormFilterValues}
+					onClick={applyFilters}
+				>
 					بحث
 				</Button>
 				<Button
+					data-test="clear-contracts"
 					disabled={!hasGlobalFilterValues}
 					variant="outline"
 					onClick={resetFilters}

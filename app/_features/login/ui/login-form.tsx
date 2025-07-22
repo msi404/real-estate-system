@@ -34,6 +34,7 @@ export const LoginForm: FC = () => {
 					<Field name="username">
 						{({ TextField }) => (
 							<TextField
+								data-test="username"
 								placeholder="example@mail.com"
 								disabled={isLoading}
 								label="البريد الالكتروني"
@@ -43,6 +44,7 @@ export const LoginForm: FC = () => {
 					<Field name="password">
 						{({ TextField }) => (
 							<TextField
+								data-test="password"
 								placeholder="********"
 								disabled={isLoading}
 								label="كلمة المرور"

@@ -1,4 +1,5 @@
 import { FlatCompat } from '@eslint/eslintrc'
+import pluginCypress from 'eslint-plugin-cypress'
 import { dirname } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -10,6 +11,7 @@ const compat = new FlatCompat({
 })
 
 const eslintConfig = [
+	pluginCypress.configs.recommended,
 	...compat.extends('next/core-web-vitals', 'next/typescript'),
 	...compat.extends('plugin:prettier/recommended'),
 	{
@@ -20,6 +22,7 @@ const eslintConfig = [
 			'simple-import-sort': require('eslint-plugin-simple-import-sort')
 		},
 		rules: {
+			'cypress/no-unnecessary-waiting': 'off',
 			'no-relative-import-paths/no-relative-import-paths': [
 				'warn',
 				{

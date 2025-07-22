@@ -36,6 +36,7 @@ export const Filter: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						data-test="units-name"
 						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
@@ -51,11 +52,20 @@ export const Filter: FC<{
 				</Label>
 			</div>
 			<div className="space-x-3 flex justify-center items-center">
-				<RefetchButton isFetching={isFetching} refetch={refetchFn} />
-				<Button disabled={!hasFormFilterValues} onClick={applyFilters}>
+				<RefetchButton
+					data-test="refetch-units"
+					isFetching={isFetching}
+					refetch={refetchFn}
+				/>
+				<Button
+					data-test="search-units"
+					disabled={!hasFormFilterValues}
+					onClick={applyFilters}
+				>
 					بحث
 				</Button>
 				<Button
+					data-test="clear-units"
 					disabled={!hasGlobalFilterValues}
 					variant="outline"
 					onClick={resetFilters}
