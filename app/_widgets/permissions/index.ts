@@ -1,1 +1,1 @@
-export * from '@/app/_widgets/permissions/ui/permissions-management.widget'
+export { PermissionsManagementWidget } from '@/app/_widgets/permissions/ui/permissions-management.widget'

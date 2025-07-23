@@ -1,1 +1,1 @@
-export * from '@/app/_widgets/contracts/ui/filter'
+export { Filter } from '@/app/_widgets/contracts/ui/filter'

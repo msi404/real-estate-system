@@ -1,1 +1,1 @@
-export * from '@/app/_widgets/payment-templates/ui/filter'
+export { Filter } from '@/app/_widgets/payment-templates/ui/filter'

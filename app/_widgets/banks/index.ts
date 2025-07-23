@@ -1,1 +1,1 @@
-export * from '@/widgets/banks/ui/banks-management.widget'
+export { BanksManagementWidget } from '@/widgets/banks/ui/banks-management.widget'

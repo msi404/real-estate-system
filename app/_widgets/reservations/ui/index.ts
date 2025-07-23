@@ -1,1 +1,1 @@
-export * from '@/app/_widgets/reservations/ui/toolbar-options'
+export { ToolbarOptions } from '@/app/_widgets/reservations/ui/toolbar-options'

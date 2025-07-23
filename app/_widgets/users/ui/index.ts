@@ -1,1 +1,1 @@
-export * from '@/app/_widgets/users/ui/toolbar-options'
+export { ToolbarOptions } from '@/app/_widgets/users/ui/toolbar-options'

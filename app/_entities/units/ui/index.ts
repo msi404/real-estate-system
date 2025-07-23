@@ -1,1 +1,1 @@
-export * from '@/app/_entities/units/ui/table'
+export { Table } from '@/app/_entities/units/ui/table'

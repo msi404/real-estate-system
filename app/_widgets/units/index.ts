@@ -1,1 +1,1 @@
-export * from '@/widgets/units/ui/units-management.widget'
+export { UnitsManagementWidget } from '@/widgets/units/ui/units-management.widget'

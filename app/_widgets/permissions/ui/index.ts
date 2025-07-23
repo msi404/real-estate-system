@@ -1,1 +1,1 @@
-export * from '@/app/_widgets/permissions/ui/filter'
+export { Filter } from '@/app/_widgets/permissions/ui/filter'
