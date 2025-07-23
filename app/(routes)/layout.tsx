@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 })
 
 const noto = Noto_Kufi_Arabic({
-	variable: '--font-tajawal',
+	variable: '--font-kufi',
 	subsets: ['arabic']
 })
 

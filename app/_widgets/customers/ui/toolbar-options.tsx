@@ -36,22 +36,24 @@ export const ToolbarOptions: FC<{
 				<Label>
 					<div className="">الاسم</div>
 					<Input
+						data-test="customer-name"
 						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
 						onChange={(e) =>
 							setFormFilter((prev) => ({
 								...prev,
-								name: e.target.value
+								customerName: e.target.value
 							}))
 						}
 						placeholder="اسم الزبون"
-						value={formFilter.name ?? ''}
+						value={formFilter.customerName ?? ''}
 					/>
 				</Label>
 				<Label>
 					<div>رقم الهاتف</div>
 					<Input
+						data-test="customer-phone"
 						className="bg-slate-50"
 						icon={<Icon name="Search" />}
 						iconPosition="right"
@@ -67,11 +69,20 @@ export const ToolbarOptions: FC<{
 				</Label>
 			</div>
 			<div className="space-x-3 flex justify-center items-center">
-				<RefetchButton isFetching={isFetching} refetch={refetchFn} />
-				<Button disabled={!hasFormFilterValues} onClick={applyFilters}>
+				<RefetchButton
+					data-test="refetch-customers"
+					isFetching={isFetching}
+					refetch={refetchFn}
+				/>
+				<Button
+					data-test="search-customers"
+					disabled={!hasFormFilterValues}
+					onClick={applyFilters}
+				>
 					بحث
 				</Button>
 				<Button
+					data-test="clear-search"
 					disabled={!hasGlobalFilterValues}
 					variant="outline"
 					onClick={resetFilters}

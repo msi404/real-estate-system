@@ -45,16 +45,16 @@ export const useColumns = (globalFilter: GetApiCustomersApiArg) => {
 			cell: ({ row }: { row: any }) => {
 				return (
 					<Switch>
-						<Match when={row.getValue() !== undefined}>
+						<Match when={row.original !== undefined}>
 							<div className="max-w-50 break-words whitespace-normal">
 								<Highlighter
-									searchWords={[globalFilter.name!]}
+									searchWords={[globalFilter.customerName!]}
 									autoEscape
 									textToHighlight={`${row.original.firstName} ${row.original.middleName} ${row.original.thirdName} ${row.original.fourthName}`}
 								/>
 							</div>
 						</Match>
-						<Match when={row.getValue() === undefined}>
+						<Match when={row.original === undefined}>
 							<span>لا يوجد بيانات</span>
 						</Match>
 					</Switch>
@@ -70,12 +70,19 @@ export const useColumns = (globalFilter: GetApiCustomersApiArg) => {
 			cell: ({ cell }: { cell: any }) => {
 				const raw = String(cell.getValue())
 				const phone = parsePhoneNumber(raw, 'IQ')
+				const formattedPhoneNumber =
+					phone?.formatNational().split(' ').reverse().join(' ') ??
+					'لا يوجد رقم هاتف'
 				return (
 					<Switch>
 						<Match when={cell.getValue() !== undefined}>
-							<span>
-								{phone?.formatNational().split(' ').reverse().join(' ')}
-							</span>
+							<div className="max-w-50 break-words whitespace-normal">
+								<Highlighter
+									searchWords={[globalFilter.phoneNumber!]}
+									autoEscape
+									textToHighlight={formattedPhoneNumber}
+								/>
+							</div>
 						</Match>
 						<Match when={cell.getValue() === undefined}>
 							<span>لا يوجد بيانات</span>

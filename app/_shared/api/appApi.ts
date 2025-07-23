@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from '@/shared/lib/features/api-slice'
-
 const injectedRtkApi = api.injectEndpoints({
 	endpoints: (build) => ({
 		getApiFacilities: build.query<
@@ -8,7 +7,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiFacilitiesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `facilities`,
+				url: `/facilities`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -25,7 +24,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiFacilitiesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `facilities`,
+				url: `/facilities`,
 				method: 'POST',
 				body: queryArg.createFacilityCommand,
 				headers: {
@@ -38,7 +37,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiFacilitiesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `facilities/${queryArg.id}`,
+				url: `/facilities/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -49,7 +48,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiFacilitiesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `facilities/${queryArg.id}`,
+				url: `/facilities/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateFacilityCommand,
 				headers: {
@@ -62,7 +61,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiFacilitiesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `facilities/${queryArg.id}`,
+				url: `/facilities/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -74,7 +73,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiAccountantaccountsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `accountantaccounts`,
+				url: `/accountantaccounts`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -85,7 +84,9 @@ const injectedRtkApi = api.injectEndpoints({
 					OnlyFirstLevelAccounts: queryArg.onlyFirstLevelAccounts,
 					ThirdPartyId: queryArg.thirdPartyId,
 					AccountNameOrNumber: queryArg.accountNameOrNumber,
-					AccountNumber: queryArg.accountNumber
+					AccountNumber: queryArg.accountNumber,
+					Skip: queryArg.skip,
+					Take: queryArg.take
 				}
 			})
 		}),
@@ -94,13 +95,16 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiAccountantaccountsByIdStatementApiArg
 		>({
 			query: (queryArg) => ({
-				url: `accountantaccounts/${queryArg.id}/statement`,
+				url: `/accountantaccounts/${queryArg.id}/statement`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
 				params: {
 					FromDate: queryArg.fromDate,
 					ToDate: queryArg.toDate,
+					ContractIdOrNumber: queryArg.contractIdOrNumber,
+					ContractIds: queryArg.contractIds,
+					UnitName: queryArg.unitName,
 					Skip: queryArg.skip,
 					Take: queryArg.take
 				}
@@ -111,7 +115,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiAdvertisementsByFileNameApiArg
 		>({
 			query: (queryArg) => ({
-				url: `advertisements/${queryArg.fileName}`,
+				url: `/advertisements/${queryArg.fileName}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -122,7 +126,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiAdvertisementsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `advertisements`,
+				url: `/advertisements`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -137,7 +141,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiAdvertisementsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `advertisements`,
+				url: `/advertisements`,
 				method: 'POST',
 				body: queryArg.body,
 				headers: {
@@ -150,7 +154,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiAdvertisementsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `advertisements`,
+				url: `/advertisements`,
 				method: 'PUT',
 				body: queryArg.updateAdvertisementCommand,
 				headers: {
@@ -163,7 +167,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiAdvertisementsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `advertisements/${queryArg.id}`,
+				url: `/advertisements/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -172,7 +176,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		postApiAuth: build.mutation<PostApiAuthApiResponse, PostApiAuthApiArg>({
 			query: (queryArg) => ({
-				url: `auth`,
+				url: `/auth`,
 				method: 'POST',
 				body: queryArg.loginUserCommand,
 				headers: {
@@ -185,7 +189,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiAuthRefreshtokenApiArg
 		>({
 			query: (queryArg) => ({
-				url: `auth/refreshtoken`,
+				url: `/auth/refreshtoken`,
 				method: 'POST',
 				body: queryArg.refreshTokenCommand,
 				headers: {
@@ -198,7 +202,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiAuthLogoutApiArg
 		>({
 			query: (queryArg) => ({
-				url: `auth/logout`,
+				url: `/auth/logout`,
 				method: 'POST',
 				body: queryArg.logoutCommand,
 				headers: {
@@ -208,7 +212,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiBanks: build.query<GetApiBanksApiResponse, GetApiBanksApiArg>({
 			query: (queryArg) => ({
-				url: `banks`,
+				url: `/banks`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -221,7 +225,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		postApiBanks: build.mutation<PostApiBanksApiResponse, PostApiBanksApiArg>({
 			query: (queryArg) => ({
-				url: `banks`,
+				url: `/banks`,
 				method: 'POST',
 				body: queryArg.createBankForm,
 				headers: {
@@ -234,7 +238,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiBanksByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `banks/${queryArg.id}`,
+				url: `/banks/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -245,7 +249,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiBanksByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `banks/${queryArg.id}`,
+				url: `/banks/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateBankForm,
 				headers: {
@@ -255,7 +259,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiBlocks: build.query<GetApiBlocksApiResponse, GetApiBlocksApiArg>({
 			query: (queryArg) => ({
-				url: `blocks`,
+				url: `/blocks`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -273,7 +277,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiBlocksApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blocks`,
+				url: `/blocks`,
 				method: 'POST',
 				body: queryArg.createBlockForm,
 				headers: {
@@ -286,7 +290,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiBlocksByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blocks/${queryArg.id}`,
+				url: `/blocks/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -297,7 +301,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiBlocksByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blocks/${queryArg.id}`,
+				url: `/blocks/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateBlockForm,
 				headers: {
@@ -310,7 +314,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiBlocksByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blocks/${queryArg.id}`,
+				url: `/blocks/${queryArg.id}`,
 				method: 'DELETE',
 				body: queryArg.deleteBlockForm,
 				headers: {
@@ -323,7 +327,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiBlockstatusesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blockstatuses`,
+				url: `/blockstatuses`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -339,7 +343,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiBlockstatusesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blockstatuses`,
+				url: `/blockstatuses`,
 				method: 'POST',
 				body: queryArg.createBlockStatusCommand,
 				headers: {
@@ -352,7 +356,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiBlockstatusesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blockstatuses/${queryArg.id}`,
+				url: `/blockstatuses/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateBlockStatusCommand,
 				headers: {
@@ -365,7 +369,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiBlockstatusesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `blockstatuses/${queryArg.id}`,
+				url: `/blockstatuses/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -377,7 +381,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiComplexByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `complex/${queryArg.id}`,
+				url: `/complex/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -388,7 +392,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiComplexByIdHomeApiArg
 		>({
 			query: (queryArg) => ({
-				url: `complex/${queryArg.id}/home`,
+				url: `/complex/${queryArg.id}/home`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -399,7 +403,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiComplexSummaryApiArg
 		>({
 			query: (queryArg) => ({
-				url: `complex/summary`,
+				url: `/complex/summary`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -410,7 +414,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiComplexApiArg
 		>({
 			query: (queryArg) => ({
-				url: `complex`,
+				url: `/complex`,
 				method: 'PUT',
 				body: queryArg.updateComplexInfoCommand,
 				headers: {
@@ -423,7 +427,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiContractsStatsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/stats`,
+				url: `/contracts/stats`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -445,7 +449,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiContractsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts`,
+				url: `/contracts`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -458,6 +462,7 @@ const injectedRtkApi = api.injectEndpoints({
 					CustomerName: queryArg.customerName,
 					FormType: queryArg.formType,
 					CustomerPhoneNumber: queryArg.customerPhoneNumber,
+					SearchTerm: queryArg.searchTerm,
 					Skip: queryArg.skip,
 					Take: queryArg.take
 				}
@@ -468,7 +473,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiContractsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts`,
+				url: `/contracts`,
 				method: 'POST',
 				body: queryArg.createContractCommand,
 				headers: {
@@ -481,7 +486,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiContractsMeApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/me`,
+				url: `/contracts/me`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -492,7 +497,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiContractsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/${queryArg.id}`,
+				url: `/contracts/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -503,9 +508,22 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiContractsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/${queryArg.id}`,
+				url: `/contracts/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateContractCommand,
+				headers: {
+					'Accept-Language': queryArg['Accept-Language']
+				}
+			})
+		}),
+		postApiContractsByIdConvertToContract: build.mutation<
+			PostApiContractsByIdConvertToContractApiResponse,
+			PostApiContractsByIdConvertToContractApiArg
+		>({
+			query: (queryArg) => ({
+				url: `/contracts/${queryArg.id}/convert-to-contract`,
+				method: 'POST',
+				body: queryArg.convertApplicationToContractCommand,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -516,7 +534,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiContractsByIdAddsignedcopyApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/${queryArg.id}/addsignedcopy`,
+				url: `/contracts/${queryArg.id}/addsignedcopy`,
 				method: 'PUT',
 				body: queryArg.addContractSignedCopyForm,
 				headers: {
@@ -529,35 +547,9 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiContractsByIdStatusApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/${queryArg.id}/status`,
+				url: `/contracts/${queryArg.id}/status`,
 				method: 'PUT',
 				body: queryArg.changeContractStatusForm,
-				headers: {
-					'Accept-Language': queryArg['Accept-Language']
-				}
-			})
-		}),
-		putApiContractsByIdAddcontractpayment: build.mutation<
-			PutApiContractsByIdAddcontractpaymentApiResponse,
-			PutApiContractsByIdAddcontractpaymentApiArg
-		>({
-			query: (queryArg) => ({
-				url: `contracts/${queryArg.id}/addcontractpayment`,
-				method: 'PUT',
-				body: queryArg.addContractPaymentForm,
-				headers: {
-					'Accept-Language': queryArg['Accept-Language']
-				}
-			})
-		}),
-		putApiContractsByIdUpdatecontractpaymentAndPaymentId: build.mutation<
-			PutApiContractsByIdUpdatecontractpaymentAndPaymentIdApiResponse,
-			PutApiContractsByIdUpdatecontractpaymentAndPaymentIdApiArg
-		>({
-			query: (queryArg) => ({
-				url: `contracts/${queryArg.id}/updatecontractpayment/${queryArg.paymentId}`,
-				method: 'PUT',
-				body: queryArg.updateContractPaymentForm,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -568,7 +560,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiContractsAttachmentApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contracts/attachment`,
+				url: `/contracts/attachment`,
 				method: 'POST',
 				body: queryArg.body,
 				headers: {
@@ -581,7 +573,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiContractsettingsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contractsettings`,
+				url: `/contractsettings`,
 				method: 'POST',
 				body: queryArg.createContractSettingCommand,
 				headers: {
@@ -594,7 +586,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiContractsettingsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contractsettings`,
+				url: `/contractsettings`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -610,7 +602,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiContractsettingsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contractsettings/${queryArg.id}`,
+				url: `/contractsettings/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateContractSettingCommand,
 				headers: {
@@ -623,7 +615,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiContractsettingsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `contractsettings/${queryArg.id}`,
+				url: `/contractsettings/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -634,14 +626,39 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiCustomersApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers`,
+				url: `/customers`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
 				params: {
 					PhoneNumber: queryArg.phoneNumber,
+					CustomerName: queryArg.customerName,
 					Skip: queryArg.skip,
 					Take: queryArg.take
+				}
+			})
+		}),
+		getApiCustomersById: build.query<
+			GetApiCustomersByIdApiResponse,
+			GetApiCustomersByIdApiArg
+		>({
+			query: (queryArg) => ({
+				url: `/customers/${queryArg.id}`,
+				headers: {
+					'Accept-Language': queryArg['Accept-Language']
+				}
+			})
+		}),
+		putApiCustomersById: build.mutation<
+			PutApiCustomersByIdApiResponse,
+			PutApiCustomersByIdApiArg
+		>({
+			query: (queryArg) => ({
+				url: `/customers/${queryArg.id}`,
+				method: 'PUT',
+				body: queryArg.updateCustomerCommand,
+				headers: {
+					'Accept-Language': queryArg['Accept-Language']
 				}
 			})
 		}),
@@ -650,7 +667,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiCustomersRegisterApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/register`,
+				url: `/customers/register`,
 				method: 'POST',
 				body: queryArg.registerCustomerCommand,
 				headers: {
@@ -663,7 +680,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiCustomersConfirmRegistrationApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/confirm-registration`,
+				url: `/customers/confirm-registration`,
 				method: 'POST',
 				body: queryArg.confirmMyCustomerAccountRegistrationCommand,
 				headers: {
@@ -676,7 +693,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiCustomersLoginByOtpApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/login-by-otp`,
+				url: `/customers/login-by-otp`,
 				method: 'POST',
 				body: queryArg.loginToMyCustomerAccountByOtpCommand,
 				headers: {
@@ -689,7 +706,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiCustomersMeAttachmentsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/me/attachments`,
+				url: `/customers/me/attachments`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -700,7 +717,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiCustomersMeAttachmentsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/me/attachments`,
+				url: `/customers/me/attachments`,
 				method: 'PUT',
 				body: queryArg.body,
 				headers: {
@@ -713,7 +730,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiCustomersMeAttachmentsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/me/attachments/${queryArg.id}`,
+				url: `/customers/me/attachments/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -725,7 +742,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiCustomersByIdAttachmentsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `customers/${queryArg.id}/attachments`,
+				url: `/customers/${queryArg.id}/attachments`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -733,7 +750,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiFaq: build.query<GetApiFaqApiResponse, GetApiFaqApiArg>({
 			query: (queryArg) => ({
-				url: `faq`,
+				url: `/faq`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -741,7 +758,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		postApiFaq: build.mutation<PostApiFaqApiResponse, PostApiFaqApiArg>({
 			query: (queryArg) => ({
-				url: `faq`,
+				url: `/faq`,
 				method: 'POST',
 				body: queryArg.createFaqCommand,
 				headers: {
@@ -751,7 +768,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		putApiFaq: build.mutation<PutApiFaqApiResponse, PutApiFaqApiArg>({
 			query: (queryArg) => ({
-				url: `faq`,
+				url: `/faq`,
 				method: 'PUT',
 				body: queryArg.updateFaqCommand,
 				headers: {
@@ -764,7 +781,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiFaqSummaryApiArg
 		>({
 			query: (queryArg) => ({
-				url: `faq/summary`,
+				url: `/faq/summary`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -775,7 +792,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiFaqByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `faq/${queryArg.id}`,
+				url: `/faq/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -787,7 +804,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiFilesByContainerNameAndFileNameApiArg
 		>({
 			query: (queryArg) => ({
-				url: `files/${queryArg.containerName}/${queryArg.fileName}`,
+				url: `/files/${queryArg.containerName}/${queryArg.fileName}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -798,7 +815,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiJournalsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `journals`,
+				url: `/journals`,
 				method: 'POST',
 				body: queryArg.createJournalCommand,
 				headers: {
@@ -811,7 +828,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiJournalsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `journals`,
+				url: `/journals`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -819,7 +836,9 @@ const injectedRtkApi = api.injectEndpoints({
 					AccountId: queryArg.accountId,
 					FromDate: queryArg.fromDate,
 					ToDate: queryArg.toDate,
-					JournalType: queryArg.journalType,
+					JournalTypes: queryArg.journalTypes,
+					ContractNumber: queryArg.contractNumber,
+					InvoiceNumber: queryArg.invoiceNumber,
 					Skip: queryArg.skip,
 					Take: queryArg.take
 				}
@@ -830,7 +849,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiJournalsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `journals`,
+				url: `/journals`,
 				method: 'PUT',
 				body: queryArg.updateJournalCommand,
 				headers: {
@@ -843,7 +862,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiJournalsByJournalIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `journals/${queryArg.journalId}`,
+				url: `/journals/${queryArg.journalId}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -857,7 +876,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiJournalsByJournalIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `journals/${queryArg.journalId}`,
+				url: `/journals/${queryArg.journalId}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -869,7 +888,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiPaymenttemplateApiArg
 		>({
 			query: (queryArg) => ({
-				url: `paymenttemplate`,
+				url: `/paymenttemplate`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -887,7 +906,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiPaymenttemplateApiArg
 		>({
 			query: (queryArg) => ({
-				url: `paymenttemplate`,
+				url: `/paymenttemplate`,
 				method: 'POST',
 				body: queryArg.createPaymentTemplateCommand,
 				headers: {
@@ -900,7 +919,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiPaymenttemplateByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `paymenttemplate/${queryArg.id}`,
+				url: `/paymenttemplate/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -911,7 +930,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiPaymenttemplateByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `paymenttemplate/${queryArg.id}`,
+				url: `/paymenttemplate/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updatePaymentTemplateCommand,
 				headers: {
@@ -924,7 +943,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiPaymenttemplateByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `paymenttemplate/${queryArg.id}`,
+				url: `/paymenttemplate/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -936,7 +955,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiPermissionByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permission/${queryArg.id}`,
+				url: `/permission/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updatePermissionForm,
 				headers: {
@@ -949,7 +968,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiPermissionApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permission`,
+				url: `/permission`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -965,7 +984,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiPermissiongroupApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permissiongroup`,
+				url: `/permissiongroup`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -981,7 +1000,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiPermissiongroupApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permissiongroup`,
+				url: `/permissiongroup`,
 				method: 'POST',
 				body: queryArg.createPermissionGroupForm,
 				headers: {
@@ -994,7 +1013,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiPermissiongroupByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permissiongroup/${queryArg.id}`,
+				url: `/permissiongroup/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1005,7 +1024,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiPermissiongroupByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permissiongroup/${queryArg.id}`,
+				url: `/permissiongroup/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updatePermissionGroupForm,
 				headers: {
@@ -1018,7 +1037,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiPermissiongroupByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permissiongroup/${queryArg.id}`,
+				url: `/permissiongroup/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1030,7 +1049,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiPermissiongroupByIdPermissionsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `permissiongroup/${queryArg.id}/permissions`,
+				url: `/permissiongroup/${queryArg.id}/permissions`,
 				method: 'PATCH',
 				body: queryArg.updateGroupPermissionsForm,
 				headers: {
@@ -1043,7 +1062,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiReportByContractIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `report/${queryArg.contractId}`,
+				url: `/report/${queryArg.contractId}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1054,7 +1073,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiReportUnitsReportApiArg
 		>({
 			query: (queryArg) => ({
-				url: `report/units-report`,
+				url: `/report/units-report`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1076,7 +1095,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiReportApplicationsByContractIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `report/applications/${queryArg.contractId}`,
+				url: `/report/applications/${queryArg.contractId}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1087,7 +1106,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiReportPaymentsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `report/payments`,
+				url: `/report/payments`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1106,7 +1125,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiReportJournalByJournalIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `report/journal/${queryArg.journalId}`,
+				url: `/report/journal/${queryArg.journalId}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1117,7 +1136,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiServicetypesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `servicetypes`,
+				url: `/servicetypes`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1133,7 +1152,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiServicetypesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `servicetypes`,
+				url: `/servicetypes`,
 				method: 'POST',
 				body: queryArg.createServiceTypeForm,
 				headers: {
@@ -1146,7 +1165,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiServicetypesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `servicetypes/${queryArg.id}`,
+				url: `/servicetypes/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1157,7 +1176,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiServicetypesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `servicetypes/${queryArg.id}`,
+				url: `/servicetypes/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateServiceTypeForm,
 				headers: {
@@ -1170,7 +1189,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiServicetypesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `servicetypes/${queryArg.id}`,
+				url: `/servicetypes/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1182,7 +1201,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiSettingsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `settings`,
+				url: `/settings`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1193,7 +1212,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiTermsandconditionsDownloadApiArg
 		>({
 			query: (queryArg) => ({
-				url: `termsandconditions/download`,
+				url: `/termsandconditions/download`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1204,7 +1223,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiTermsandconditionsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `termsandconditions`,
+				url: `/termsandconditions`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1212,7 +1231,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiUnits: build.query<GetApiUnitsApiResponse, GetApiUnitsApiArg>({
 			query: (queryArg) => ({
-				url: `units`,
+				url: `/units`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1229,7 +1248,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		postApiUnits: build.mutation<PostApiUnitsApiResponse, PostApiUnitsApiArg>({
 			query: (queryArg) => ({
-				url: `units`,
+				url: `/units`,
 				method: 'POST',
 				body: queryArg.createUnitCommand,
 				headers: {
@@ -1239,7 +1258,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiUnitsMe: build.query<GetApiUnitsMeApiResponse, GetApiUnitsMeApiArg>({
 			query: (queryArg) => ({
-				url: `units/me`,
+				url: `/units/me`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1250,7 +1269,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUnitsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/${queryArg.id}`,
+				url: `/units/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1261,7 +1280,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiUnitsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/${queryArg.id}`,
+				url: `/units/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateUnitCommand,
 				headers: {
@@ -1274,7 +1293,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiUnitsByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/${queryArg.id}`,
+				url: `/units/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1286,7 +1305,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUnitsGalleryByGalleryItemIdDownloadApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/gallery/${queryArg.galleryItemId}/download`,
+				url: `/units/gallery/${queryArg.galleryItemId}/download`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1297,7 +1316,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUnitsByUnitIdProgressMeDownloadAndFileIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/${queryArg.unitId}/progress/me/download/${queryArg.fileId}`,
+				url: `/units/${queryArg.unitId}/progress/me/download/${queryArg.fileId}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1308,7 +1327,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUnitsByUnitIdMePaymentsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/${queryArg.unitId}/me/payments`,
+				url: `/units/${queryArg.unitId}/me/payments`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1319,7 +1338,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUnitsProgressMeApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/progress/me`,
+				url: `/units/progress/me`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1333,7 +1352,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUnitsProgressApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/progress`,
+				url: `/units/progress`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1347,7 +1366,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiUnitsProgressApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/progress`,
+				url: `/units/progress`,
 				method: 'POST',
 				body: queryArg.body,
 				headers: {
@@ -1360,7 +1379,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiUnitsProgressApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/progress`,
+				url: `/units/progress`,
 				method: 'PUT',
 				body: queryArg.updateUnitProgressCommand,
 				headers: {
@@ -1373,7 +1392,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiUnitsProgressByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `units/progress/${queryArg.id}`,
+				url: `/units/progress/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1385,7 +1404,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUserByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/${queryArg.id}`,
+				url: `/user/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1396,7 +1415,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiUserByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/${queryArg.id}`,
+				url: `/user/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateUserForm,
 				headers: {
@@ -1406,7 +1425,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiUser: build.query<GetApiUserApiResponse, GetApiUserApiArg>({
 			query: (queryArg) => ({
-				url: `user`,
+				url: `/user`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1421,7 +1440,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		postApiUser: build.mutation<PostApiUserApiResponse, PostApiUserApiArg>({
 			query: (queryArg) => ({
-				url: `user`,
+				url: `/user`,
 				method: 'POST',
 				body: queryArg.registerForm,
 				headers: {
@@ -1434,7 +1453,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiUserByIdPermissionsApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/${queryArg.id}/permissions`,
+				url: `/user/${queryArg.id}/permissions`,
 				method: 'PUT',
 				body: queryArg.updateUserPermissionsForm,
 				headers: {
@@ -1447,7 +1466,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiUserByIdPermissionsgroupApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/${queryArg.id}/permissionsgroup`,
+				url: `/user/${queryArg.id}/permissionsgroup`,
 				method: 'PUT',
 				body: queryArg.addPermissionGroupToUserForm,
 				headers: {
@@ -1460,7 +1479,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiUserByIdPermissionsgroupApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/${queryArg.id}/permissionsgroup`,
+				url: `/user/${queryArg.id}/permissionsgroup`,
 				method: 'DELETE',
 				body: queryArg.deleteUserPermissionGroupForm,
 				headers: {
@@ -1473,7 +1492,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiUserMeProfileApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/me/profile`,
+				url: `/user/me/profile`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1484,7 +1503,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PutApiUserMeProfileApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/me/profile`,
+				url: `/user/me/profile`,
 				method: 'PUT',
 				body: queryArg.updateMyProfileCommand,
 				headers: {
@@ -1497,7 +1516,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiUserMeApiArg
 		>({
 			query: (queryArg) => ({
-				url: `user/me`,
+				url: `/user/me`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1509,7 +1528,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiUsersDevicesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `users/devices`,
+				url: `/users/devices`,
 				method: 'POST',
 				body: queryArg.registerUserDeviceCommand,
 				headers: {
@@ -1519,7 +1538,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		getApiZones: build.query<GetApiZonesApiResponse, GetApiZonesApiArg>({
 			query: (queryArg) => ({
-				url: `zones`,
+				url: `/zones`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1534,7 +1553,7 @@ const injectedRtkApi = api.injectEndpoints({
 		}),
 		postApiZones: build.mutation<PostApiZonesApiResponse, PostApiZonesApiArg>({
 			query: (queryArg) => ({
-				url: `zones`,
+				url: `/zones`,
 				method: 'POST',
 				body: queryArg.createZoneCommand,
 				headers: {
@@ -1547,7 +1566,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiZonesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zones/${queryArg.id}`,
+				url: `/zones/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1558,7 +1577,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiZonesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zones/${queryArg.id}`,
+				url: `/zones/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateZoneCommand,
 				headers: {
@@ -1571,7 +1590,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiZonesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zones/${queryArg.id}`,
+				url: `/zones/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1583,7 +1602,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiZonetypesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zonetypes`,
+				url: `/zonetypes`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				},
@@ -1599,7 +1618,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PostApiZonetypesApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zonetypes`,
+				url: `/zonetypes`,
 				method: 'POST',
 				body: queryArg.createZoneTypeCommand,
 				headers: {
@@ -1612,7 +1631,7 @@ const injectedRtkApi = api.injectEndpoints({
 			GetApiZonetypesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zonetypes/${queryArg.id}`,
+				url: `/zonetypes/${queryArg.id}`,
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
 				}
@@ -1623,7 +1642,7 @@ const injectedRtkApi = api.injectEndpoints({
 			PatchApiZonetypesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zonetypes/${queryArg.id}`,
+				url: `/zonetypes/${queryArg.id}`,
 				method: 'PATCH',
 				body: queryArg.updateZoneTypeCommand,
 				headers: {
@@ -1636,7 +1655,7 @@ const injectedRtkApi = api.injectEndpoints({
 			DeleteApiZonetypesByIdApiArg
 		>({
 			query: (queryArg) => ({
-				url: `zonetypes/${queryArg.id}`,
+				url: `/zonetypes/${queryArg.id}`,
 				method: 'DELETE',
 				headers: {
 					'Accept-Language': queryArg['Accept-Language']
@@ -1708,6 +1727,10 @@ export type GetApiAccountantaccountsApiArg = {
 	accountNameOrNumber?: string
 	/**   */
 	accountNumber?: string
+	/**   */
+	skip?: number
+	/**   */
+	take?: number
 	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
 	'Accept-Language'?: string
 }
@@ -1720,6 +1743,12 @@ export type GetApiAccountantaccountsByIdStatementApiArg = {
 	fromDate?: string
 	/**   */
 	toDate?: string
+	/**   */
+	contractIdOrNumber?: string
+	/**   */
+	contractIds?: string[]
+	/**   */
+	unitName?: string
 	/**   */
 	skip?: number
 	/**   */
@@ -1963,13 +1992,14 @@ export type GetApiContractsStatsApiArg = {
 	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
 	'Accept-Language'?: string
 }
-export type GetApiContractsApiResponse = /** status 200 OK */ ApiResponse
+export type GetApiContractsApiResponse =
+	/** status 200 OK */ ApiResponseOfIListOfContractSmallDto
 export type GetApiContractsApiArg = {
 	/**   */
 	contractId?: number
 	/** <ul><li><code>2 Installment</code></li><li><code>5 Gift</code></li><li><code>6 VariableInstallment</code></li> </ul> */
 	paymentType?: any
-	/** <ul><li><code>1 New</code></li><li><code>2 Approved</code></li><li><code>3 PaymentInProgress</code></li><li><code>4 Paid</code></li><li><code>5 Rejected</code></li> </ul> */
+	/** <ul><li><code>1 New</code></li><li><code>2 Approved</code></li><li><code>5 Rejected</code></li> </ul> */
 	status?: any
 	/**   */
 	unitName?: string
@@ -1978,9 +2008,11 @@ export type GetApiContractsApiArg = {
 	/**   */
 	customerName?: string
 	/** <ul><li><code>1 Contract</code></li><li><code>2 Reservation</code></li> </ul> */
-	formType?: ContractFormType
+	formType?: any
 	/**   */
 	customerPhoneNumber?: string
+	/** <pre>This property searched the unit name, contract any customer full name and contract any customer phone number</pre> */
+	searchTerm?: string
 	/**   */
 	skip?: number
 	/**   */
@@ -2000,7 +2032,8 @@ export type GetApiContractsMeApiArg = {
 	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
 	'Accept-Language'?: string
 }
-export type GetApiContractsByIdApiResponse = /** status 200 OK */ ApiResponse
+export type GetApiContractsByIdApiResponse =
+	/** status 200 OK */ ApiResponseOfContractDto
 export type GetApiContractsByIdApiArg = {
 	/**   */
 	id: number
@@ -2014,6 +2047,15 @@ export type PatchApiContractsByIdApiArg = {
 	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
 	'Accept-Language'?: string
 	updateContractCommand: UpdateContractCommand
+}
+export type PostApiContractsByIdConvertToContractApiResponse =
+	/** status 200 OK */ ApiResponse
+export type PostApiContractsByIdConvertToContractApiArg = {
+	/**   */
+	id: number
+	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
+	'Accept-Language'?: string
+	convertApplicationToContractCommand: ConvertApplicationToContractCommand
 }
 export type PutApiContractsByIdAddsignedcopyApiResponse =
 	/** status 200 OK */ ApiResponse
@@ -2033,28 +2075,8 @@ export type PutApiContractsByIdStatusApiArg = {
 	'Accept-Language'?: string
 	changeContractStatusForm: ChangeContractStatusForm
 }
-export type PutApiContractsByIdAddcontractpaymentApiResponse =
-	/** status 200 OK */ ApiResponse
-export type PutApiContractsByIdAddcontractpaymentApiArg = {
-	/**   */
-	id: number
-	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
-	'Accept-Language'?: string
-	addContractPaymentForm: AddContractPaymentForm
-}
-export type PutApiContractsByIdUpdatecontractpaymentAndPaymentIdApiResponse =
-	/** status 200 OK */ ApiResponse
-export type PutApiContractsByIdUpdatecontractpaymentAndPaymentIdApiArg = {
-	/**   */
-	id: number
-	/**   */
-	paymentId: number
-	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
-	'Accept-Language'?: string
-	updateContractPaymentForm: UpdateContractPaymentForm
-}
 export type PostApiContractsAttachmentApiResponse =
-	/** status 200 OK */ AttachmentMinimalDto
+	/** status 200 OK */ AttachmentMinimalDto2
 export type PostApiContractsAttachmentApiArg = {
 	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
 	'Accept-Language'?: string
@@ -2104,11 +2126,29 @@ export type GetApiCustomersApiArg = {
 	/**   */
 	phoneNumber?: string
 	/**   */
+	customerName?: string
+	/**   */
 	skip?: number
 	/**   */
 	take?: number
 	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
 	'Accept-Language'?: string
+}
+export type GetApiCustomersByIdApiResponse =
+	/** status 200 OK */ ApiResponseOfCustomerDto
+export type GetApiCustomersByIdApiArg = {
+	/**   */
+	id: number
+	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
+	'Accept-Language'?: string
+}
+export type PutApiCustomersByIdApiResponse = /** status 200 OK */ ApiResponse
+export type PutApiCustomersByIdApiArg = {
+	/**   */
+	id: number
+	/** Language preference ('en-US', 'ar-AR', 'ku-KU') */
+	'Accept-Language'?: string
+	updateCustomerCommand: UpdateCustomerCommand
 }
 export type PostApiCustomersRegisterApiResponse =
 	/** status 200 OK */ ApiResponse
@@ -2220,8 +2260,12 @@ export type GetApiJournalsApiArg = {
 	fromDate?: string
 	/**   */
 	toDate?: string
-	/** <ul><li><code>0 Payable</code></li><li><code>1 Receivable</code></li><li><code>2 AccountantEnty</code></li> </ul> */
-	journalType?: any
+	/** <ul><li><code>0 Payable</code></li><li><code>1 Receivable</code></li><li><code>2 AccountantEnty</code></li><li><code>3 SalesJournal</code></li><li><code>4 PurchaseJournal</code></li> </ul> */
+	journalTypes?: JournalType[]
+	/**   */
+	contractNumber?: string
+	/**   */
+	invoiceNumber?: string
 	/**   */
 	skip?: number
 	/**   */
@@ -2841,6 +2885,7 @@ export type CreateFacilityCommand = {
 	name?: string
 	description?: string | null
 	size?: number | null
+	id?: number
 }
 export type FacilityDto2 = {
 	/**   */
@@ -2872,6 +2917,7 @@ export type UpdateFacilityCommand = {
 	name?: string
 	description?: string | null
 	size?: number | null
+	id?: number
 }
 export type AmountType = any
 export type AccountDto = {
@@ -2945,8 +2991,6 @@ export type AccountAccountStatementDtoItemDto = {
 	journalNumber?: number
 	journalType?: JournalType
 	/**   */
-	notes?: string | null
-	/**   */
 	creditAmount?: number
 	/**   */
 	debitAmount?: number
@@ -2970,6 +3014,8 @@ export type AccountAccountStatementDtoItemDto = {
 	journalNotes?: string | null
 	/**   */
 	itemNotes?: string | null
+	/**   */
+	unitName?: string | null
 	/**   */
 	otherAccounts?: string[]
 }
@@ -3119,6 +3165,7 @@ export type UpdateBankForm = {
 	name?: string
 	accountNumber?: string
 	accountName?: string
+	id?: number
 }
 export type CreatePointForm = {
 	lng?: number
@@ -3136,6 +3183,7 @@ export type CreateBlockForm = {
 	coordinates?: CreatePointForm[]
 	blockAccess?: string | null
 	zoneId?: number
+	id?: number
 }
 export type UpdatePointForm = {
 	id?: number | null
@@ -3154,6 +3202,7 @@ export type UpdateBlockForm = {
 	coordinates?: UpdatePointForm[]
 	blockAccess?: string | null
 	zoneId?: number
+	id?: number
 }
 export type DeleteBlockForm = {
 	id?: number
@@ -3199,9 +3248,11 @@ export type ApiResponseOfBlockStatusDto = {
 }
 export type CreateBlockStatusCommand = {
 	name?: string
+	id?: number
 }
 export type UpdateBlockStatusCommand = {
 	name?: string
+	id?: number
 }
 export type LocalizedValue3 = {
 	/**   */
@@ -3464,82 +3515,6 @@ export type UpdateComplexInfoCommand = {
 }
 export type ContractFormType = any
 export type PaymentType = any
-export type NullableOfDownPaymentType = any | null
-export type Gender = any
-export type CreateCustomerForm = {
-	firstName?: string
-	middleName?: string
-	thirdName?: string
-	fourthName?: string
-	surname?: string
-	gender?: Gender
-	/** allowed format <b>^07[3-9][0-9]{8}$</b> */
-	phoneNumber?: string
-	secondPhoneNumber?: string | null
-	govId?: string
-	dateOfBirth?: string | null
-	materialStatus?: string | null
-	jobTitle?: string | null
-	identityNumber?: string | null
-	familyNumber?: string | null
-	identityIssueDate?: string | null
-	residenceNumber?: string | null
-	residenceFormNumber?: string | null
-	residenceAddress?: string | null
-	residenceIssueDate?: string | null
-	zone?: string | null
-	street?: string | null
-	propertyNumber?: string | null
-	ownershipPercentage?: number | null
-	isMain?: boolean | null
-}
-export type CreateBankForm2 = {
-	name?: string
-	accountNumber?: string
-	accountName?: string
-} | null
-export type ContractAttachmentType = any
-export type CreateContractAttachmentForm = {
-	attachmentId?: number
-	attachmentType?: ContractAttachmentType
-}
-export type BillType = any
-export type CreateContractPaymentForm = {
-	name?: string | null
-	paymentAmount?: number
-	payDueDate?: string | null
-	type?: BillType
-}
-export type CreateContractCommand = {
-	pricePerMeter?: number
-	newPricePerMeter?: number
-	newPricePerMeterNote?: string | null
-	additionalCosts?: number
-	additionalCostsNote?: string | null
-	paymentMethodPercentage?: number
-	paymentMethodPercentageNote?: string | null
-	marketingPercentage?: number
-	managementAmount?: number
-	downPayment?: number | null
-	paymentType?: PaymentType
-	/** UTC datetime value */
-	startDate?: string
-	paymentIntervalMonths?: number | null
-	paymentsCount?: number | null
-	paymentDueDate?: string | null
-	amendmentsHistory?: string | null
-	salesmanName?: string | null
-	downPaymentType?: NullableOfDownPaymentType
-	unitId?: number
-	customers?: CreateCustomerForm[] | null
-	bankId?: number | null
-	bank?: CreateBankForm2
-	attachments?: CreateContractAttachmentForm[]
-	variablePayments?: CreateContractPaymentForm[]
-	formType?: ContractFormType
-	deliveryDuration?: string | null
-	contractSettingId?: number
-}
 export type ContractStatus = any
 export type BlockMinimalDto = {
 	/**   */
@@ -3562,7 +3537,10 @@ export type UnitMinimalDto = {
 	/**   */
 	zoneName?: string | null
 }
+export type Gender = any
 export type CustomerDto = {
+	/**   */
+	id?: number
 	/**   */
 	firstName?: string
 	/**   */
@@ -3621,6 +3599,8 @@ export type ContractSmallDto = {
 	/**   */
 	netAmount?: number
 	/**   */
+	paidAmount?: number
+	/**   */
 	downPayment?: number | null
 	paymentType?: PaymentType
 	/** UTC datetime value */
@@ -3647,7 +3627,237 @@ export type ApiResponseOfIListOfContractSmallDto = {
 	/**   */
 	data?: ContractSmallDto[] | null
 }
+export type NullableOfDownPaymentType = any | null
+export type CreateCustomerForm = {
+	firstName?: string
+	middleName?: string
+	thirdName?: string
+	fourthName?: string
+	surname?: string
+	gender?: Gender
+	/** allowed format <b>^\+?[0-9]\d{3,14}$</b> */
+	phoneNumber?: string
+	secondPhoneNumber?: string | null
+	govId?: string
+	dateOfBirth?: string | null
+	materialStatus?: string | null
+	jobTitle?: string | null
+	identityNumber?: string | null
+	familyNumber?: string | null
+	identityIssueDate?: string | null
+	residenceNumber?: string | null
+	residenceFormNumber?: string | null
+	residenceAddress?: string | null
+	residenceIssueDate?: string | null
+	zone?: string | null
+	street?: string | null
+	propertyNumber?: string | null
+	ownershipPercentage?: number | null
+	isMain?: boolean | null
+}
+export type ContractAttachmentType = any
+export type CreateContractAttachmentForm = {
+	attachmentId?: number
+	attachmentType?: ContractAttachmentType
+	id?: number
+}
+export type CreateContractPaymentForm = {
+	name?: string | null
+	paymentAmount?: number
+	payDueDate?: string | null
+}
+export type CreateContractCommand = {
+	pricePerMeter?: number
+	newPricePerMeter?: number
+	newPricePerMeterNote?: string | null
+	managementAmount?: number
+	downPayment?: number | null
+	paymentType?: PaymentType
+	/** UTC datetime value */
+	startDate?: string
+	paymentIntervalMonths?: number | null
+	paymentsCount?: number | null
+	paymentDueDate?: string | null
+	amendmentsHistory?: string | null
+	salesmanName?: string | null
+	downPaymentType?: NullableOfDownPaymentType
+	unitId?: number
+	customers?: CreateCustomerForm[] | null
+	bankId?: number | null
+	attachments?: CreateContractAttachmentForm[]
+	variablePayments?: CreateContractPaymentForm[]
+	formType?: ContractFormType
+	deliveryDuration?: string | null
+	contractSettingId?: number
+}
+export type BillType = any
+export type PaymentDto = {
+	/**   */
+	id?: number
+	/**   */
+	name?: string | null
+	/**   */
+	paymentAmount?: number
+	/**   */
+	remainingAmount?: number
+	/**   */
+	paidAmount?: number
+	/**   */
+	payDueDate?: string | null
+	type?: BillType
+}
 export type CustomerDto2 = {
+	/**   */
+	id?: number
+	/**   */
+	firstName?: string
+	/**   */
+	middleName?: string
+	/**   */
+	thirdName?: string
+	/**   */
+	fourthName?: string
+	/**   */
+	surname?: string | null
+	gender?: Gender
+	/**   */
+	phoneNumber?: string
+	/**   */
+	secondPhoneNumber?: string | null
+	/**   */
+	govId?: string
+	/**   */
+	dateOfBirth?: string | null
+	/**   */
+	materialStatus?: string | null
+	/**   */
+	jobTitle?: string | null
+	/**   */
+	identityNumber?: string | null
+	/**   */
+	familyNumber?: string | null
+	/**   */
+	identityIssueDate?: string | null
+	/**   */
+	residenceNumber?: string | null
+	/**   */
+	residenceFormNumber?: string | null
+	/**   */
+	residenceAddress?: string | null
+	/**   */
+	residenceIssueDate?: string | null
+	/**   */
+	zone?: string | null
+	/**   */
+	street?: string | null
+	/**   */
+	propertyNumber?: string | null
+	/**   */
+	ownershipPercentage?: number | null
+	/**   */
+	isMain?: boolean | null
+}
+export type BankDto = {
+	/**   */
+	id?: number
+	/**   */
+	name?: string
+	/**   */
+	accountNumber?: string
+	/**   */
+	accountName?: string
+} | null
+export type AttachmentMinimalDto = {
+	/**   */
+	id?: number
+	/**   */
+	givenName?: string
+	/**   */
+	url?: string
+} | null
+export type AttachmentMinimalDto2 = {
+	/**   */
+	id?: number
+	/**   */
+	givenName?: string
+	/**   */
+	url?: string
+}
+export type ContractAttachmentDto = {
+	/**   */
+	id?: number
+	attachment?: AttachmentMinimalDto2
+	attachmentType?: ContractAttachmentType
+}
+export type ContractDto = {
+	/**   */
+	id?: number
+	/**   */
+	pricePerMeter?: number
+	/**   */
+	newPricePerMeter?: number
+	/**   */
+	newPricePerMeterNote?: string | null
+	/**   */
+	managementAmount?: number
+	/**   */
+	netAmount?: number
+	/**   */
+	downPayment?: number | null
+	paymentType?: PaymentType
+	/** UTC datetime value */
+	startDate?: string
+	/**   */
+	endDate?: string | null
+	status?: ContractStatus
+	/**   */
+	paymentIntervalMonths?: number | null
+	/**   */
+	paymentsCount?: number | null
+	/**   */
+	paymentDueDate?: string | null
+	/**   */
+	rightsOfBothParties?: string | null
+	/**   */
+	obligationsOfBothParties?: string | null
+	/**   */
+	amendmentsHistory?: string | null
+	/**   */
+	salesmanName?: string | null
+	/**   */
+	deliveryDuration?: string | null
+	/**   */
+	contractSerialNumber?: string | null
+	/**   */
+	contractDate?: string | null
+	downPaymentType?: NullableOfDownPaymentType
+	unit?: UnitMinimalDto
+	/**   */
+	payments?: PaymentDto[] | null
+	/**   */
+	customers?: CustomerDto2[]
+	bank?: BankDto
+	signedCopy?: AttachmentMinimalDto
+	/**   */
+	attachments?: ContractAttachmentDto[]
+	/**   */
+	contractSettingId?: number | null
+} | null
+export type ApiResponseOfContractDto = {
+	/**   */
+	error?: boolean
+	/**   */
+	message?: string | null
+	/**   */
+	details?: string | null
+	/**   */
+	responseErrors?: ResponseError[] | null
+	/**   */
+	totalCount?: number | null
+	data?: ContractDto
+}
+export type CustomerDto3 = {
+	id?: number
 	firstName?: string
 	middleName?: string
 	thirdName?: string
@@ -3677,11 +3887,6 @@ export type UpdateContractCommand = {
 	pricePerMeter?: number
 	newPricePerMeter?: number
 	newPricePerMeterNote?: string | null
-	additionalCosts?: number
-	additionalCostsNote?: string | null
-	paymentMethodPercentage?: number
-	paymentMethodPercentageNote?: string | null
-	marketingPercentage?: number
 	managementAmount?: number
 	unitId?: number
 	downPayment?: number | null
@@ -3698,39 +3903,20 @@ export type UpdateContractCommand = {
 	salesmanName?: string | null
 	downPaymentType?: NullableOfDownPaymentType
 	variablePayments?: CreateContractPaymentForm[]
-	formType?: ContractFormType
-	customers?: CustomerDto2[]
+	customers?: CustomerDto3[]
 	deliveryDuration?: string | null
 	contractDate?: string | null
 	contractSettingId?: number
+}
+export type ConvertApplicationToContractCommand = {
+	/** UTC datetime value */
+	contractDate?: string
 }
 export type AddContractSignedCopyForm = {
 	signedCopyId?: number
 }
 export type ChangeContractStatusForm = {
 	status?: ContractStatus
-}
-export type AddContractPaymentForm = {
-	name?: string | null
-	paymentAmount?: number
-	/** UTC datetime value */
-	payDate?: string
-	receiptNumber?: string | null
-	type?: BillType
-}
-export type UpdateContractPaymentForm = {
-	name?: string | null
-	paymentAmount?: number | null
-	payDate?: string | null
-	receiptNumber?: string | null
-}
-export type AttachmentMinimalDto = {
-	/**   */
-	id?: number
-	/**   */
-	givenName?: string
-	/**   */
-	url?: string
 }
 export type ContractSettingDto = {
 	/**   */
@@ -3768,6 +3954,7 @@ export type CreateContractSettingCommand = {
 	downPayment?: number
 	downPaymentType?: DownPaymentType
 	paymentType?: PaymentType
+	id?: number
 }
 export type ContractSettingDto2 = {
 	/**   */
@@ -3800,59 +3987,12 @@ export type ApiResponseOfListOfContractSettingDto = {
 export type UpdateContractSettingCommand = {
 	name?: string
 	pricePerMeter?: number
+	marketingPercentage?: number
 	managementAmount?: number
 	downPayment?: number
 	downPaymentType?: DownPaymentType
 	paymentType?: PaymentType
-}
-export type CustomerDto3 = {
-	/**   */
-	firstName?: string
-	/**   */
-	middleName?: string
-	/**   */
-	thirdName?: string
-	/**   */
-	fourthName?: string
-	/**   */
-	surname?: string | null
-	gender?: Gender
-	/**   */
-	phoneNumber?: string
-	/**   */
-	secondPhoneNumber?: string | null
-	/**   */
-	govId?: string
-	/**   */
-	dateOfBirth?: string | null
-	/**   */
-	materialStatus?: string | null
-	/**   */
-	jobTitle?: string | null
-	/**   */
-	identityNumber?: string | null
-	/**   */
-	familyNumber?: string | null
-	/**   */
-	identityIssueDate?: string | null
-	/**   */
-	residenceNumber?: string | null
-	/**   */
-	residenceFormNumber?: string | null
-	/**   */
-	residenceAddress?: string | null
-	/**   */
-	residenceIssueDate?: string | null
-	/**   */
-	zone?: string | null
-	/**   */
-	street?: string | null
-	/**   */
-	propertyNumber?: string | null
-	/**   */
-	ownershipPercentage?: number | null
-	/**   */
-	isMain?: boolean | null
+	id?: number
 }
 export type ApiResponseOfIListOfCustomerDto = {
 	/**   */
@@ -3866,11 +4006,48 @@ export type ApiResponseOfIListOfCustomerDto = {
 	/**   */
 	totalCount?: number | null
 	/**   */
-	data?: CustomerDto3[] | null
+	data?: CustomerDto2[] | null
+}
+export type ApiResponseOfCustomerDto = {
+	/**   */
+	error?: boolean
+	/**   */
+	message?: string | null
+	/**   */
+	details?: string | null
+	/**   */
+	responseErrors?: ResponseError[] | null
+	/**   */
+	totalCount?: number | null
+	data?: CustomerDto
+}
+export type UpdateCustomerCommand = {
+	firstName?: string
+	secondName?: string
+	thirdName?: string
+	fourthName?: string
+	surname?: string | null
+	gender?: Gender
+	phoneNumber?: string
+	secondPhoneNumber?: string | null
+	govId?: string
+	dateOfBirth?: string | null
+	materialStatus?: string | null
+	jobTitle?: string | null
+	identityNumber?: string | null
+	familyNumber?: string | null
+	identityIssueDate?: string | null
+	residenceNumber?: string | null
+	residenceFormNumber?: string | null
+	residenceAddress?: string | null
+	residenceIssueDate?: string | null
+	zone?: string | null
+	street?: string | null
+	propertyNumber?: string | null
 }
 export type NullableOfGender = any | null
 export type RegisterCustomerCommand = {
-	/** allowed format <b>^07[3-9][0-9]{8}$</b> */
+	/** allowed format <b>^\+?[0-9]\d{3,14}$</b> */
 	phoneNumber?: string | null
 	firstName?: string | null
 	secondName?: string | null
@@ -3962,6 +4139,12 @@ export type InvoiceInfo = {
 	/** UTC datetime value */
 	issueDate: string
 } | null
+export type ContractInfo = {
+	/**   */
+	id?: string
+	/**   */
+	number?: string
+} | null
 export type JournalItemDto = {
 	/**   */
 	id?: string
@@ -4016,6 +4199,7 @@ export type JournalDto = {
 	totalDebit?: number
 	check?: JournalCheckInfo
 	invoice?: InvoiceInfo
+	contract?: ContractInfo
 	/**   */
 	relativeJournalId?: string | null
 	/**   */
@@ -4059,6 +4243,7 @@ export type NewJournalItemRequest = {
 	notes?: string | null
 }
 export type CreateJournalCommand = {
+	contractId?: number | null
 	journalType?: JournalType
 	journalDate?: string | null
 	notes?: string | null
@@ -4130,6 +4315,7 @@ export type UpdatedJournalItemRequest = {
 }
 export type UpdateJournalCommand = {
 	id?: string
+	contractId?: number | null
 	notes?: string | null
 	check?: JournalCheckInfo2
 	invoice?: InvoiceInfo2
@@ -4154,6 +4340,7 @@ export type JournalDto2 = {
 	totalDebit?: number
 	check?: JournalCheckInfo
 	invoice?: InvoiceInfo
+	contract?: ContractInfo
 	/**   */
 	relativeJournalId?: string | null
 	/**   */
@@ -4187,16 +4374,20 @@ export type UpdatePaymentTemplateCommand = {
 }
 export type UpdatePermissionForm = {
 	userDefinedName?: string | null
+	id?: number
 }
 export type CreatePermissionGroupForm = {
 	name?: string
 	permissionsIds?: number[]
+	id?: number
 }
 export type UpdatePermissionGroupForm = {
 	name?: string
+	id?: number
 }
 export type UpdateGroupPermissionsForm = {
 	permissionsIds?: number[]
+	id?: number
 }
 export type UnitReportDto = {
 	/**   */
@@ -4206,20 +4397,19 @@ export type UnitReportDto = {
 	/**   */
 	unitName: string
 	/**   */
-	contractName: string
+	contractName?: string | null
+	/**   */
+	customerId?: number | null
 	/**   */
 	blockName: string
 	/**   */
 	zoneName: string
 	/** UTC datetime value */
 	contractDate: string
-	/**   */
-	totalPaid?: number
-	/**   */
-	remainingAmount?: number
 }
 export type CreateServiceTypeForm = {
 	name?: string
+	id?: number
 }
 export type ServiceTypeDto = {
 	/**   */
@@ -4242,6 +4432,7 @@ export type ApiResponseOfServiceTypeDto = {
 }
 export type UpdateServiceTypeForm = {
 	name?: string
+	id?: number
 }
 export type CustomerAttachmentTemplateDto = {
 	/**   */
@@ -4255,6 +4446,8 @@ export type ApplicationSettingsDto = {
 	/**   */
 	phoneNumberRegex: string
 	/**   */
+	phoneNumberMaskRegex: string
+	/**   */
 	customerAttachmentTemplates: CustomerAttachmentTemplateDto[]
 }
 export type CreateUnitCommand = {
@@ -4266,6 +4459,7 @@ export type CreateUnitCommand = {
 	saleDate?: string | null
 	priority?: number
 	blockId?: number
+	id?: number
 }
 export type ApiResponseOfIListOfUnitMinimalDto = {
 	/**   */
@@ -4290,23 +4484,7 @@ export type UpdateUnitCommand = {
 	saleDate?: string | null
 	priority?: number
 	blockId?: number
-}
-export type PaymentStatus = any
-export type PaymentDto = {
-	/**   */
 	id?: number
-	/**   */
-	name?: string | null
-	/**   */
-	paymentAmount?: number
-	/**   */
-	payDate?: string | null
-	/**   */
-	payDueDate?: string | null
-	/**   */
-	receiptNumber?: string | null
-	status?: PaymentStatus
-	type?: BillType
 }
 export type ApiResponseOfIListOfPaymentDto = {
 	/**   */
@@ -4379,6 +4557,7 @@ export type UpdateUserForm = {
 	lastName?: string | null
 	password?: string | null
 	phoneNumber?: string | null
+	id?: number
 }
 export type UserRole = any
 export type RegisterForm = {
@@ -4389,9 +4568,11 @@ export type RegisterForm = {
 	phoneNumber?: string | null
 	password?: string
 	role?: UserRole
+	id?: number
 }
 export type UpdateUserPermissionsForm = {
 	permissionsIds?: number[]
+	id?: number
 }
 export type AddPermissionGroupToUserForm = {
 	permissionGroupId?: number
@@ -4594,6 +4775,7 @@ export type CreateZoneCommand = {
 	legalRestrictions?: string
 	coordinates?: CreatePointForm[]
 	complexId?: number
+	id?: number
 }
 export type UpdateZoneCommand = {
 	name?: string | null
@@ -4605,6 +4787,7 @@ export type UpdateZoneCommand = {
 	zoneAccess?: string | null
 	legalRestrictions?: string | null
 	coordinates?: UpdatePointForm[]
+	id?: number
 }
 export type ZoneTypeDto2 = {
 	/**   */
@@ -4641,9 +4824,11 @@ export type ApiResponseOfZoneTypeDto = {
 }
 export type CreateZoneTypeCommand = {
 	name?: string
+	id?: number
 }
 export type UpdateZoneTypeCommand = {
 	name?: string
+	id?: number
 }
 
 export { injectedRtkApi as api }
@@ -4705,10 +4890,9 @@ export const {
 	useGetApiContractsByIdQuery,
 	useLazyGetApiContractsByIdQuery,
 	usePatchApiContractsByIdMutation,
+	usePostApiContractsByIdConvertToContractMutation,
 	usePutApiContractsByIdAddsignedcopyMutation,
 	usePutApiContractsByIdStatusMutation,
-	usePutApiContractsByIdAddcontractpaymentMutation,
-	usePutApiContractsByIdUpdatecontractpaymentAndPaymentIdMutation,
 	usePostApiContractsAttachmentMutation,
 	usePostApiContractsettingsMutation,
 	useGetApiContractsettingsQuery,
@@ -4718,6 +4902,9 @@ export const {
 	useLazyGetApiContractsettingsByIdQuery,
 	useGetApiCustomersQuery,
 	useLazyGetApiCustomersQuery,
+	useGetApiCustomersByIdQuery,
+	useLazyGetApiCustomersByIdQuery,
+	usePutApiCustomersByIdMutation,
 	usePostApiCustomersRegisterMutation,
 	usePostApiCustomersConfirmRegistrationMutation,
 	usePostApiCustomersLoginByOtpMutation,
