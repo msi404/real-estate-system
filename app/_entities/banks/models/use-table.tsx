@@ -7,7 +7,7 @@ import {
 } from '@tanstack/react-table'
 import { useState } from 'react'
 
-import { useColumns } from '@/entities/banks/models/use-columns'
+import { useColumns } from '@/entities/banks/models'
 import { useGetApiBanksQuery } from '@/shared/api/enhanced'
 
 export const useTable = () => {

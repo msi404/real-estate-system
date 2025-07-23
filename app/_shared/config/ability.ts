@@ -5,6 +5,7 @@ export type Actions = 'manage' | 'create' | 'read' | 'update' | 'delete'
 export type Subjects =
 	| 'HomePage'
 	| 'ContractsPage'
+	| 'CutomersPage'
 	| 'ReservationsPage'
 	| 'UnitsPage'
 	| 'ContractsSettingsPage'

@@ -44,6 +44,12 @@ export const SIDEBAR_ITEMS: SidebarGroup[] = [
 				subject: 'ReservationsPage'
 			},
 			{
+				title: 'العملاء',
+				url: '/customers',
+				icon: 'HeartHandshake',
+				subject: 'CutomersPage'
+			},
+			{
 				title: 'الوحدات',
 				url: '/units',
 				icon: 'LayoutGrid',
