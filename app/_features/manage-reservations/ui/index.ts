@@ -7,4 +7,8 @@ export { CustomerResidenceForm } from '@/app/_features/manage-reservations/ui/cu
 export { PriceInformationAndPropertyForm } from '@/app/_features/manage-reservations/ui/price-information-and-property-form'
 export { PriceInformationForm } from '@/app/_features/manage-reservations/ui/price-information-form'
 export { ReviewInformation } from '@/app/_features/manage-reservations/ui/review-information'
+export type {
+	Params,
+	Values
+} from '@/app/_features/manage-reservations/ui/schema'
 export { schema } from '@/app/_features/manage-reservations/ui/schema'

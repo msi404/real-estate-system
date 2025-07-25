@@ -5,10 +5,12 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
-		"start": "next start",
+		"start": "next start -p 3030",
 		"lint": "next lint",
 		"generate-api": "npx @rtk-query/codegen-openapi ./app/_shared/config/openapi-config.cts",
 		"cy:open": "cypress open",
+		"cy:run": "cypress run",
+		"test": "start-server-and-test start http://localhost:3030 cy:run",
 		"prepare": "husky"
 	},
 	"dependencies": {
@@ -89,6 +91,7 @@
 		"eslint-plugin-simple-import-sort": "^12.1.1",
 		"husky": "^9.1.7",
 		"prettier": "^3.6.1",
+		"start-server-and-test": "^2.0.12",
 		"stylelint": "^16.21.0",
 		"stylelint-config-standard": "^38.0.0",
 		"stylelint-config-standard-scss": "^15.0.1",

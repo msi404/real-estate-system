@@ -5,6 +5,8 @@ export type {
 	PriceInformationAndPropertyDto,
 	Status
 } from '@/app/_features/manage-reservations/models/types'
+export type { BankInformationDto } from '@/app/_features/manage-reservations/models/validation/bank-information.validation'
+export { BankInformationSchema } from '@/app/_features/manage-reservations/models/validation/bank-information.validation'
 export type { CustomerAddressDto } from '@/app/_features/manage-reservations/models/validation/customer-address.validation'
 export { CustomerAddressSchema } from '@/app/_features/manage-reservations/models/validation/customer-address.validation'
 export type { CustomerIdentityDto } from '@/app/_features/manage-reservations/models/validation/customer-identity.validation'
