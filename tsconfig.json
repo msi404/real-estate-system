@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -20,14 +24,36 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
-      "@/shared/*": ["./app/_shared/*"],
-      "@/pages/*": ["./app/_pages/*"],
-      "@/widgets/*": ["./app/_widgets/*"],
-      "@/entities/*": ["./app/_entities/*"],
-      "@/features/*": ["./app/_features/*"],
+      "@/*": [
+        "./*"
+      ],
+      "@/shared/*": [
+        "./app/_shared/*"
+      ],
+      "@/pages/*": [
+        "./app/_pages/*"
+      ],
+      "@/widgets/*": [
+        "./app/_widgets/*"
+      ],
+      "@/entities/*": [
+        "./app/_entities/*"
+      ],
+      "@/features/*": [
+        "./app/_features/*"
+      ]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "eslint.config.ts", "app/_shared/types/**/*.d.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "app/_shared/types/**/*.d.ts",
+    "eslint.config.ts",
+    "next-env.d.ts",
+    ".build/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
