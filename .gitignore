@@ -24,6 +24,8 @@
 # misc
 .DS_Store
 *.pem
+/cypress/screenshots/
+/cypress/downloads/
 
 # debug
 npm-debug.log*
