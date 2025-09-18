@@ -337,7 +337,9 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
 			data-sidebar="header"
 			className={cn('flex flex-col gap-2 p-2', className)}
 			{...props}
-		/>
+		>
+			<h1>ddd</h1>
+		</div>
 	)
 }
 
@@ -567,7 +569,7 @@ function SidebarMenuAction({
 				'peer-data-[size=lg]/menu-button:top-2.5',
 				'group-data-[collapsible=icon]:hidden',
 				showOnHover &&
-					'peer-data-[active=true]/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0',
+				'peer-data-[active=true]/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0',
 				className
 			)}
 			{...props}

@@ -24,7 +24,6 @@ import {
 	SidebarGroup,
 	SidebarGroupContent,
 	SidebarGroupLabel,
-	SidebarHeader,
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
@@ -43,7 +42,6 @@ export const AppSidebar: FC = () => {
 
 	return (
 		<Sidebar collapsible="icon" side="right">
-			<SidebarHeader />
 			<SidebarContent>
 				<Image
 					className="mx-auto"
